@@ -2,13 +2,17 @@
 name: product-brand-kit
 metadata:
   compatible_agents: [claude-code]
-  tags: [branding, naming, logo, golden-ratio, design-system, landing-page, photography, marketing, print, social-media, export, whatsapp, mockup, merchandise, apparel, packaging]
+  tags: [branding, naming, logo, rebrand, logo-workshop, black-and-white, wordmark, golden-ratio, design-system, landing-page, photography, marketing, print, social-media, export, whatsapp, mockup, merchandise, apparel, packaging]
 description: >
   Takes a scoped product from name to launch-ready identity and launch material in one run: naming
-  options that keep an internal code name apart from the public brand, a logo concept drawn from
-  the product's own metaphor, constructed on the golden ratio (golden rectangle outer shape, φ-stepped
+  options that keep an internal code name apart from the public brand, a logo process that gives
+  the mark a story and judges shape before colour (a noun-list workshop with the client, 50–100
+  rough thumbnails, a shortlist of 15 tested in black and white with no colour or text, three
+  client-picked directions built as small systems with a "would you wear this cap?" test, and a
+  diagnosis of the old logo for a rebrand), constructed on the golden ratio (golden rectangle outer shape, φ-stepped
   proportions, φ lockup, clear space and icon padding) with the wordmark built from real font outlines
-  (never SVG text), a
+  (never SVG text) and checked for legibility (compound names fixed with a letterform or case
+  change instead of a space, proven by a one-second read test), a
   brand kit with contrast-checked light and dark colour tokens, type, a brand book and
   product-specific components, domain advice that avoids paying for premium exact matches before
   revenue, a licensed and art-directed photo set from Unsplash, Pexels, Openverse or the user's own
@@ -23,9 +27,12 @@ description: >
   backdrop, brochure, stickers, merchandise) with bleed, QR and UTM rules. Use this skill whenever
   the user asks to "name this product", "design the logo and brand kit", "make a landing page",
   "find photos for the landing page", "which domain should I buy", "export the logo in all sizes",
-  "logo for the WhatsApp group", "use the golden ratio for the logo", "is the logo ready for print and embroidery",
+  "logo for the WhatsApp group", "use the golden ratio for the logo", "run a logo workshop with the client", "rebrand this logo",
+  "our logo is hard to read", "give the logo a story", "black and white logo test", "fix the wordmark so it reads right", "is the logo ready for print and embroidery",
   "show the logo on t-shirts, mugs, packaging and the app", "create marketing materials", "social media posts for the launch",
   "design a flyer / bunting / roll-up banner", "cadangkan nama produk", "reka logo dan brand kit", "guna nisbah emas untuk logo",
+  "bengkel logo dengan client", "rebrand logo ni", "logo lama susah baca", "logo takde cerita",
+  "senarai kata nama untuk logo", "uji logo hitam putih", "bagi client pilih 3 hala tuju",
   "buat landing page", "cari gambar untuk landing page", "domain mana patut beli", "bagi logo semua
   saiz", "logo boleh print dan sulam tak", "buat mockup baju, mug, kotak dan app", "buat bahan marketing", "buat post media sosial", or "reka flyer dan bunting". Runs after
   product-blueprint; use svg-logo-system or logo-designer to explore many logo concepts first, and
@@ -44,7 +51,12 @@ single piece.
 | Command | Description |
 |---|---|
 | `/brand name` | Naming options: code name vs public brand, with one pick |
-| `/brand logo` | Logo concept on the golden ratio, wordmark from font outlines, all variants, construction drawing, contact sheet |
+| `/brand logo` | Full logo step: nouns → thumbnails → B&W shortlist → 3 directions → golden-ratio construction → wordmark legibility |
+| `/brand diagnose` | Rebrand only: score the current logo on legibility, complexity and story |
+| `/brand nouns` | Run or prepare the noun-list session with the client and the combination matrix |
+| `/brand shortlist` | 50–100 thumbnails, then 15 redrawn in black and white and put through the B&W tests |
+| `/brand directions` | Build the client's 3 picks as systems with a cap mockup and the wear test |
+| `/brand wordmark` | Legibility pass on the name lockup with the one-second read test |
 | `/brand kit` | Colour and type tokens, brand book, components, cover |
 | `/brand domain` | Domain recommendation and the migration plan for moving domains later |
 | `/brand photos` | Art-directed, licensed photo set per slot, with a credits file |
@@ -60,6 +72,8 @@ single piece.
 
 - A product is scoped (often by `product-blueprint`) and needs a public identity
 - The user has a name and wants a logo, brand kit, landing page or photos built on it
+- A rebrand, or a logo the client must help choose: the old mark is hard to read, too complex to
+  reproduce, or has no story
 - The team needs logo files or launch material now: a WhatsApp group icon, social posts, a flyer, a bunting for an event
 
 **Do not** use this skill:
@@ -81,8 +95,32 @@ single piece.
 
 ## Step 2: Logo
 
-1. Draw the concept from the product's own metaphor and make one element stand for something true
-   about the product. Example: four shutter blades for four publishing platforms.
+The mark is chosen before it is constructed. Steps 2a–2e pick the idea with the client, 2f builds
+it on the golden ratio, 2g makes the name read right. Write every gate's outcome to
+`brand/<product>/logo/decisions.md`: what was kept, what was cut, why, and who decided.
+
+| Step | Do | Gate |
+|---|---|---|
+| 2a. Diagnose | Rebrand only. Score the current logo 1–5 on legibility, complexity and story; quote what the client says is wrong (`references/logo-diagnosis.md`) | Each weak score names the step that fixes it |
+| 2b. Nouns | With the client, list 20–40 **concrete** nouns the brand owns (product, origin, people, ritual, feeling made visible, tools), circle the strongest, combine them into ideas with a one-line story each (`references/noun-workshop.md`) | ≥ 20 nouns in ≥ 4 categories; ≥ 15 combinations, each with a story line |
+| 2c. Thumbnails | 50–100 rough black-on-white thumbnails, one idea each, no colour, no type (`references/black-and-white-tests.md`) | ≥ 10 combinations covered, none above 20% of the sheet |
+| 2d. B&W shortlist | Pick 15, redraw clean in one colour with no text, test at 512/32/16 px, reversed, silhouette and stamp | A mark that fails in black and white is cut. Nothing goes forward on its colour |
+| 2e. Directions | The client picks 3. Build each as a system: primary, horizontal and stacked lockups, icon, pattern, cap mockup on a real photo. Ask "would you wear this cap?" (`references/logo-directions.md`) | All parts present; wear-test answer recorded verbatim; the 3 differ in idea, not colour |
+| 2f. Construct | Build the chosen direction on the golden ratio (below) and read its negative space: keep a shape the overlaps form by themselves when it adds to the story | The story fits in two sentences using nouns from 2b |
+| 2g. Wordmark | Read the name lockup cold. Fix a compound name read as one word with a case change, a marked letter, weight or colour, never an added space (`references/wordmark-legibility.md`) | One-second read test: ≥ 4 of 5 new readers say the name the way the client does |
+
+Who decides: the client owns the nouns (2b), the 3 directions (2e) and the final pick after the
+wear test; the designer owns the shortlist (2d) and the wordmark fix, proven by the read test.
+Show the client nothing in colour before 2e.
+
+**No client session** (internal product, the team just needs a mark): still write the noun list
+from the product's docs and requirements, then compress 2c–2e to the 15 B&W tests and 3
+directions presented to the user. Never skip 2d.
+
+### 2f. Construct
+
+1. Make one element stand for something true about the product (from the 2b story). Example:
+   four shutter blades for four publishing platforms.
 2. Construct the mark on the golden ratio (`references/golden-ratio-construction.md`):
    - **outer shape**: a square or a 1:φ golden rectangle
    - **proportions**: every radius, bar height and width-to-gap step comes from one φ scale
@@ -100,9 +138,20 @@ single piece.
 5. Render the construction drawing (golden rectangle and the mark's guides over a ghosted mark)
    and a contact sheet on light, dark and at 16–28 px. Look once. Fix strokes that poke out,
    blades that vanish and colour-on-colour clashes.
-6. Present several concepts side by side when the user asks for options: one board per concept with
-   the colour and reversed lockups, the construction drawing, the app icon at 112/32/16 px, and
-   meaning · why it fits · watch out.
+
+Output for the whole logo step:
+
+```
+brand/<product>/logo/
+├── diagnosis.md         # 2a, rebrand only
+├── nouns.md             # 2b
+├── thumbnails/          # 2c + sheet.html
+├── shortlist/           # 2d, 15 B&W SVGs + bw-tests.html
+├── directions/a|b|c/    # 2e, board.html per direction
+├── construction/        # 2f, ratio report, construction drawing, contact sheet
+├── wordmark/            # 2g, before/after + read-test.md
+└── decisions.md
+```
 
 ## Step 3: Brand Kit
 
@@ -214,6 +263,13 @@ Output:
 
 | Rationalization | Reality |
 |---|---|
+| "We already know the idea, skip the noun list" | Then the story is the designer's, not the client's. The list takes 30 minutes and is what the client will repeat when they present the logo. |
+| "Ten good sketches are enough" | The first ten are the obvious ones every competitor already has. Volume is how you get past them. |
+| "It looks much better in the brand colour" | Colour hides weak shape. Embroidery, deboss, a one-colour stamp and a favicon all strip it away. Judge in black and white first. |
+| "One direction in three colourways gives them choice" | That is one direction. The three must differ in idea and silhouette. |
+| "The client likes it on screen, so it's approved" | "Would you wear this cap?" makes them imagine owning it in public. A brand the owner won't wear won't be defended. |
+| "Just add a space between the words" | It changes the registered name and the domain story. Fix how the eye splits the word, not the spelling. |
+| "I can read the wordmark fine" | You've read it 200 times. Test it on five people who haven't. |
 | "The proportions look balanced, no need for φ" | "Looks balanced" can't be checked or repeated. Derive the box, radii, bar steps, lockup and padding from φ and keep the ratio report, so the next revision lands on the same grid. |
 | "It looks fine on screen, it'll print fine" | Embroidery, pad print and favicons each have a minimum detail size. Measure the smallest feature at the real size; a 0.9 px gap or a 0.6 mm tooth fills in. |
 | "White ink on the dark tee is the same as a knockout" | It isn't: white ink adds a screen, cracks and covers the fabric. Knockouts let the garment show through. |
@@ -233,6 +289,11 @@ Output:
 
 ## Red Flags
 
+- A logo idea nobody can explain with nouns from `logo/nouns.md`
+- Thumbnails that are all variations of the first idea, or colour shown to the client before 2e
+- A shortlisted mark that turns into a blob at 16 px or vanishes when reversed
+- Three directions that share one symbol and differ only in frame or colour
+- A wordmark fix nobody outside the team has read
 - A mark's aspect ratio is neither 1.000 nor 1.618, or the lockup's ink/gap/clear ratios aren't 0.618/0.236/0.382
 - No construction drawing ships with the chosen logo
 - A logo SVG contains `<text>` or references a web font
@@ -260,6 +321,13 @@ Output:
 ## Verification
 
 - [ ] Code name and public brand are recorded separately
+- [ ] (Rebrand) `logo/diagnosis.md` scores the old logo and quotes the client
+- [ ] `logo/nouns.md`: ≥ 20 nouns in ≥ 4 categories, ≥ 15 combinations with story lines
+- [ ] ≥ 50 thumbnails over ≥ 10 combinations; 15 shortlist SVGs are one colour, 0 `<text>`, and pass the B&W tests
+- [ ] 3 directions with primary, lockups, icon, pattern and cap mockup; wear-test answers verbatim
+- [ ] The final mark's two-sentence story uses nouns from 2b
+- [ ] Wordmark read test logged: ≥ 4 of 5 new readers say the name correctly in one second
+- [ ] `logo/decisions.md` lists every gate with owner and reason
 - [ ] Mark box is 1:1 or 1:φ; radii, bar steps, lockup, clear space and icon padding come from φ (ratio report kept)
 - [ ] A construction drawing ships with the logo and the brand book has a Construction subsection
 - [ ] Wordmark glyphs are paths; the contact sheet was rendered and looked at once
@@ -286,6 +354,12 @@ Output:
 | File | Read When |
 |---|---|
 | `references/naming-patterns.md` | Proposing names, judging connotations, recommending a domain and its migration plan |
+| `references/logo-diagnosis.md` | Step 2a: scoring an existing logo before a rebrand |
+| `references/noun-workshop.md` | Step 2b: running the noun session, categories, combination matrix, story lines (EN + BM prompts) |
+| `references/black-and-white-tests.md` | Steps 2c–2d: thumbnail rules, the black-and-white test set and scoring sheet |
+| `references/logo-directions.md` | Step 2e: what a direction contains, the board layout, the wear test |
+| `references/wordmark-legibility.md` | Step 2g: compound-name problems, fixes ranked, the one-second read test |
+| `references/example-chocolate-rebrand.md` | Any logo step: a worked example of 2a–2g on a chocolate brand rebrand |
 | `references/golden-ratio-construction.md` | Constructing the mark, lockup, clear space and icon on φ; construction drawing; ratio check |
 | `references/production-readiness.md` | Mark levels, knockout and stacked variants, colour spec, size tests by medium, perception tests, vendor pack, legal |
 | `references/logo-placement.md` | Where the logo goes on each apparel, print, merch and digital item, at what size, in which variant; the placement review |

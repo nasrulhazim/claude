@@ -118,7 +118,6 @@ Type the command in your Claude Code session.
 | `/sales marketing` | Marketing copy |
 | `/logo` | Design SVG logo system |
 | `/logo-designer` | Professional logo with style control |
-| `/logo-workshop start` | Client logo workshop: nouns → B&W shortlist → 3 directions → wordmark |
 | `/courseware-builder` | Interactive HTML courseware |
 | `/video plan` → `/video voice` → `/video render 1080` | Docs page to branded, narrated explainer MP4 |
 | `/video series <docs-url>` | Whole docs site to a video series plan |
@@ -227,10 +226,6 @@ Skills for non-code deliverables.
 - **logo-designer** — Professional SVG logo
   designer with granular control over category,
   palette, frame, and rendering style
-- **logo-workshop** — Runs the client-facing logo
-  process: noun list, thumbnails, black-and-white
-  shortlist, three directions with a cap wear test,
-  and a wordmark legibility read test
 - **courseware-builder** — Transforms technical
   topics into interactive HTML slide decks with
   animated diagrams and code examples
