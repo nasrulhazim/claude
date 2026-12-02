@@ -3,6 +3,27 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com) and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [2.17.0] - 2026-12-02
+
+### Changed
+
+- `product-brand-kit` logo step (Step 2) now picks the mark with the client before constructing
+  it, in gated sub-steps: 2a rebrand diagnosis (legibility, complexity, story scored 1–5 with the
+  client's own words), 2b noun-list workshop (≥ 20 concrete nouns in ≥ 4 categories, a combination
+  matrix with merge tactics, a one-line story per combination, EN + BM prompts), 2c 50–100 rough
+  thumbnails spread across combinations, 2d a shortlist of 15 redrawn in black and white with no
+  colour or text and tested at 512/32/16 px, reversed, silhouette and stamp (fails in black and
+  white = cut), 2e three client-picked directions built as small systems (primary, lockups, icon,
+  pattern, cap mockup on a real photo) with the "would you wear this cap?" answer recorded
+  verbatim, 2f the existing golden-ratio construction plus a negative-space read, and 2g a
+  wordmark legibility pass that fixes compound names with a letterform or case change instead of
+  a space, proven by a one-second read test (≥ 4 of 5 readers). New `/brand diagnose`, `/brand
+  nouns`, `/brand shortlist`, `/brand directions` and `/brand wordmark` commands, a
+  `logo/decisions.md` log with an owner per gate, a no-client-session path that never skips the
+  black-and-white test, and six new references including a worked chocolate-brand rebrand example
+- `brand-designer` agent loads `product-brand-kit` for rebrands and client-chosen logos
+- Plugin skill count corrected to 43
+
 ## [2.16.0] - 2026-11-24
 
 ### Added
