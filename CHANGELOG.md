@@ -5,21 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [2.17.0] - 2026-12-02
 
-### Added
+### Changed
 
-- `logo-workshop` skill — the client-facing logo process, in six gated stages: a noun-list
-  workshop with the client (concrete nouns in at least four categories, a combination matrix with
-  merge tactics, and a one-line story per combination), 50–100 rough thumbnails spread across
-  combinations, a shortlist of 15 redrawn in black and white with no colour and no text and run
-  through size, reversed, silhouette and stamp tests (fails in black and white = cut), three
-  client-picked directions each built as a system (primary, lockups, icon, pattern, cap mockup on
-  a real photo) with the "would you wear this cap?" test recorded verbatim, a final mark refined
-  for the shapes its negative space forms, and a wordmark legibility pass that fixes compound
-  names with a letterform, case, weight or colour change instead of a space, proven by a
-  one-second read test (4 of 5 readers). Includes rebrand diagnosis (legibility, complexity,
-  story), a decision log with owners, and a worked chocolate-brand rebrand example. Hands off to
-  `logo-designer`, `svg-logo-system` or `product-brand-kit` for production
-- `brand-designer` agent loads `logo-workshop` for client-led logo work and rebrands
+- `product-brand-kit` logo step (Step 2) now picks the mark with the client before constructing
+  it, in gated sub-steps: 2a rebrand diagnosis (legibility, complexity, story scored 1–5 with the
+  client's own words), 2b noun-list workshop (≥ 20 concrete nouns in ≥ 4 categories, a combination
+  matrix with merge tactics, a one-line story per combination, EN + BM prompts), 2c 50–100 rough
+  thumbnails spread across combinations, 2d a shortlist of 15 redrawn in black and white with no
+  colour or text and tested at 512/32/16 px, reversed, silhouette and stamp (fails in black and
+  white = cut), 2e three client-picked directions built as small systems (primary, lockups, icon,
+  pattern, cap mockup on a real photo) with the "would you wear this cap?" answer recorded
+  verbatim, 2f the existing golden-ratio construction plus a negative-space read, and 2g a
+  wordmark legibility pass that fixes compound names with a letterform or case change instead of
+  a space, proven by a one-second read test (≥ 4 of 5 readers). New `/brand diagnose`, `/brand
+  nouns`, `/brand shortlist`, `/brand directions` and `/brand wordmark` commands, a
+  `logo/decisions.md` log with an owner per gate, a no-client-session path that never skips the
+  black-and-white test, and six new references including a worked chocolate-brand rebrand example
+- `brand-designer` agent loads `product-brand-kit` for rebrands and client-chosen logos
+- Plugin skill count corrected to 43
 
 ## [2.16.0] - 2026-11-24
 

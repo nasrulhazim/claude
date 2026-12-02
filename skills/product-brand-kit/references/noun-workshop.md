@@ -1,4 +1,4 @@
-# Noun Workshop — Stage 1
+# Noun Workshop — Logo Step 2b
 
 The designer sits with the client and lists **concrete nouns** connected to the brand. Nouns,
 not adjectives: "premium" cannot be drawn, a cocoa pod can. Adjectives are kept separately as
@@ -29,7 +29,7 @@ Remote session: share a doc with the category table and let the client type.
 ## Adjective filter
 
 Write 3–5 adjectives the client wants people to feel (warm, crafted, modern). They do not make
-shapes; they judge them at stages 3 and 4.
+shapes; they judge them at steps 2d and 2e.
 
 ## Combination matrix
 
@@ -62,7 +62,7 @@ Every combination gets one line in this shape, so it can be told to a customer:
 
 Combinations with no true "why" are dropped before sketching.
 
-## Template — `01-nouns.md`
+## Template — `logo/nouns.md`
 
 ```markdown
 # Nouns — <Brand>

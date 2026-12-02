@@ -1,4 +1,4 @@
-# Wordmark Legibility — Stage 6
+# Wordmark Legibility — Logo Step 2g
 
 Many brand names are two words written as one: a prefix plus a noun, a name plus a product,
 a local word plus an English word. Set in all caps with even spacing, the eye reads one long
@@ -20,7 +20,7 @@ changing the spelling or adding a space.
 |---|---|---|---|
 | 1 | Case change on one letter | Drop the prefix to lowercase, or a single letter (`deCOCOA`, or a lowercase `e` among caps) | Must still look intentional at small sizes |
 | 2 | Mark the break on a letter | Underline, a bar or a dot under the last letter of the first word (e.g. lowercase `e` with an underline) | The mark must not read as a separate glyph or punctuation |
-| 3 | Weight split | First word lighter, second bolder (or the reverse) | Weak in one-colour embossing; test in stage-3 style |
+| 3 | Weight split | First word lighter, second bolder (or the reverse) | Weak in one-colour embossing; test it like step 2d |
 | 4 | Colour split | Two colours on the two words | Disappears in one-colour use, so never the only fix |
 | 5 | Tracking or kerning gap | A slightly larger gap at the join | Close to "adding a space"; use only alongside another fix |
 
@@ -35,7 +35,7 @@ registration. If the client wants that, it is a naming decision, not a lockup fi
 4. Ask: "Say the name you just read." Record exactly what they said.
 5. Pass: ≥ 4 of 5 say it the way the client says it.
 
-## Log — `06-wordmark/read-test.md`
+## Log — `logo/wordmark/read-test.md`
 
 ```markdown
 | Version | Reader 1 | Reader 2 | Reader 3 | Reader 4 | Reader 5 | Pass |

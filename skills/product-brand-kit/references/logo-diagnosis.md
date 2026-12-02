@@ -1,7 +1,7 @@
 # Diagnosis — Scoring an Existing Logo
 
 Run this only for a rebrand. The point is to name what is wrong in words the client agrees with,
-so every later stage has a target.
+so every later logo step has a target.
 
 ## The three scores
 
@@ -19,18 +19,18 @@ so every later stage has a target.
    - "What do people get wrong when they read or say the name?"
    - "Where has the logo caused trouble in production (printing, embroidery, signage, app icon)?"
    - "If a customer asked what the logo means, what would you say?"
-4. Score each axis and map it to the stage that fixes it.
+4. Score each axis and map it to the step that fixes it.
 
-## Mapping scores to stages
+## Mapping scores to steps
 
 | Weak axis | Fixed in |
 |---|---|
-| Story ≤ 2 | Stage 1 (noun list) — the new mark must carry nouns the client chose |
-| Complexity ≤ 2 | Stage 3 (black-and-white tests) — anything that needs colour or fine detail is cut |
-| Legibility ≤ 2 (mark) | Stage 3 size tests |
-| Legibility ≤ 2 (name) | Stage 6 (wordmark legibility) |
+| Story ≤ 2 | Step 2b (noun list) — the new mark must carry nouns the client chose |
+| Complexity ≤ 2 | Step 2d (black-and-white tests) — anything that needs colour or fine detail is cut |
+| Legibility ≤ 2 (mark) | Step 2d size tests, then Step 7 size tests by medium |
+| Legibility ≤ 2 (name) | Step 2g (wordmark legibility) |
 
-## Template — `00-diagnosis.md`
+## Template — `logo/diagnosis.md`
 
 ```markdown
 # Diagnosis — <Brand>

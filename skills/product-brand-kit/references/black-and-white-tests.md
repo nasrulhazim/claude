@@ -1,13 +1,13 @@
-# Thumbnails and Black-and-White Tests — Stages 2 and 3
+# Thumbnails and Black-and-White Tests — Logo Steps 2c and 2d
 
-## Stage 2 — thumbnail rules
+## 2c — thumbnail rules
 
 | Rule | Why |
 |---|---|
 | One idea per thumbnail | A thumbnail is a vote for an idea, not a finished mark |
 | Black on white only, no type | Shape is the only thing being judged |
 | Rough is fine; 2–5 minutes each for a human, a few paths each for Claude | Speed pushes past the obvious first ideas |
-| Label each with its combination number from `01-nouns.md` | Keeps the story attached |
+| Label each with its combination number from `logo/nouns.md` | Keeps the story attached |
 | Spread: ≥ 10 combinations, none more than 20% of the sheet | Prevents 40 versions of the first idea |
 
 Rough SVG shape for a thumbnail (generated in batches):
@@ -18,10 +18,10 @@ Rough SVG shape for a thumbnail (generated in batches):
 </svg>
 ```
 
-The sheet is a simple grid page (`02-thumbnails/sheet.html`) showing each thumbnail at 120 px
+The sheet is a simple grid page (`logo/thumbnails/sheet.html`) showing each thumbnail at 120 px
 with its number and combination label underneath.
 
-## Stage 3 — redraw the 15
+## 2d — redraw the 15
 
 Pick 15 that cover different combinations. Redraw each one clean:
 
@@ -31,7 +31,7 @@ Pick 15 that cover different combinations. Redraw each one clean:
 
 ## The test set
 
-Each of the 15 is rendered in every column below on one page (`03-shortlist/bw-tests.html`).
+Each of the 15 is rendered in every column below on one page (`logo/shortlist/bw-tests.html`).
 
 | Test | How | Fails when |
 |---|---|---|
@@ -57,7 +57,7 @@ done
 | s02 | 4 | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ | cut — too much interior detail |
 
 A single ✗ at 16 px may be acceptable if a simplified icon version is planned; record that in
-`decisions.md`. A ✗ on Reversed or Stamp is a cut.
+`logo/decisions.md`. A ✗ on Reversed or Stamp is a cut.
 
 The rule from the source process: **if the logo does not work in black and white, it is not a
-good logo.** Colour is added at stage 4, after the shape has earned it.
+good logo.** Colour is added at step 2e, after the shape has earned it.
