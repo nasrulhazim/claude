@@ -138,6 +138,9 @@ directions presented to the user. Never skip 2d.
 5. Render the construction drawing (golden rectangle and the mark's guides over a ghosted mark)
    and a contact sheet on light, dark and at 16–28 px. Look once. Fix strokes that poke out,
    blades that vanish and colour-on-colour clashes.
+6. Present several concepts side by side when the user asks for options: one board per concept with
+   the colour and reversed lockups, the construction drawing, the app icon at 112/32/16 px, and
+   meaning · why it fits · watch out.
 
 Output for the whole logo step:
 
