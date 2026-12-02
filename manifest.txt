@@ -75,6 +75,13 @@ skills/logo-designer/references/golden-ratio-construction.md
 skills/logo-designer/references/individual-showcase-template.md
 skills/logo-designer/references/production-readiness.md
 skills/logo-designer/references/svg-design-patterns.md
+skills/logo-workshop/SKILL.md
+skills/logo-workshop/references/black-and-white-tests.md
+skills/logo-workshop/references/diagnosis.md
+skills/logo-workshop/references/direction-systems.md
+skills/logo-workshop/references/example-chocolate-rebrand.md
+skills/logo-workshop/references/noun-workshop.md
+skills/logo-workshop/references/wordmark-legibility.md
 skills/package-dev/SKILL.md
 skills/package-dev/references/package-structure.md
 skills/package-dev/references/testbench-patterns.md
