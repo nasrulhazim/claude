@@ -77,7 +77,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 </details>
 
 <details>
-<summary><strong>Business & Design</strong> (10 skills)</summary>
+<summary><strong>Business & Design</strong> (11 skills)</summary>
 
 | Skill | Description |
 |---|---|
@@ -88,6 +88,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 | [product-pricing-map](skills/product-pricing-map/) | Spec, feature matrix, cost model and billing code to one HTML pricing map — every feature on one way of charging, growth ladder, diagram with upgrade paths, per-use pricing only where our cost grows, sales-call simulator with cost and margin, feature ledger with each feature's state in code, decisions for the team; vendor-neutral |
 | [svg-logo-system](skills/svg-logo-system/) | SVG logo system design on the golden ratio, with multi-platform export |
 | [logo-designer](skills/logo-designer/) | Professional SVG logo designer with granular category and style control, built on the golden ratio |
+| [logo-workshop](skills/logo-workshop/) | Client-facing logo process: noun-list workshop for a built-in story, 50–100 rough thumbnails, 15 judged in black and white only, client picks 3 directions built as systems (marks, pattern, cap mockup + "would you wear this cap?"), negative-space refinement, wordmark legibility fix proven by a one-second read test; rebrand diagnosis included |
 | [courseware-builder](skills/courseware-builder/) | Interactive HTML courseware builder with animated diagrams |
 | [docs-explainer-video](skills/docs-explainer-video/) | Docs page to a branded, narrated 60s explainer MP4 (720p/1080p/4K) — real logo and colours from the live site, word-by-word config scenes, topology diagram, "it's live" browser scene, music, SFX and a local text-to-speech narrator synced from the same timeline; vendor-neutral |
 | [docs-video-series](skills/docs-video-series/) | Whole docs site to a video series plan — per-page notes, triage (video / merge / feeds / none / hold), series map with hooks from the docs' own warnings, wave-1 scene sheets, 9:16 gotcha shorts, engine gaps, docs issues to fix first, gated roadmap |
