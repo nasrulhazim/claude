@@ -3,6 +3,24 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com) and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [2.18.0] - 2026-12-11
+
+### Added
+
+- `workshop-builder` skill — builds and runs a multi-day hands-on workshop around one app that
+  ships with planted problems: behaviour-only issue tests (red until the lab), LAB.md files with a
+  Who / Sign in as / Window table and a named tenant, record, day and time in every step, a
+  participant HTML pack, answer patches that reach `main` only after each lab (`/workshop show`,
+  `/workshop push` with Pint, static analysis, arch tests and the full suite before the push),
+  extra labs on a worktree with tests-only and answer commits, a per-day deck (See it table,
+  answer slides after the lab, key code, plain QR, trainer notes, a Today slide kept current),
+  before/after lab diagrams as data files, an encrypted answer-code deck unlocked per lab, check
+  scripts that prepare data then hand the action to the trainer, re-planning when a class runs
+  fast, and the hand-over: PDF export of decks, diagram scenes and answers, uploaded in a
+  numbered `Slides/`, `Diagram/`, `Answers/` and `Archive/` layout (move, never delete)
+- `courseware-developer` agent loads `workshop-builder` for multi-day hands-on workshops
+- Plugin skill count to 44
+
 ## [2.17.0] - 2026-12-02
 
 ### Changed

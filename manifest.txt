@@ -204,6 +204,13 @@ skills/ui-accessibility/references/flux-accessibility.md
 skills/ui-accessibility/references/wcag-checklist.md
 skills/ui-ux-sop/SKILL.md
 skills/ui-ux-sop/references/design-skills.md
+skills/workshop-builder/SKILL.md
+skills/workshop-builder/references/code-deck.md
+skills/workshop-builder/references/delivery.md
+skills/workshop-builder/references/diagrams.md
+skills/workshop-builder/references/lab-template.md
+skills/workshop-builder/references/repo-and-answers.md
+skills/workshop-builder/references/slides.md
 agents/api-engineer.md
 agents/brand-designer.md
 agents/business-analyst.md
