@@ -77,7 +77,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 </details>
 
 <details>
-<summary><strong>Business & Design</strong> (10 skills)</summary>
+<summary><strong>Business & Design</strong> (11 skills)</summary>
 
 | Skill | Description |
 |---|---|
@@ -89,6 +89,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 | [svg-logo-system](skills/svg-logo-system/) | SVG logo system design on the golden ratio, with multi-platform export |
 | [logo-designer](skills/logo-designer/) | Professional SVG logo designer with granular category and style control, built on the golden ratio |
 | [courseware-builder](skills/courseware-builder/) | Interactive HTML courseware builder with animated diagrams |
+| [workshop-builder](skills/workshop-builder/) | Multi-day hands-on workshop around one app with planted problems — labs, issue tests, answers pushed only after each lab, day decks, lab diagrams, locked answer-code deck, check scripts, PDF hand-over |
 | [docs-explainer-video](skills/docs-explainer-video/) | Docs page to a branded, narrated 60s explainer MP4 (720p/1080p/4K) — real logo and colours from the live site, word-by-word config scenes, topology diagram, "it's live" browser scene, music, SFX and a local text-to-speech narrator synced from the same timeline; vendor-neutral |
 | [docs-video-series](skills/docs-video-series/) | Whole docs site to a video series plan — per-page notes, triage (video / merge / feeds / none / hold), series map with hooks from the docs' own warnings, wave-1 scene sheets, 9:16 gotcha shorts, engine gaps, docs issues to fix first, gated roadmap |
 
