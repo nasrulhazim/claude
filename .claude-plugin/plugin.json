@@ -1,7 +1,7 @@
 {
     "name": "claude-toolkit",
     "description": "45 skills, 23 role agents and 12 commands covering Laravel, TypeScript, Go and Python development, testing, debugging, code quality, performance, accessibility, security hardening, CI/CD, deployment, package development, documentation, requirements, sales, product pricing maps, branding and client logo workshops, hands-on training workshops, narrated explainer video, video-series planning, beat-synced motion films and support operations. Kickoff-baseline aware. Ships graphify, ponytail and a routed set of design and motion skills as companions, a UI/UX SOP and a TLDR+table output default.",
-    "version": "2.18.0",
+    "version": "2.19.0",
     "author": {
         "name": "CleaniqueCoders"
     },
