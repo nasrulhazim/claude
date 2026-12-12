@@ -4,18 +4,16 @@ metadata:
   compatible_agents: [claude-code, codex-cli, gemini-cli, cursor]
   tags: [video, motion-graphics, launch-video, animation, remotion, gsap, beat-sync, captions, whisperx, librosa, cinetic, reanimate, motionmaxxing]
 description: >
-  Routes motion-design work to the right upstream skill and adds the two things those skills do not
-  do on their own: a beat grid measured from the real music bed (librosa) and captions timed to the
-  millisecond from a recorded voice (WhisperX). cinetic directs launch films from a text brief in
-  Remotion, reanimate clones an animation from a live site or a video and proves the match frame by
-  frame, and motionmaxxing builds brand films with measured easing and fixes stiff AI motion. This
-  skill picks one, hands it the beat and caption files in the format it already reads, and gates the
-  final render (cuts on the grid, captions within two frames, audio and video the same length). Use it
-  whenever the user asks to "make a launch video", "product promo video", "animate this", "copy this
-  animation from that site", "make the motion feel less AI", "sync the cuts to the music", "cut on the
-  beat", "add captions / subtitles to the video", "1-minute launch video", "buat video launch",
-  "buat video promo produk", "tiru animasi dari website ni", "betulkan animasi yang kaku",
-  "sync dengan muzik / ikut beat", or "tambah caption / sarikata pada video".
+  Routes motion-design work to the right upstream skill and adds what those skills lack: a beat grid
+  measured from the real music bed (librosa) and captions timed to the millisecond from a recorded
+  voice (WhisperX). cinetic directs launch films from a text brief in Remotion, reanimate clones an
+  animation from a live site or video and proves the match frame by frame, and motionmaxxing builds
+  brand films with measured easing and fixes stiff AI motion. This skill picks one, hands it beat and
+  caption files in the format it reads, and gates the final render (cuts on the grid, captions within
+  two frames, audio and video the same length). Use it when the user asks to make a launch or product
+  promo video, animate something, copy an animation from a site, make motion feel less AI, sync cuts
+  to the music, or add captions/subtitles — including "buat video launch", "tiru animasi dari website
+  ni", "ikut beat" or "tambah sarikata pada video".
 ---
 
 # Motion Video
