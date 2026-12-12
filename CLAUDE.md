@@ -66,7 +66,7 @@ migrations.txt                # Rename/removal mappings (legacy skill format + t
 - ✅ DO run `bash generate-manifest.sh` and update `README.md` when adding, renaming, or removing any skill, agent, or command
 - ✅ DO update `migrations.txt` when renaming or removing anything
 - ✅ DO bump the version in `install.sh`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` together when tagging a release
-- ✅ DO keep companions (graphify, ponytail, design skills) referenced, never vendored — each installs from upstream via `install_companions()` in `install.sh`
+- ✅ DO keep companions (graphify, ponytail, design skills, motion skills) referenced, never vendored — each installs from upstream via `install_companions()` in `install.sh`
 - ❌ DON'T make a companion a hard requirement — every skill that mentions one must state its fallback when the companion is absent
 - ❌ DON'T rename anything without a migration entry — users will have stale copies in `~/.claude/`
 
@@ -114,7 +114,7 @@ from a procedure that actually terminates correctly.
 
 ## Companions
 
-`graphify`, `ponytail` and the design skills are installed by `install.sh` from their own upstreams and referenced
+`graphify`, `ponytail`, the design skills and the motion skills are installed by `install.sh` from their own upstreams and referenced
 from the skills and agents that use them. None is copied into this repo. Wiring:
 
 | Companion | Skills | Agents |
@@ -122,6 +122,7 @@ from the skills and agents that use them. None is copied into this repo. Wiring:
 | graphify | `repo-research`, `project-ddd`, `debugging` | `software-architect`, `fleet-auditor` |
 | ponytail | `design-patterns`, `php-best-practices`, `performance-tuning` | `code-reviewer`, `laravel-developer`, `typescript-developer`, `go-developer`, `python-developer` |
 | Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer` |
+| Motion skills (cinetic, reanimate, motionmaxxing) | `motion-video` (librosa beat grid + WhisperX captions on top) | — |
 
 ## Managed Preference Blocks
 
