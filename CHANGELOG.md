@@ -3,6 +3,13 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com) and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Fixed
+
+- `motion-video` description cut from 1,145 to 940 characters so the skill uploads to claude.ai
+  (limit 1,024)
+
 ## [2.19.0] - 2026-12-12
 
 ### Added
