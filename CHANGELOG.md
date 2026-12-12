@@ -3,6 +3,21 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com) and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- `motion-video` skill — routes a product film to the right motion companion (cinetic for a
+  brief, motionmaxxing for a live site, reanimate for one reference motion) and adds the audio
+  layer they lack: `beatgrid.py` (librosa) writes the beat and downbeat grid in film frames and
+  prints the cinetic `beats()` call, `captions.py` (WhisperX) writes word-timed SRT, VTT and the
+  words/lines/frames files motionmaxxing and cinetic read, and `check_render.py` checks audio
+  and video length, cuts on the beat and caption timing. References: routing with licences,
+  the audio toolkit, and a 60-second launch pipeline. Credits Artem Novitckii's reel
+- Motion skills companions — cinetic and reanimate via `npx skills add`, motionmaxxing via
+  `git clone`, each from its own upstream; `--no-motion` skips only these
+- Plugin skill count to 45
+
 ## [2.18.0] - 2026-12-11
 
 ### Added

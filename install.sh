@@ -8,7 +8,8 @@
 # Flags:
 #   --dry-run            Show what would be installed/removed without writing anything
 #   --only <name>        Install a single skill, agent or command by name
-#   --no-companions      Skip the companion tools (graphify, ponytail, design skills)
+#   --no-companions      Skip the companion tools (graphify, ponytail, design skills, motion skills)
+#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing)
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
 #   --no-browser-rules   Skip the browser-sessions block in ~/.claude/CLAUDE.md
 #   --no-ui-sop          Skip the UI/UX SOP block in ~/.claude/CLAUDE.md
@@ -19,6 +20,7 @@ set -e
 DRY_RUN=0
 ONLY=""
 COMPANIONS=1
+MOTION=1
 OUTPUT_FORMAT=1
 BROWSER_RULES=1
 UI_SOP=1
@@ -27,6 +29,7 @@ while [ $# -gt 0 ]; do
         --dry-run) DRY_RUN=1 ;;
         --only) ONLY="$2"; shift ;;
         --no-companions) COMPANIONS=0 ;;
+        --no-motion) MOTION=0 ;;
         --no-output-format) OUTPUT_FORMAT=0 ;;
         --no-browser-rules) BROWSER_RULES=0 ;;
         --no-ui-sop) UI_SOP=0 ;;
@@ -361,10 +364,46 @@ install_design_skills() {
     done
 }
 
+# Motion skills routed by motion-video — each from its own upstream, never vendored.
+# cinetic and reanimate install through the skills CLI; motionmaxxing documents a git clone.
+install_motion_skills() {
+    local repo name
+    for repo in Leonxlnx/cinetic:cinetic NiazMorshed2007/reanimate:reanimate; do
+        name="${repo##*:}"; repo="${repo%%:*}"
+        if [ -d "$CLAUDE_DIR/skills/$name" ]; then
+            echo -e "  ${GREEN}✓${NC} $name (already installed)"
+        elif [ $DRY_RUN -eq 1 ]; then
+            echo -e "  ${BLUE}would install${NC} $name (npx skills add $repo)"
+        elif ! command -v npx >/dev/null 2>&1; then
+            echo -e "  ${YELLOW}!${NC} $name (needs Node — run: npx skills add $repo -g -y --agent claude-code)"
+        elif npx -y skills add "$repo" -g -y --agent claude-code >/dev/null 2>&1; then
+            echo -e "  ${GREEN}✓${NC} $name"
+        else
+            echo -e "  ${YELLOW}!${NC} $name (install failed — run: npx skills add $repo -g -y --agent claude-code)"
+        fi
+    done
+
+    name="motionmaxxing"; repo="https://github.com/Tejashmakwana/motionmaxxing"
+    if [ -d "$CLAUDE_DIR/skills/$name" ]; then
+        echo -e "  ${GREEN}✓${NC} $name (already installed — update with: git -C $CLAUDE_DIR/skills/$name pull)"
+    elif [ $DRY_RUN -eq 1 ]; then
+        echo -e "  ${BLUE}would install${NC} $name (git clone $repo)"
+    elif ! command -v git >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} $name (needs git — run: git clone $repo $CLAUDE_DIR/skills/$name)"
+    elif git clone --depth 1 -q "$repo" "$CLAUDE_DIR/skills/$name" >/dev/null 2>&1; then
+        echo -e "  ${GREEN}✓${NC} $name (check its requirements: bash $CLAUDE_DIR/skills/$name/install.sh)"
+    else
+        echo -e "  ${YELLOW}!${NC} $name (install failed — run: git clone $repo $CLAUDE_DIR/skills/$name)"
+    fi
+}
+
 if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
     echo -e "${BLUE}Companions${NC}"
     install_companions
     install_design_skills
+    if [ $MOTION -eq 1 ]; then
+        install_motion_skills
+    fi
     echo ""
 fi
 
