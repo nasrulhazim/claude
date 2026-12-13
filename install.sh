@@ -13,6 +13,7 @@
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
 #   --no-browser-rules   Skip the browser-sessions block in ~/.claude/CLAUDE.md
 #   --no-ui-sop          Skip the UI/UX SOP block in ~/.claude/CLAUDE.md
+#   --no-project-start   Skip the Project Start block in ~/.claude/CLAUDE.md
 
 set -e
 
@@ -24,6 +25,7 @@ MOTION=1
 OUTPUT_FORMAT=1
 BROWSER_RULES=1
 UI_SOP=1
+PROJECT_START=1
 while [ $# -gt 0 ]; do
     case "$1" in
         --dry-run) DRY_RUN=1 ;;
@@ -33,6 +35,7 @@ while [ $# -gt 0 ]; do
         --no-output-format) OUTPUT_FORMAT=0 ;;
         --no-browser-rules) BROWSER_RULES=0 ;;
         --no-ui-sop) UI_SOP=0 ;;
+        --no-project-start) PROJECT_START=0 ;;
         *) echo "Unknown option: $1"; exit 1 ;;
     esac
     shift
@@ -290,11 +293,12 @@ install_managed_block() {
     echo -e "  ${GREEN}✓${NC} $label → ~/.claude/CLAUDE.md"
 }
 
-if [ $OUTPUT_FORMAT -eq 1 ] || [ $BROWSER_RULES -eq 1 ] || [ $UI_SOP -eq 1 ]; then
+if [ $OUTPUT_FORMAT -eq 1 ] || [ $BROWSER_RULES -eq 1 ] || [ $UI_SOP -eq 1 ] || [ $PROJECT_START -eq 1 ]; then
     echo -e "${BLUE}Preferences${NC}"
     [ $OUTPUT_FORMAT -eq 1 ] && { install_managed_block "output-format" "output-format.md" "output format (TLDR + tables)" || true; }
     [ $BROWSER_RULES -eq 1 ] && { install_managed_block "browser" "browser-behavior.md" "browser sessions (never resize)" || true; }
     [ $UI_SOP -eq 1 ] && { install_managed_block "ui-ux" "ui-ux-sop.md" "UI/UX SOP (load ui-ux-sop first)" || true; }
+    [ $PROJECT_START -eq 1 ] && { install_managed_block "project-start" "project-start.md" "project start (start-project, private repos, app baseline)" || true; }
     echo ""
 fi
 

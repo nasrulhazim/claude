@@ -46,6 +46,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 | [project-roadmap](skills/project-roadmap/) | Phase-based roadmap in Markdown + styled HTML |
 | [project-status](skills/project-status/) | TLDR + table status report — planning docs cross-checked against live GitHub issues and the code |
 | [project-sync](skills/project-sync/) | Sync CLAUDE.md conventions across multiple Kickoff projects |
+| [start-project](skills/start-project/) | New product end to end — spec, blueprint, mockups, docs, roadmap, brand, Kickoff app with its baseline (refined logo, branded auth/error/mail, rail, Turnstile), landing page, private repos and deploy |
 | [schema-diagram](skills/schema-diagram/) | Interactive database ERD — live schema introspection to one self-contained HTML document, with a hand-written domain map the build refuses to skip |
 
 </details>
@@ -98,7 +99,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 
 ## Agents Directory
 
-23 role agents — thin personas that load the skills above as their playbook, covering the full SDLC (see [Using Agents](docs/02-development/05-using-agents.md) for the coverage map). Reviewer, auditor and security roles are restricted to read-only tools.
+24 role agents — thin personas that load the skills above as their playbook, covering the full SDLC (see [Using Agents](docs/02-development/05-using-agents.md) for the coverage map). Reviewer, auditor and security roles are restricted to read-only tools.
 
 | Agent | Role |
 |---|---|
@@ -118,6 +119,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 | [tech-writer](agents/tech-writer.md) | SDLC docs, roadmaps, FAQs, release notes, READMEs |
 | [business-analyst](agents/business-analyst.md) | SRS, user stories, wireframes, proposals (BM/EN), pricing |
 | [project-manager](agents/project-manager.md) | Roadmaps, GitHub milestones/boards, sprints, risk & scope, multi-repo status |
+| [project-starter](agents/project-starter.md) | Orchestrates a new-product kickoff end to end from the start-project skill |
 | [brand-designer](agents/brand-designer.md) | SVG logo systems, wordmarks, business cards, brand assets |
 | [ui-designer](agents/ui-designer.md) | UI/UX design and Livewire+Flux implementation, accessibility audits |
 | [support-analyst](agents/support-analyst.md) | Ticket triage with SLA awareness, production log analysis |
@@ -229,6 +231,7 @@ bash install.sh --no-companions               # skip graphify and ponytail
 bash install.sh --no-motion                   # skip only the motion skills (cinetic, reanimate, motionmaxxing)
 bash install.sh --no-output-format            # skip the TLDR+table block in ~/.claude/CLAUDE.md
 bash install.sh --no-ui-sop                   # skip the UI/UX SOP block in ~/.claude/CLAUDE.md
+bash install.sh --no-project-start            # skip the Project Start block in ~/.claude/CLAUDE.md
 bash install.sh --no-browser-rules            # skip the browser-sessions block in ~/.claude/CLAUDE.md
 ```
 

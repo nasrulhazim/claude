@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-13
+
+### Added
+
+- `start-project` skill and `project-starter` agent, now in the repo (they lived only in a local
+  install). New step 7b **App baseline** with `references/app-baseline.md`: right after
+  `kickoff start`, refine the logo on the golden ratio and rule of thirds with a 16 px check and a
+  review artifact the user picks from, then install it in the app components, favicons, web
+  manifest, mail theme and landing page; brand the auth, error and mail pages; confirm the rail
+  sidebar and Turnstile on every public form (Kickoff 1.43+); retake screenshots and build the
+  explainer artifact and video
+- `project-start` managed block in `~/.claude/CLAUDE.md` (skip with `--no-project-start`):
+  `documentation/` + `platform/` layout, private `-app`, `-web` and `-docs` repos, and the app
+  baseline
+
+### Changed
+
+- `start-project` defaults repo visibility to private and runs Kickoff from its latest release
+- Plugin counts to 46 skills and 24 agents
+
 ### Fixed
 
 - `motion-video` description cut from 1,145 to 940 characters so the skill uploads to claude.ai
