@@ -191,6 +191,12 @@ skills/soc-analyst/references/incident-report-templates.md
 skills/soc-analyst/references/mitre-attack-mapping.md
 skills/soc-analyst/references/remediation-playbooks.md
 skills/soc-analyst/references/vulnerability-patterns.md
+skills/start-project/SKILL.md
+skills/start-project/references/app-baseline.md
+skills/start-project/references/brand-checklist.md
+skills/start-project/references/deploy-runbook.md
+skills/start-project/references/mockup-coverage.md
+skills/start-project/references/resume-template.md
 skills/sticker-pack/SKILL.md
 skills/sticker-pack/references/agent-brief.md
 skills/sticker-pack/references/concept-directions.md
@@ -229,6 +235,7 @@ agents/package-maintainer.md
 agents/penetration-tester.md
 agents/performance-engineer.md
 agents/project-manager.md
+agents/project-starter.md
 agents/python-developer.md
 agents/qa-engineer.md
 agents/security-analyst.md
