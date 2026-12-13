@@ -9,7 +9,7 @@ What a freshly scaffolded Kickoff app needs before any product feature lands. Do
 |---|---|
 | Kickoff is the latest release | `composer global update cleaniquecoders/kickoff`, then `composer global show cleaniquecoders/kickoff` |
 | Turnstile guards every public form | Kickoff ≥ 1.43: login, register, forgot password, reset password. Off until both keys are set (Admin > Settings > Bot protection, or `TURNSTILE_*` in `.env`) |
-| Sidebar is the rail | Kickoff ≥ 1.43 renders the rail for every signed-in user. Older apps: `NavRail::MIN_AREAS` was 2, so anyone who saw one section got the plain sidebar. Patch with `kickoff-patch` |
+| Sidebar is the rail | Kickoff ≥ 1.43 renders the rail for every signed-in user, and each page in `menu.globals` (except Dashboard and Notifications) becomes a labelled rail area. Keep that list short and give long labels a short rail label. Older apps: `NavRail::MIN_AREAS` was 2, so anyone who saw one section got the plain sidebar. Patch with `kickoff-patch` (upgrade notes in Kickoff's CHANGELOG 1.43.0) |
 
 **App-specific public forms** (a code-entry page, a contact form, a public submission) get the same
 guard. Put `<x-turnstile />` inside the form and the `turnstile` route middleware on its POST route
