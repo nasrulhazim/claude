@@ -11,6 +11,9 @@ upstream (see `install_companions()` in `install.sh`) and keeps its own licence.
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | Marketing pages: dealt directions from a 247-site study, strict anti-slop house rules, a browser inspector that measures them | Opinionated bans (no gradients, no monospace, no eyebrows) can clash with a brief; needs Node 22 + Chrome for its scripts |
 | `interface-design` | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | MIT | App screens: intent-first, domain exploration, signature element, swap/squint/token tests, subtle layering | Explicitly not for marketing pages; saves to its own `.interface-design/system.md` (overridden → `DESIGN.md`) |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Breadth: 23 sub-commands (critique, audit, polish, bolder, quieter, harden, typeset, layout, clarify, live variants), `PRODUCT.md` / `DESIGN.md` context, a design-detector hook, native iOS/Android | Heavy: downloads a checksum-verified binary on first run; many sub-commands to choose from |
+| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 (keep the credit to Damir Sokolovsky in any copy) | De-slopping an existing screen: a sign-by-sign audit, a five-line direction from the product itself, then nine ordered passes (spacing → colour → icons → copy → type → layout → details → visuals → motion); works from a live URL or a screenshot when there is no code; RTL and CJK rules | A full run is a redesign, not a refinement; overlaps `impeccable polish`; the URL snapshot needs Node + Playwright Chromium, the story video needs ffmpeg; a generated hero image can cost money |
+| `extract-design` | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) (`designlang`) | MIT | Reading a live site: colours, type, spacing, shadows, components and a WCAG score, written as markdown, W3C tokens, Tailwind config, CSS variables, shadcn theme and Figma variables | Describes what a site *is*, not what it should be — no judgement; output lands in its own `design-extract-output/` folder (overridden → `DESIGN.md`); needs Node 20+ and Playwright Chromium |
+| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Apache-2.0 | Driving a real browser from the shell, headless by default: snapshots with element refs, clicks, form fills, console and network, tracing, several sessions at once | A tool, not a design voice — it says nothing about what good looks like; the skill needs the `playwright-cli` binary (`npm install -g @playwright/cli@latest`) |
 | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `apple-design`, `mobile-native`, `break-ui`, `prototype` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Motion craft (easing, springs, interruptibility, composite-only properties), phone-native web feel, worst-case data stress tests | Motion examples lean React / Framer Motion; translate to Alpine/CSS for Livewire |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | React projects with `components.json`: CLI search/add, composition rules, semantic tokens, forms with `Field` | Irrelevant to Livewire/Flux projects |
 
@@ -25,6 +28,8 @@ upstream (see `install_companions()` in `install.sh`) and keeps its own licence.
 | Design memory | `design-system/MASTER.md` + page overrides | impeccable `PRODUCT.md` / `DESIGN.md` (adopted as the single file) |
 | Component build | Stack guidelines text | shadcn CLI and composition rules; `livewire-flux` in this toolkit |
 | Review | Checklist | impeccable critique (heuristic scoring) and audit; emil Before/After table |
+| Existing slop | Anti-patterns to avoid on a new build | unslop audits a screen that already exists and repairs it pass by pass |
+| Reference sites | Product-type reasoning from its own dataset | extract-design measures the actual site; playwright-cli checks the result in a real browser |
 
 **Verdict:** keep ui-ux-pro-max as the data source; let taste, interface-design and impeccable
 make the decisions.
@@ -40,10 +45,20 @@ npx skills add Dammyjay93/interface-design -g -y --agent claude-code
 npx skills add pbakaus/impeccable -g -y --agent claude-code
 npx skills add emilkowalski/skills -g -y --agent claude-code
 npx skills add shadcn-ui/ui -g -y --agent claude-code
+npx skills add heydamir/unslop -g -y --agent claude-code
+npx skills add Manavarya09/design-extract -g -y --agent claude-code
+npx skills add microsoft/playwright-cli -g -y --agent claude-code
+npm install -g @playwright/cli@latest   # the binary the playwright-cli skill drives
 ```
 
 Plugin route, where the upstream offers one: `/plugin marketplace add Leonxlnx/taste-skill`,
-`/plugin marketplace add Dammyjay93/interface-design`, `/plugin marketplace add pbakaus/impeccable`.
+`/plugin marketplace add Dammyjay93/interface-design`, `/plugin marketplace add pbakaus/impeccable`,
+`/plugin marketplace add heydamir/unslop`, `/plugin marketplace add Manavarya09/design-extract`.
+A copied `unslop` skill shadows the plugin, so install it one way only.
+
+`unslop`, `extract-design` and `playwright-cli` were added from
+[Chase AI's reel](https://www.facebook.com/reel/1646972863639764) on five front-end design skills;
+the other two it names, `impeccable` and Taste Skill, were already routed.
 
 ## Fallback Rules When a Skill Is Missing
 
@@ -56,5 +71,8 @@ Apply these by hand, then keep going.
 | `impeccable` | Refinement preserves identity and copy; redesign replaces the look but keeps content and function; check every state, i18n length, error paths before calling it polished |
 | Emil motion skills | Ask whether it should animate at all; transform/opacity only; ease-out to enter, shorter exit; never from `scale(0)`; origin-aware popovers; interruptible CSS transitions; honour reduced motion |
 | `break-ui` | Render with a 60-char name, an unbroken email, a one-letter name, missing fields, 0 and 1,000,000 items, non-Latin text and emoji; fix every overflow |
+| `unslop` | List every sign of slop with where it lives; write product, character, world, moments and signature before editing; fix in order — spacing on a 4px grid, one tinted neutral ramp plus one accent, icons, copy, type, layout, details, visuals, motion; one bright element per screen, quiet chrome; no gradient text, glows or emoji labels |
+| `extract-design` | Open the site, read the computed styles of body, headings, buttons, links, cards and inputs; record colours, families, sizes, weights, spacing steps, radii and shadows in `DESIGN.md`; check contrast before reusing any pair |
+| `playwright-cli` | Use the browser tool that is available at the user's real viewport; walk the flow by hand — submit empty, submit invalid, tab through, read the console |
 | `shadcn` | Existing component first; built-in variants; semantic colours; `gap-*` not `space-*`; Dialog/Sheet always titled |
 | `ui-ux-pro-max` | AA contrast, 44px touch targets, 16px body, 1.5 line height, 4/8pt spacing, semantic tokens, skeleton after 300ms |

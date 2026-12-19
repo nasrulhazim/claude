@@ -352,7 +352,9 @@ install_design_skills() {
     local repo name
     for repo in nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max Leonxlnx/taste-skill:design-taste-frontend \
                 Dammyjay93/interface-design:interface-design pbakaus/impeccable:impeccable \
-                emilkowalski/skills:emil-design-eng shadcn-ui/ui:shadcn; do
+                emilkowalski/skills:emil-design-eng shadcn-ui/ui:shadcn \
+                heydamir/unslop:unslop Manavarya09/design-extract:extract-design \
+                microsoft/playwright-cli:playwright-cli; do
         name="${repo##*:}"; repo="${repo%%:*}"
         if [ -d "$CLAUDE_DIR/skills/$name" ]; then
             echo -e "  ${GREEN}✓${NC} $name (already installed)"

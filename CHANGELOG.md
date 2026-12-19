@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- `ui-ux-sop` routes three more companions, each from its own upstream: `unslop` (de-slop an
+  AI-looking screen, or work from a URL or screenshot), `extract-design` (read a live site's
+  tokens into `DESIGN.md`) and `playwright-cli` (check a flow headless; outside the three-skill
+  count). New "Refine or de-slop?" rule, extracted tokens placed at precedence row 5, working
+  folders kept out of git, `playwright-cli resize` and `--device` under the never-resize
+  override, catalogue rows with licences and by-hand fallbacks. Credits Chase AI's reel
+- `install.sh` installs `unslop`, `extract-design` and `playwright-cli` with the design skills
+
+### Fixed
+
+- `ui-ux-sop` description cut from 1,292 to under 1,024 characters (claude.ai upload limit)
+
 ## [2.20.0] - 2026-12-13
 
 ### Added
