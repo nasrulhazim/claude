@@ -91,9 +91,7 @@ A complete Claude Code toolkit — **skills**, **agents** and **commands** — f
 | [logo-designer](skills/logo-designer/) | Professional SVG logo designer with granular category and style control, built on the golden ratio |
 | [courseware-builder](skills/courseware-builder/) | Interactive HTML courseware builder with animated diagrams |
 | [workshop-builder](skills/workshop-builder/) | Multi-day hands-on workshop around one app with planted problems — labs, issue tests, answers pushed only after each lab, day decks, lab diagrams, locked answer-code deck, check scripts, PDF hand-over |
-| [docs-explainer-video](skills/docs-explainer-video/) | Docs page to a branded, narrated 60s explainer MP4 (720p/1080p/4K) — real logo and colours from the live site, word-by-word config scenes, topology diagram, "it's live" browser scene, music, SFX and a local text-to-speech narrator synced from the same timeline; vendor-neutral |
-| [docs-video-series](skills/docs-video-series/) | Whole docs site to a video series plan — per-page notes, triage (video / merge / feeds / none / hold), series map with hooks from the docs' own warnings, wave-1 scene sheets, 9:16 gotcha shorts, engine gaps, docs issues to fix first, gated roadmap |
-| [motion-video](skills/motion-video/) | Picks the motion companion for a product film (cinetic for a brief, motionmaxxing for a site, reanimate for one reference motion) and adds what they lack: a librosa beat grid in film frames, WhisperX word-timed captions (SRT, VTT and the words/lines/frames files the skills read) and a render check that cuts land on the beat; credits and licences per tool |
+| [make-video](skills/make-video/) | One call for any video: `/make-video <brief, URL, docs page or docs site>` picks the mode and reads only that mode's file. **film** — launch film, promo or cloned motion on Remotion through cinetic, with a measured beat grid and word-timed captions. **docs** — one docs page to a branded, narrated 60s explainer MP4 (720p/1080p/4K). **series** — a whole docs site to a planned video series. One timeline drives picture, music, voice and captions; stills before any full render; a check on the finished MP4 |
 
 </details>
 
@@ -188,7 +186,7 @@ current and keeps its own licence. Skip all of them with `--no-companions`.
 |---|---|---|
 | [graphify](https://github.com/Graphify-Labs/graphify) | Turns a codebase into a queryable knowledge graph — structural questions answered in seconds instead of a grep sweep | `uv tool install graphifyy` then `graphify install --platform claude` |
 | [ponytail](https://github.com/dietrichgebert/ponytail) | Minimalism ladder applied to every response — skip it, reuse, stdlib, native, existing dep, one line, minimum that works | `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` |
-| Motion skills | The film skills `motion-video` routes to: [cinetic](https://github.com/Leonxlnx/cinetic) (MIT; renders with Remotion, which has its own licence), [reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) and [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) (Apache-2.0; uses GSAP under its own licence). Found via [Artem Novitckii's reel](https://www.facebook.com/reel/1150001121169234) | cinetic and reanimate: `npx skills add <repo> -g -y --agent claude-code`; motionmaxxing: `git clone` into `~/.claude/skills/motionmaxxing` as its README says. Skip with `--no-motion` |
+| Motion skills | The film skills `make-video` (film mode) routes to, plus Remotion's own [agent skills](https://github.com/remotion-dev/skills) (`remotion-best-practices`): [cinetic](https://github.com/Leonxlnx/cinetic) (MIT; renders with Remotion, which has its own licence), [reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) and [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) (Apache-2.0; uses GSAP under its own licence). Found via [Artem Novitckii's reel](https://www.facebook.com/reel/1150001121169234) | cinetic and reanimate: `npx skills add <repo> -g -y --agent claude-code`; motionmaxxing: `git clone` into `~/.claude/skills/motionmaxxing` as its README says. Skip with `--no-motion` |
 | Design skills | The skills `ui-ux-sop` routes to: [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill), [interface-design](https://github.com/Dammyjay93/interface-design), [impeccable](https://github.com/pbakaus/impeccable), [emilkowalski/skills](https://github.com/emilkowalski/skills), [shadcn](https://github.com/shadcn-ui/ui), [unslop](https://github.com/heydamir/unslop) (CC-BY-4.0), [design-extract](https://github.com/Manavarya09/design-extract), [playwright-cli](https://github.com/microsoft/playwright-cli). The last three found via [Chase AI's reel](https://www.facebook.com/reel/1646972863639764) | `npx skills add <repo> -g -y --agent claude-code` (needs Node; skipped with a hint otherwise) |
 
 **Where they are wired in:**
@@ -198,7 +196,7 @@ current and keeps its own licence. Skip all of them with `--no-companions`.
 | graphify | `repo-research`, `project-ddd`, `debugging` | `software-architect`, `fleet-auditor` |
 | ponytail | `design-patterns`, `php-best-practices`, `performance-tuning` | `code-reviewer`, `laravel-developer`, `typescript-developer`, `go-developer`, `python-developer` |
 | Design skills | `ui-ux-sop`, `product-blueprint` | `ui-designer` |
-| Motion skills | `motion-video` | — |
+| Motion skills | `make-video` | — |
 
 Both are accelerators, not prerequisites — every skill falls back to its normal approach when
 the companion is absent, and the installer reports a skip rather than failing.
@@ -228,10 +226,11 @@ Useful flags:
 bash install.sh --dry-run                     # preview without writing
 bash install.sh --only kickoff-pest-testing   # install a single skill, agent or command
 bash install.sh --no-companions               # skip graphify and ponytail
-bash install.sh --no-motion                   # skip only the motion skills (cinetic, reanimate, motionmaxxing)
+bash install.sh --no-motion                   # skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices)
 bash install.sh --no-output-format            # skip the TLDR+table block in ~/.claude/CLAUDE.md
 bash install.sh --no-ui-sop                   # skip the UI/UX SOP block in ~/.claude/CLAUDE.md
 bash install.sh --no-project-start            # skip the Project Start block in ~/.claude/CLAUDE.md
+bash install.sh --no-make-video               # skip the Video Work block in ~/.claude/CLAUDE.md
 bash install.sh --no-browser-rules            # skip the browser-sessions block in ~/.claude/CLAUDE.md
 ```
 

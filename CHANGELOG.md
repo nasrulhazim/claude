@@ -5,6 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.22.0] - 2026-12-19
+
+### Added
+
+- `make-video` skill — one entry point for every video. `/make-video <brief, URL, docs page or docs
+  site>` picks the mode, reads only that mode's reference file and runs the job: brand from
+  `DESIGN.md`, `extract-design` or the live site, one timeline that picture, music, voice and
+  captions follow (`references/timeline-contract.md`), stills before any full render, and a check on
+  the finished MP4. Modes: `film` (Remotion through cinetic, with `remotion-best-practices`; routes
+  to motionmaxxing or reanimate when the input calls for them), `docs` (the bundled frame engine)
+  and `series` (planning). See ADR 0002
+- `remotion-dev/skills` (`remotion-best-practices`) as a motion companion, installed with the others
+- `make-video` managed block in `~/.claude/CLAUDE.md` (skip with `--no-make-video`): any video work
+  loads `make-video` first
+
+### Changed
+
+- `docs-explainer-video`, `docs-video-series` and `motion-video` are folded into `make-video` as its
+  `docs`, `series` and `film` modes. Their reference files moved with them; the installer removes
+  the old copies through `migrations.txt`. Commands change from `/video …`, `/video series …` and
+  `/motion …` to `/make-video …`
+- The beat grid, captions and render-check scripts unpack to `timing/` (was `toolkit/`) so they no
+  longer share a folder with the docs frame engine
+- Plugin counts to 44 skills
+
 ## [2.21.0] - 2026-12-19
 
 ### Added

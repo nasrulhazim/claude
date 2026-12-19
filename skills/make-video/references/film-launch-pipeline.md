@@ -17,7 +17,7 @@ do not shortcut it from here.
 ## 1. Route (this skill)
 
 Pick cinetic (brief → film, Remotion) or motionmaxxing (site → brand film, HTML + GSAP) with
-`references/routing.md`. reanimate joins only when one beat should reproduce a specific motion from a
+`references/film-routing.md`. reanimate joins only when one beat should reproduce a specific motion from a
 reference; it builds that one component, which the film skill then places.
 
 ## 2. Story and storyboard (film skill)

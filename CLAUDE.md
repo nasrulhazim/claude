@@ -122,7 +122,7 @@ from the skills and agents that use them. None is copied into this repo. Wiring:
 | graphify | `repo-research`, `project-ddd`, `debugging` | `software-architect`, `fleet-auditor` |
 | ponytail | `design-patterns`, `php-best-practices`, `performance-tuning` | `code-reviewer`, `laravel-developer`, `typescript-developer`, `go-developer`, `python-developer` |
 | Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn, unslop, design-extract, playwright-cli) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer` |
-| Motion skills (cinetic, reanimate, motionmaxxing) | `motion-video` (librosa beat grid + WhisperX captions on top) | — |
+| Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices) | `make-video` film mode (librosa beat grid + WhisperX captions on top) | — |
 
 ## Managed Preference Blocks
 
@@ -136,6 +136,7 @@ touching the user's own instructions. Each block has its own opt-out flag.
 | `output-format` | `templates/output-format.md` | `--no-output-format` | Default **TLDR + tables**; `/output <mode>` switches per session |
 | `browser` | `templates/browser-behavior.md` | `--no-browser-rules` | Never resize the browser window — user's real screen size, full screen stays full screen, unless their prompt asks otherwise |
 | `ui-ux` | `templates/ui-ux-sop.md` | `--no-ui-sop` | Any UI/UX work loads the `ui-ux-sop` skill first; subagents are briefed to do the same |
+| `make-video` | `templates/make-video.md` | `--no-make-video` | Any video work loads the `make-video` skill first and calls it once; it picks the mode |
 
 Adding another block = one new template file + one `install_managed_block` call + its flag.
 

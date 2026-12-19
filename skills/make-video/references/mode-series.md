@@ -1,48 +1,26 @@
----
-name: docs-video-series
-metadata:
-  compatible_agents: [claude-code, codex-cli, gemini-cli, cursor, chatgpt, gemini]
-  tags: [video, documentation, content-plan, series, triage, explainer, shorts, marketing, roadmap]
-description: >
-  Studies every page of a product's documentation site and turns it into a production-ready
-  explainer video series plan: per-page notes in a fixed shape, a triage of each page (own
-  video, merge, feeds another video, no video, hold), a series map grouped into walkthrough,
-  concept, data and admin videos with lengths, hooks taken from the docs' own warnings and a
-  status column, nine-scene sheets for the first wave, beat outlines for later waves, 9:16
-  gotcha shorts, a trailer, the scene patterns the video engine still lacks, a log of docs
-  claims to fix before filming, and a gated wave roadmap. Plans what docs-explainer-video then
-  renders. Vendor-neutral. Use this skill whenever the user asks to "plan videos for all our
-  docs", "study the documentation and plan a video series", "which docs pages deserve a video",
-  "turn the whole docs site into videos", "content plan for product tutorials", "kaji semua
-  dokumentasi dan rancang video", "rancang siri video untuk docs", "page mana patut jadi video",
-  or "buat pelan video tutorial produk".
----
+# Mode: series
 
-# Docs Video Series
+A whole documentation site becomes a video series plan the team can work through: which pages become
+videos, in what format, in what order, with scene sheets for the first wave and a tracker for the
+rest. This mode plans and renders nothing; each planned video is then made with
+`/make-video docs <page>`.
 
-Turns a whole documentation site into a video series plan the team can work through: which pages become videos, in what format, in what order, with scene sheets for the first wave and a tracker for the rest. It plans; `docs-explainer-video` renders each video.
+The plan is a document people keep and update, not a chat answer. The approved reference is the G8Deck
+plan in `references/example-g8deck-series.md`: 29 pages became 20 videos, 6 shorts and a trailer in
+three waves.
 
-The plan is a document people keep and update, not a chat answer. The approved reference is the G8Deck plan in `references/example-g8deck-series.md`: 29 pages became 20 videos, 6 shorts and a trailer in three waves.
+**Use it when** a docs site, or a large section of one (10+ pages), should become a planned set of
+videos, or a plan exists and pages have changed since. **Not for** one page to one video (docs mode),
+marketing campaigns not grounded in docs (`product-brand-kit`), or fixing the docs themselves
+(`project-docs`).
 
-## Command Reference
-
-| Command | Description |
+| Step command | What it does |
 |---|---|
-| `/video series <docs-url>` | Full run: inventory → notes → triage → plan document |
-| `/video series inventory <docs-url>` | List every docs page from the sidebar or index, grouped as the site groups them |
-| `/video series triage` | Decide video / merge / feeds / none / hold for each page |
-| `/video series wave <n>` | Write full scene sheets for wave *n* |
-| `/video series update` | Re-read changed pages and refresh the plan's rows |
-
-## When to Use
-
-- A docs site, or a large section of one (10+ pages), should become a planned set of videos.
-- A plan exists and pages have changed since it was written.
-
-**Not for:**
-- One page to one video: use `docs-explainer-video` directly.
-- Marketing campaigns not grounded in docs: use `product-brand-kit`.
-- Writing or fixing the docs themselves: use `project-docs`.
+| `/make-video series <docs-url>` | Full run: inventory → notes → triage → plan document |
+| `/make-video series inventory <docs-url>` | List every docs page from the sidebar or index, grouped as the site groups them |
+| `/make-video series triage` | Decide video / merge / feeds / none / hold for each page |
+| `/make-video series wave <n>` | Write full scene sheets for wave *n* |
+| `/make-video series update` | Re-read changed pages and refresh the plan's rows |
 
 ## 1. Inventory
 
@@ -109,7 +87,7 @@ Put the strongest "why this product" stories in wave 1. Use these as signals:
 
 ## 5. Write the waves
 
-- **Wave 1:** full nine-scene sheets on the `docs-explainer-video` arc. Each sheet has #, time, scene, what moves (exact UI names and numbers from the notes) and pattern. Mark every pattern the engine lacks as *(new)*.
+- **Wave 1:** full nine-scene sheets on the docs-mode arc (`references/mode-docs.md`). Each sheet has #, time, scene, what moves (exact UI names and numbers from the notes) and pattern. Mark every pattern the engine lacks as *(new)*.
 - **Later waves:** one row each, with beats, facts to keep on screen and a signature visual. Full sheets are written when a video moves to Scripting.
 - **Shorts:** hook (2s) → trap (6s) → fix (6s) → logo + docs URL (3s), each tied to a parent video so its scenes are reused.
 
@@ -171,14 +149,3 @@ Deliver it as a shareable, editable document: the environment's document tool if
 - [ ] Docs issues are logged, the doubtful claims were put to the user, and dependent videos are on Hold
 - [ ] Roadmap shows engine work, waves and gates; no invented dates
 - [ ] The plan is an editable, shareable document; the reply names the first decision needed
-
----
-
-## Reference Files
-
-| File | Read When |
-|---|---|
-| `references/page-notes-template.md` | Recording notes for each page (step 2); briefing sub-agents |
-| `references/triage-rubric.md` | Deciding video / merge / feeds / no video / hold, and grouping into series (steps 3–4) |
-| `references/plan-template.md` | Writing the plan document: section order, table headers, scene-sheet and shorts formats |
-| `references/example-g8deck-series.md` | Calibrating: a complete approved plan for a 29-page docs site |

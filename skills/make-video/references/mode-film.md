@@ -1,57 +1,29 @@
----
-name: motion-video
-metadata:
-  compatible_agents: [claude-code, codex-cli, gemini-cli, cursor]
-  tags: [video, motion-graphics, launch-video, animation, remotion, gsap, beat-sync, captions, whisperx, librosa, cinetic, reanimate, motionmaxxing]
-description: >
-  Routes motion-design work to the right upstream skill and adds what those skills lack: a beat grid
-  measured from the real music bed (librosa) and captions timed to the millisecond from a recorded
-  voice (WhisperX). cinetic directs launch films from a text brief in Remotion, reanimate clones an
-  animation from a live site or video and proves the match frame by frame, and motionmaxxing builds
-  brand films with measured easing and fixes stiff AI motion. This skill picks one, hands it beat and
-  caption files in the format it reads, and gates the final render (cuts on the grid, captions within
-  two frames, audio and video the same length). Use it when the user asks to make a launch or product
-  promo video, animate something, copy an animation from a site, make motion feel less AI, sync cuts
-  to the music, or add captions/subtitles — including "buat video launch", "tiru animasi dari website
-  ni", "ikut beat" or "tambah sarikata pada video".
----
+# Mode: film
 
-# Motion Video
+A launch film, product promo, feature reveal, teaser, social clip, logo sting or kinetic-type piece;
+an animation someone saw and wants rebuilt in their own code; or a film whose motion looks stiff. This
+mode picks which upstream film skill does the work, measures the music and the voice, and checks the
+result. The film skills are companions installed from their own repositories (never copied into the
+toolkit); librosa and WhisperX are Python libraries installed on first use.
 
-One entry point for motion work. It decides which upstream skill does the film, measures the music
-and the voice, and checks the result. The three film skills are companions installed from their own
-repositories by `install.sh` (never copied here); librosa and WhisperX are Python libraries installed
-on first use.
+**Engine:** Remotion, through cinetic, unless the input calls for one of the other two (see step 1).
 
-Credit: the set of five comes from a public reel by Artem Novitckii. Each tool belongs to its
-authors and keeps its own licence (see `references/routing.md`).
+Credit: the set of five comes from a public reel by Artem Novitckii. Each tool belongs to its authors
+and keeps its own licence (see `references/film-routing.md`).
 
-## Command Reference
+**Not for this mode:** live-action editing, talking heads or AI-generated footage; a brand from
+scratch (run `product-brand-kit` first, then come back with the brand).
 
-| Command | Description |
+| Step command | What it does |
 |---|---|
-| `/motion route <brief>` | Pick cinetic, reanimate, motionmaxxing or `docs-explainer-video` for the job, and say why in one line |
-| `/motion beats <music>` | Beat grid from the music bed → `beats.json` and the `beats(bpm, offset)` call for cinetic |
-| `/motion captions <voice>` | WhisperX word timings → `words.json`, `lines.json`, `.srt`, `.vtt`, frame table |
-| `/motion launch <brief>` | The full 60-second launch film: route, music, build, voice, captions, verify |
-| `/motion check <mp4>` | The verification gate on a finished render |
-
-## When to Use
-
-- A launch film, product promo, feature reveal, teaser, social clip, logo sting or kinetic-type piece.
-- An animation someone saw on a site or in a video that should be rebuilt in the user's own code.
-- A film that already exists but whose motion looks stiff, linear or "made by AI".
-- Cuts and hits that should land on the music, or captions that should follow a recorded voice.
-
-**Not for:**
-- A video made from one documentation page; use `docs-explainer-video` (it has its own engine, music and narrator).
-- Planning a series of videos for a whole docs site; use `docs-video-series`.
-- A brand from scratch; run `product-brand-kit` first, then come back with the brand.
-- Live-action editing, talking heads or AI-generated footage.
+| `/make-video film <brief>` | The whole run: route, music, build, voice, captions, verify |
+| `/make-video beats <music>` | Beat grid from the music bed → `beats.json` and the `beats(bpm, offset)` call for cinetic |
+| `/make-video captions <voice>` | WhisperX word timings → `words.json`, `lines.json`, `.srt`, `.vtt`, frame table |
+| `/make-video check <mp4>` | The verification gate on a finished render |
 
 ## 1. Route the job
 
-Read `references/routing.md` and pick exactly one film skill. Say the pick and the reason in one line
+Read `references/film-routing.md` and pick exactly one film skill. Say the pick and the reason in one line
 before any work. The short version:
 
 | The user has | Use |
@@ -59,23 +31,27 @@ before any work. The short version:
 | A brief or a product and wants a film ("make a launch video for X") | **cinetic** (Remotion, React) |
 | A URL, gif or video of motion they want rebuilt in their code | **reanimate** |
 | A website and wants a brand film, or a film whose motion feels stiff | **motionmaxxing** (HTML + GSAP) |
-| A docs page | `docs-explainer-video` (this toolkit) |
+| A docs page | Not this mode: `references/mode-docs.md` |
 
 If the user's project already uses Remotion, prefer cinetic; if it is plain HTML or GSAP, prefer
 motionmaxxing. Never run two film skills on one film: their runtimes, timing rules and review gates
 differ, and a film built by one and patched by the other matches neither.
 
-Then hand control to that skill and follow its own method. This skill only adds steps 2, 3 and 5.
+Then hand control to that skill and follow its own method. This mode only adds steps 2, 3 and 5.
+
+When the pick is cinetic, also load `remotion-best-practices` (from `remotion-dev/skills`) before
+writing any composition, and keep the film's durations, cut frames, music offsets and caption path in
+one `timeline.json` as `references/timeline-contract.md` describes.
 
 ## 2. Measure the music (librosa)
 
 Unpack the toolkit once, then run the beat grid on the actual bed the film will use:
 
 ```bash
-# write toolkit/unpack.py from the first block of references/toolkit-audio.md, then:
-python3 toolkit/unpack.py toolkit references/toolkit-audio.md
-bash toolkit/scripts/setup.sh                       # librosa + soundfile; WhisperX only with WITH_WHISPERX=1
-python3 toolkit/scripts/beatgrid.py film/audio/music.wav --fps 30 --start 12.4 --enter-at 18 --out film/beats.json
+# write timing/unpack.py from the first block of references/beat-caption-scripts.md, then:
+python3 timing/unpack.py timing references/beat-caption-scripts.md
+bash timing/scripts/setup.sh                       # librosa + soundfile; WhisperX only with WITH_WHISPERX=1
+python3 timing/scripts/beatgrid.py film/audio/music.wav --fps 30 --start 12.4 --enter-at 18 --out film/beats.json
 ```
 
 `--start` is how far into the file the film's music begins (cinetic's `startFrom`, seconds) and
@@ -99,8 +75,8 @@ speech. Generated voices from motionmaxxing's `voice.py` already come with word 
 WhisperX over them.
 
 ```bash
-WITH_WHISPERX=1 bash toolkit/scripts/setup.sh       # once; pulls PyTorch (several GB)
-python3 toolkit/scripts/captions.py film/audio/vo.wav --language en --fps 30 --lead 2 --out-dir film/audio
+WITH_WHISPERX=1 bash timing/scripts/setup.sh       # once; pulls PyTorch (several GB)
+python3 timing/scripts/captions.py film/audio/vo.wav --language en --fps 30 --lead 2 --out-dir film/audio
 ```
 
 | Output | Read by |
@@ -118,31 +94,32 @@ segment timing with words spread by length; the script says so. Check those capt
 Follow the chosen skill's own steps, unchanged: cinetic's director method and kit, reanimate's
 record → spec → build → compare loop, motionmaxxing's idea, storyboard and gates. Give it `beats.json`
 and the caption files from steps 2 and 3. For the full launch-film sequence see
-`references/launch-pipeline.md`.
+`references/film-launch-pipeline.md`.
 
 ## 5. Verify the render
 
 ```bash
-python3 toolkit/scripts/check_render.py film/out.mp4 --beats film/beats.json --captions film/audio/vo.srt
+python3 timing/scripts/check_render.py film/out.mp4 --beats film/beats.json --captions film/audio/vo.srt
 ```
 
 It reports audio and video stream lengths, how far each detected cut sits from the nearest beat, and
 whether any caption runs past the end of the film. Then do the chosen skill's own review (cinetic's
 frame tools, reanimate's comparison sheets, motionmaxxing's `look.py` gates). Both must pass.
 
-## Companion: cinetic, reanimate, motionmaxxing
+## The film companions
 
 Installed by `install.sh` from upstream (`--no-motion` skips them, `--no-companions` skips all).
 
 | Companion | Install by hand | Needs |
 |---|---|---|
+| remotion-best-practices | `npx skills add remotion-dev/skills -g -y --agent claude-code` | A Remotion project (cinetic creates one) |
 | cinetic | `npx skills add Leonxlnx/cinetic -g -y --agent claude-code` | Node 22+, ffmpeg 6+, Chromium; Remotion licence for companies over 3 people |
 | reanimate | `npx skills add NiazMorshed2007/reanimate -g -y --agent claude-code` | Bun 1.1+, macOS or Linux; downloads ffmpeg and Chromium (~250 MB) on first run |
 | motionmaxxing | `git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing` | Node 22+, Python 3, ffmpeg, Chrome; optional `ELEVENLABS_API_KEY`; bundles GSAP under GreenSock's own licence |
 
-**Fallback when none is installed:** say so, then build with `docs-explainer-video`'s engine (frames as
-a pure function of time, its music and SFX), using `beats.json` for cut times. The beat and caption
-scripts in this skill work on their own with any engine.
+**Fallback when none is installed:** say so, then build with the docs-mode frame engine (`references/mode-docs.md`: frames
+as a pure function of time, its music and SFX), using `beats.json` for cut times. The beat and caption
+scripts work on their own with any engine.
 
 ## Common Rationalizations
 
@@ -162,7 +139,7 @@ scripts in this skill work on their own with any engine.
 - `beatgrid.py` warned of drift and the film still uses a fixed `beats(bpm, offset)` grid.
 - Captions in Malay or another language with no alignment model, not checked by ear.
 - Audio and video streams of different lengths in the final MP4.
-- Any upstream skill's files committed into this repository.
+- Any upstream skill's files committed into the toolkit repository.
 - A cloned animation from a third-party site shipped as-is in a product, without the user's own content and design on top.
 
 ## Verification
@@ -173,13 +150,3 @@ scripts in this skill work on their own with any engine.
 - [ ] Captions (if any) come from the real voice; none runs past the end; `.srt` delivered
 - [ ] `check_render.py` passes and the chosen skill's own review passes
 - [ ] Music licence, Remotion licence (cinetic) and GSAP licence (motionmaxxing) were stated to the user where they apply
-
----
-
-## Reference Files
-
-| File | Read When |
-|---|---|
-| `references/routing.md` | Choosing the film skill; requirements, licences and credits for each of the five tools |
-| `references/toolkit-audio.md` | Unpacking `setup.sh`, `beatgrid.py`, `captions.py` and `check_render.py` |
-| `references/launch-pipeline.md` | Running the full 60-second launch film from brief to delivered MP4 |

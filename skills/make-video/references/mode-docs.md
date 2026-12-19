@@ -1,52 +1,25 @@
----
-name: docs-explainer-video
-metadata:
-  compatible_agents: [claude-code, codex-cli, gemini-cli, cursor, chatgpt, gemini]
-  tags: [video, explainer, documentation, tutorial, motion-graphics, playwright, ffmpeg, audio, narration, voice-over, tts, branding, marketing]
-description: >
-  Turns a product documentation page into a branded ~60-second explainer video with a narrator,
-  music and sound effects synced to the picture, rendered deterministically to 720p, 1080p or 4K MP4. It
-  maps doc sections to nine scene patterns (title, wizard form, single-path form, word-by-word
-  sentence builder, topology diagram, review with guards, pipeline, "it's live" browser scene,
-  end card), takes the real logo, colours and fonts from the product's live site, draws every frame
-  as a pure function of time in a headless browser, synthesises a licence-free music bed and SFX from
-  the same timeline, narrates timed lines with a local text-to-speech voice (pronunciation map, overrun
-  check, music ducked under the voice), and ships an editable source project. Vendor-neutral: works in any assistant;
-  ones without a shell produce the project and the user renders it with one command. Use this skill
-  whenever the user asks to "make a video from this doc", "explainer video for this page",
-  "tutorial video for the getting-started guide", "turn the docs into a video", "product walkthrough
-  video", "render it in 1080p / 4K", "add a voice-over", "narrate the video", "buat video dari dokumentasi ni", "buat video explainer untuk
-  page ni", "jadikan docs ni video", "buat video tutorial produk", "tambah suara / voice over", or "render video resolusi tinggi".
----
+# Mode: docs
 
-# Docs Explainer Video
+One documentation page becomes a ~60-second explainer that walks a viewer through the guide in the
+product's real brand, with a narrator, music and sound effects synced to the picture. Output is an MP4
+plus an editable source project.
 
-Turns one documentation page into a ~60-second explainer that walks a viewer through the guide in the product's real brand, with a narrator, music and sound effects synced to the picture. Output is an MP4 plus an editable source project.
+**Engine:** the bundled frame engine. Every frame is drawn as a pure function of time in a headless
+browser, and the music bed and SFX are synthesised from the same timeline, so nothing needs a licence
+or a network. Its code (engine, render, audio and narration scripts, starter brand and a complete
+narrated example) lives in `references/toolkit-*.md` as marked blocks; one unpack command writes them
+to disk. That is also why this mode works in any assistant: those with a shell render end to end, and
+chat-only ones hand the user a project to render locally.
 
-The skill is plain Markdown. Its code (engine, render, audio and narration scripts, starter brand and a complete narrated example) lives in `references/toolkit-*.md` as marked blocks, and one unpack command writes them to disk. That makes it work in any assistant: those with a shell render end to end, and chat-only ones hand the user a project to render locally.
+**Not for this mode:** a page that needs more than about 90 seconds (split it, or plan the site with
+`references/mode-series.md`); live-action, talking heads or AI-generated footage.
 
-## Command Reference
-
-| Command | Description |
+| Step command | What it does |
 |---|---|
-| `/video plan <docs-url>` | Read the page and fill the brief: scene table, facts to keep, liberties, fictional data |
-| `/video brand <site-url>` | Extract logo, colour variables and fonts into `brand.js` |
-| `/video build` | Unpack the toolkit, create the project, write `scenes.js` |
-| `/video stills` | One still per scene in a contact sheet; review before rendering |
-| `/video voice` | Write `narration.json`, synthesise it, and fix any line that overruns its scene |
-| `/video render [720\|1080\|2160]` | Timeline → music + SFX → narration → frames → MP4 (720p preview first) |
-| `/video deliver` | MP4 + source zip + summary of scenes, fictional data and next step |
-
-## When to Use
-
-- A docs, guide, tutorial or getting-started page should become a short video for a launch, onboarding, a social post or a training session.
-- The user asks for a higher-resolution re-render of a project made with this skill.
-
-**Not for:**
-- Live-action or screen-recorded video.
-- Talking heads or AI-generated footage.
-- Videos longer than about 90s; split those into a series of one page each.
-- A brand identity from scratch; use `product-brand-kit` first.
+| `/make-video docs <docs-url>` | The whole run, steps 1 to 7 |
+| `/make-video stills` | One still per scene in a contact sheet; review before rendering |
+| `/make-video voice` | Write `narration.json`, synthesise it, fix any line that overruns its scene |
+| `/make-video render [720\|1080\|2160]` | Timeline → music + SFX → narration → frames → MP4 (720p preview first) |
 
 ## 1. Read the source
 
@@ -72,7 +45,8 @@ Fill `references/brief-template.md`, mapping one doc section to one pattern from
 
 ## 3. Get the real brand
 
-Follow `references/brand-template.md`:
+The base skill has already looked for `DESIGN.md` and run `extract-design` if it is installed. Map what it found
+into `brand.js`; when neither was available, follow `references/brand-template.md`:
 
 1. Read the `:root` colour variables and header logo SVG from the live site with page JavaScript.
 2. Map them to `brand.js`.
@@ -150,7 +124,7 @@ Reply with:
 - a table of what each scene shows;
 - what's fictional (sample data, mock UI), with an offer to use real screenshots;
 - a note that MP4s can't hold links, so the URL goes in the upload description;
-- one next step (9:16 cut, a different voice, a second page).
+- one next step (9:16 cut, a different voice, a second page, or `/make-video series` for the whole site).
 
 ## Other assistants
 
@@ -201,18 +175,3 @@ Reply with:
 - [ ] MP4 has video and audio streams of equal duration; loudness checked
 - [ ] If narrated: no overruns, pronunciations come from `say`, and a person has listened
 - [ ] Source zip excludes `frames_*`; fictional data and the link-in-description note were stated
-
----
-
-## Reference Files
-
-| File | Read When |
-|---|---|
-| `references/scene-patterns.md` | Planning scenes; choosing helpers, sound cues and timeline keys |
-| `references/brief-template.md` | Writing the scene sheet before building |
-| `references/brand-template.md` | Extracting the brand from a site and filling `brand.js` |
-| `references/narration-guide.md` | Writing `narration.json`: timing rules, voices, pronunciation, review |
-| `references/toolkit-scripts.md` | Unpacking the toolkit; setup, render, capture, narration, fonts and contact-sheet scripts |
-| `references/toolkit-engine.md` | Changing motion, camera or HUD behaviour (rare; normally untouched) |
-| `references/toolkit-audio.md` | Adjusting the music sections or SFX palette |
-| `references/example-g8deck.md` | Starting `scenes.js` and `narration.json`: the complete approved example to copy from |

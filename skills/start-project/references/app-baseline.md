@@ -81,7 +81,7 @@ After 1–6, capture the real flow end to end at the user's window size (never r
 | Output | Skill |
 |---|---|
 | "How it works" explainer artifact: swimlane flow by role (ReactFlow) + step-by-step timeline, every step beside its screenshot | `ui-ux-sop`, artifact guide |
-| Narrated explainer video | `docs-explainer-video` |
+| Narrated explainer video | `make-video` (docs mode) |
 
 Re-take the screenshots whenever the shell, auth pages or logo change.
 

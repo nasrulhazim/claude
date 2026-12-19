@@ -20,3 +20,9 @@ self-update:project-conventions
 # ~/.claude/skills/pest-testing — the installer targets $HOME, so a
 # project-level skill written by Boost is never touched.
 skills/pest-testing:skills/kickoff-pest-testing
+
+# Three video skills folded into one. `make-video` is the single entry point;
+# each old skill is now a mode inside it (docs, series, film).
+skills/docs-explainer-video:skills/make-video
+skills/docs-video-series:skills/make-video
+skills/motion-video:skills/make-video

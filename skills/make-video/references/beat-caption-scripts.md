@@ -4,8 +4,8 @@ Write `unpack.py` first (the first block below, copied verbatim), then run it ov
 every script:
 
 ```bash
-python3 toolkit/unpack.py toolkit references/toolkit-audio.md
-bash toolkit/scripts/setup.sh                    # librosa; add WITH_WHISPERX=1 for captions
+python3 timing/unpack.py timing references/beat-caption-scripts.md
+bash timing/scripts/setup.sh                    # librosa; add WITH_WHISPERX=1 for captions
 ```
 
 | File | Role |
@@ -42,7 +42,7 @@ print(f"unpacked {n} files -> {out}")
 <!-- file: scripts/setup.sh -->
 ````bash
 #!/usr/bin/env bash
-# One-time setup for the motion-video audio scripts. Safe to rerun.
+# One-time setup for the make-video audio scripts. Safe to rerun.
 # Default: librosa + soundfile (small). WITH_WHISPERX=1 also installs WhisperX (pulls PyTorch, several GB).
 set -euo pipefail
 command -v python3 >/dev/null || { echo "install python3 first"; exit 1; }
@@ -115,7 +115,7 @@ def main():
         import numpy as np
         import librosa
     except ImportError:
-        fail("librosa is not installed: run toolkit/scripts/setup.sh "
+        fail("librosa is not installed: run timing/scripts/setup.sh "
              "(fallback: give cinetic the track's published BPM, beats(bpm, offset))")
 
     hop = 512
@@ -252,7 +252,7 @@ def transcribe(audio, a):
     try:
         import whisperx
     except ImportError:
-        fail("whisperx is not installed: WITH_WHISPERX=1 bash toolkit/scripts/setup.sh "
+        fail("whisperx is not installed: WITH_WHISPERX=1 bash timing/scripts/setup.sh "
              "(fallback: openai-whisper with --word_timestamps True, or time captions from the script)")
     device = a.device
     if device is None:
@@ -443,7 +443,7 @@ if __name__ == "__main__":
 <!-- file: scripts/check_render.py -->
 ````python
 #!/usr/bin/env python3
-"""check_render.py - the motion-video gate on a finished render.
+"""check_render.py - the make-video gate on a finished render.
 
 Usage:
   python3 check_render.py film.mp4 [--beats beats.json] [--captions vo.srt] [--scene 0.3] [--tolerance 2]

@@ -229,12 +229,11 @@ Skills for non-code deliverables.
 - **courseware-builder** — Transforms technical
   topics into interactive HTML slide decks with
   animated diagrams and code examples
-- **docs-explainer-video** — Turns a docs page
-  into a branded, narrated 60s explainer MP4 with
-  synced music and SFX, rendered at 720p, 1080p or 4K
-- **docs-video-series** — Studies a whole docs
-  site and plans the video series: triage,
-  hooks, wave-1 scene sheets, shorts, roadmap
+- **make-video** — One call for any video. It
+  picks the mode: `film` (launch film or promo on
+  Remotion), `docs` (a docs page to a narrated 60s
+  explainer MP4) or `series` (a docs site to a
+  planned video series)
 
 ### Meta Skills
 

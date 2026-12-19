@@ -26,7 +26,7 @@ The three skills are installed from upstream by `install.sh`. The two libraries 
 | "Copy the hero animation from stripe.com into our landing page" | reanimate | Output is code in the user's project, not a video |
 | A website URL and "make a brand film", or "this animation looks stiff / AI" | motionmaxxing | Captures the brand from the site; its easing library and gates target exactly this |
 | Plain HTML or GSAP project | motionmaxxing | Same runtime |
-| One docs page to a narrated explainer | `docs-explainer-video` | Has its own scene patterns, narrator and music |
+| One docs page to a narrated explainer | docs mode (`references/mode-docs.md`) | Has its own scene patterns, narrator and music |
 
 When two rows match, ask one question: "Is the output a video file or code in your app?" Code means
 reanimate; a video means cinetic or motionmaxxing, chosen by the runtime the user already has.

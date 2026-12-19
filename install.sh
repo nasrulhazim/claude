@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Claude Toolkit Installer — skills, agents and commands
-# Version: 2.21.0
+# Version: 2.22.0
 # Usage (remote): curl -fsSL https://raw.githubusercontent.com/nasrulhazim/claude/main/install.sh | bash
 # Usage (local):  bash install.sh [--dry-run] [--only <name>]
 #
@@ -9,11 +9,12 @@
 #   --dry-run            Show what would be installed/removed without writing anything
 #   --only <name>        Install a single skill, agent or command by name
 #   --no-companions      Skip the companion tools (graphify, ponytail, design skills, motion skills)
-#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing)
+#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices)
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
 #   --no-browser-rules   Skip the browser-sessions block in ~/.claude/CLAUDE.md
 #   --no-ui-sop          Skip the UI/UX SOP block in ~/.claude/CLAUDE.md
 #   --no-project-start   Skip the Project Start block in ~/.claude/CLAUDE.md
+#   --no-make-video      Skip the Video Work block in ~/.claude/CLAUDE.md
 
 set -e
 
@@ -26,6 +27,7 @@ OUTPUT_FORMAT=1
 BROWSER_RULES=1
 UI_SOP=1
 PROJECT_START=1
+MAKE_VIDEO=1
 while [ $# -gt 0 ]; do
     case "$1" in
         --dry-run) DRY_RUN=1 ;;
@@ -36,6 +38,7 @@ while [ $# -gt 0 ]; do
         --no-browser-rules) BROWSER_RULES=0 ;;
         --no-ui-sop) UI_SOP=0 ;;
         --no-project-start) PROJECT_START=0 ;;
+        --no-make-video) MAKE_VIDEO=0 ;;
         *) echo "Unknown option: $1"; exit 1 ;;
     esac
     shift
@@ -44,7 +47,7 @@ done
 echo ""
 echo "Claude Toolkit Installer"
 echo "========================"
-echo "Version: 2.21.0"
+echo "Version: 2.22.0"
 [ $DRY_RUN -eq 1 ] && echo "(dry run — nothing will be written)"
 echo ""
 
@@ -293,12 +296,13 @@ install_managed_block() {
     echo -e "  ${GREEN}✓${NC} $label → ~/.claude/CLAUDE.md"
 }
 
-if [ $OUTPUT_FORMAT -eq 1 ] || [ $BROWSER_RULES -eq 1 ] || [ $UI_SOP -eq 1 ] || [ $PROJECT_START -eq 1 ]; then
+if [ $OUTPUT_FORMAT -eq 1 ] || [ $BROWSER_RULES -eq 1 ] || [ $UI_SOP -eq 1 ] || [ $PROJECT_START -eq 1 ] || [ $MAKE_VIDEO -eq 1 ]; then
     echo -e "${BLUE}Preferences${NC}"
     [ $OUTPUT_FORMAT -eq 1 ] && { install_managed_block "output-format" "output-format.md" "output format (TLDR + tables)" || true; }
     [ $BROWSER_RULES -eq 1 ] && { install_managed_block "browser" "browser-behavior.md" "browser sessions (never resize)" || true; }
     [ $UI_SOP -eq 1 ] && { install_managed_block "ui-ux" "ui-ux-sop.md" "UI/UX SOP (load ui-ux-sop first)" || true; }
     [ $PROJECT_START -eq 1 ] && { install_managed_block "project-start" "project-start.md" "project start (start-project, private repos, app baseline)" || true; }
+    [ $MAKE_VIDEO -eq 1 ] && { install_managed_block "make-video" "make-video.md" "video work (load make-video first)" || true; }
     echo ""
 fi
 
@@ -370,11 +374,13 @@ install_design_skills() {
     done
 }
 
-# Motion skills routed by motion-video — each from its own upstream, never vendored.
-# cinetic and reanimate install through the skills CLI; motionmaxxing documents a git clone.
+# Motion skills used by make-video (film mode) — each from its own upstream, never vendored.
+# cinetic, reanimate and Remotion's own skills install through the skills CLI; motionmaxxing
+# documents a git clone.
 install_motion_skills() {
     local repo name
-    for repo in Leonxlnx/cinetic:cinetic NiazMorshed2007/reanimate:reanimate; do
+    for repo in Leonxlnx/cinetic:cinetic NiazMorshed2007/reanimate:reanimate \
+                remotion-dev/skills:remotion-best-practices; do
         name="${repo##*:}"; repo="${repo%%:*}"
         if [ -d "$CLAUDE_DIR/skills/$name" ]; then
             echo -e "  ${GREEN}✓${NC} $name (already installed)"
