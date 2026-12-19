@@ -1,4 +1,4 @@
-# ADR 0002: One-Call Video Skill on Remotion
+# ADR 0002: `make-video` Base Skill with Extensions, on Remotion
 
 ## Status
 
@@ -23,24 +23,46 @@ place.
 
 ## Decision
 
-Add a thin skill, working name `video-production`, with one command:
+Add a base skill, `make-video`, with one command:
 
 ```
-/video <brief | URL | docs page | folder>
+/make-video <brief | URL | docs page | folder>
 ```
 
-It owns the sequence and the timeline. It does not carry film craft itself: it loads the skills
-that do, the way `ui-ux-sop` does for design.
+`make-video` is the base: it owns the sequence, the timeline, the audio, the render and the check.
+Anything specific to one kind of video is an **extension** that builds on the base instead of
+bringing its own engine. `docs-explainer-video` is the first: it is the base plus the docs scene
+patterns, not a separate pipeline.
+
+### Base and extensions
+
+| Layer | Owns | Does not own |
+|---|---|---|
+| Base: `make-video` | Input classification, brand, `timeline.json`, music and beat grid, voice and captions, Remotion project, render, check, delivery | Any story structure beyond a plain default arc |
+| Extension | An input reader, a set of scene patterns as Remotion compositions, defaults (length, narration style, aspect) | Timeline format, audio, render, check |
+
+An extension is a skill whose first instruction is "load `make-video` and follow it", followed
+only by what it adds. The base picks the extension from the input (a docs URL loads the docs
+explainer), so the user still makes one call. Calling an extension directly also works.
+
+| Extension | Adds | Today |
+|---|---|---|
+| Docs explainer | Nine scene patterns mapped from doc sections, narrator rules, pronunciation map | `docs-explainer-video`, with its own engine |
+| Launch film | cinetic's director method and kit for a brief | Routed by `motion-video` |
+| Docs series | Planning only: which pages become videos, in which wave; hands each one to the docs explainer | `docs-video-series` |
+
+A new kind of video (a release note clip, a training lesson, a 9:16 short) is a new extension:
+patterns and defaults, nothing else.
 
 ### Pipeline
 
 | # | Step | Output | Uses |
 |---|---|---|---|
-| 1 | Read the input and classify it: brief, live site, docs page, existing project | Three-line brief, chosen structure | cinetic's director method for a brief; the nine scene patterns from `docs-explainer-video` for a docs page |
+| 1 | Read the input, classify it, load the matching extension | Three-line brief, chosen structure | Launch-film extension for a brief; docs-explainer extension for a docs page; the base's default arc otherwise |
 | 2 | Brand: read `DESIGN.md`; if absent, read the live site | Colours, type, logo paths | `extract-design`, `product-brand-kit` output when present |
 | 3 | Write the timeline | `video/timeline.json` (contract below) | — |
-| 4 | Audio: pick or accept the music bed, measure it, time the voice | `beats.json`, `vo.words.json`, `.srt` | `beatgrid.py`, `captions.py` from `motion-video` |
-| 5 | Build compositions from the timeline | Remotion project under `video/` | `remotion-best-practices` (loaded every run), cinetic's kit |
+| 4 | Audio: pick or accept the music bed, measure it, time the voice | `beats.json`, `vo.words.json`, `.srt` | `beatgrid.py`, `captions.py`, moved from `motion-video` into the base |
+| 5 | Build compositions from the timeline | Remotion project under `video/` | `remotion-best-practices` (loaded every run), the extension's patterns |
 | 6 | Render | `video/out/<name>.mp4` | `npx remotion render` |
 | 7 | Check | Pass or a fix list | `check_render.py`, plus a still-frame critique against the `unslop` signs list |
 | 8 | Deliver | MP4, `.srt`, the editable project, one next step | — |
@@ -72,9 +94,9 @@ touching scene code.
 ### Engine
 
 Remotion is the default and the only engine the skill builds for. When Remotion is not installed,
-the skill says so in one line and renders the same timeline with the `docs-explainer-video` engine
-(frames as a pure function of time). This keeps the repo rule that no companion is a hard
-requirement.
+the skill says so in one line and renders the same timeline with the frame engine that
+`docs-explainer-video` has today (frames as a pure function of time), which moves into the base as
+its fallback. This keeps the repo rule that no companion is a hard requirement.
 
 ### Companions
 
@@ -85,8 +107,8 @@ requirement.
 | `extract-design` | Brand from a live site | added in 2.21.0 |
 | `playwright-cli` | Record real product flows as source footage | added in 2.21.0 |
 
-reanimate and motionmaxxing stay installed and stay reachable through `motion-video`. They leave
-the default path because they do not render in Remotion.
+reanimate and motionmaxxing stay installed and stay reachable through `motion-video`, which
+shrinks to routing those two. They leave the default path because they do not render in Remotion.
 
 ### Licence stance
 
@@ -98,27 +120,32 @@ project, and links Remotion's eligibility quiz. It does not ask, block or check.
 
 ## Consequences
 
-- One entry point. `motion-video` and `docs-explainer-video` keep working and keep their commands;
-  nothing is renamed, so no `migrations.txt` entry.
-- The real work is porting the nine docs scene patterns to Remotion compositions that read
-  `timeline.json`. Until that lands, a docs-page input uses the fallback engine.
-- A managed block in `~/.claude/CLAUDE.md` ("any video work starts with `video-production`"),
-  with its own opt-out flag, like the `ui-ux` block.
+- One entry point, and one place to fix timing, audio or render bugs. Extensions get shorter.
+- `docs-explainer-video` loses its engine, audio toolkit and render steps to the base and keeps
+  only its patterns, brief template and narration guide. The real work is porting its nine scene
+  patterns to Remotion compositions that read `timeline.json`; until that lands, a docs-page input
+  uses the fallback engine.
+- `motion-video` hands its beat grid, captions and check scripts to the base.
+- Naming, if the extensions take the base's prefix (see Open Questions): renames need
+  `migrations.txt` entries and manifest regeneration.
+- A managed block in `~/.claude/CLAUDE.md` ("any video work starts with `make-video`"), with its
+  own opt-out flag, like the `ui-ux` block.
 - Plugin skill count goes to 47.
 
 ## Phases
 
 | Phase | Scope | Exit |
 |---|---|---|
-| 1 | Skill file, timeline contract, brief-driven path (cinetic + Remotion), audio, check, licence line, `remotion-dev/skills` companion | `/video "launch film for X"` renders an MP4 with cuts on the beat |
-| 2 | Nine docs scene patterns as Remotion compositions | `/video <docs URL>` renders in Remotion, matching the current explainer |
+| 1 | `make-video` base: timeline contract, default arc, audio moved in, Remotion render, check, licence line, `remotion-dev/skills` companion, fallback engine | `/make-video "launch film for X"` renders an MP4 with cuts on the beat |
+| 2 | Docs explainer as the first extension: nine scene patterns as Remotion compositions, its own engine removed | `/make-video <docs URL>` renders in Remotion, matching the current explainer |
 | 3 | 9:16 via `size`, `playwright-cli` footage scenes, still-frame critique gate | A vertical short and a walkthrough with real footage both pass the check |
 | 4 | Managed block, README, description under 1,024 characters for the two existing video skills | Release |
 
 ## Open Questions
 
-1. Name: `video-production`, or something shorter? `video-making` is taken by a built-in skill on
-   claude.ai, so it is best avoided.
+1. Extension names. Keep `docs-explainer-video` and `docs-video-series` as they are (no migration),
+   or rename them under the base's prefix, `make-video-docs-explainer` and `make-video-docs-series`
+   (matches the repo's shared-prefix convention; needs migration entries)?
 2. Narration default: the local text-to-speech voice `docs-explainer-video` uses, or ElevenLabs when
    a key is present?
 3. Malay: WhisperX has no alignment model for `ms`. Ship phase 1 with the spread-by-length fallback
