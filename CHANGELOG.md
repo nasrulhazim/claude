@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.21.0] - 2026-12-19
+
 ### Added
 
 - `ui-ux-sop` routes three more companions, each from its own upstream: `unslop` (de-slop an
@@ -18,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 ### Fixed
 
 - `ui-ux-sop` description cut from 1,292 to under 1,024 characters (claude.ai upload limit)
+- Version in `install.sh`, `plugin.json` and `marketplace.json` brought to the release number
+  (they were left at 2.19.0 in 2.20.0)
 
 ## [2.20.0] - 2026-12-13
 
