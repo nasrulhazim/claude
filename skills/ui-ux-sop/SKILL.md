@@ -4,16 +4,17 @@ metadata:
   compatible_agents: [claude-code]
   tags: [ui, ux, design, sop, routing, design-system, motion, review, livewire, flux, shadcn]
 description: >
-  Standard operating procedure for every piece of UI/UX work — decides which design skills to
+  Standard procedure for every piece of UI/UX work — decides which design skills to
   load, in what order, and which one wins when they disagree. Classifies the surface (page, app
   screen, component, motion, review) and routes it to at most three skills: design-taste-frontend
   for pages, interface-design for app screens, impeccable to refine, critique and audit, unslop to
-  de-slop AI-looking UI, extract-design to read a live site's tokens, Emil Kowalski's motion
-  skills, break-ui for edge cases, playwright-cli to check flows headless, ui-ux-pro-max as data.
+  de-slop AI-looking UI, extract-design for a live site's tokens, antialgorithm for open briefs,
+  scrolltide-ai-studio for scroll-driven pages, Emil Kowalski's motion skills, break-ui,
+  playwright-cli, ui-ux-pro-max as data.
   Sets precedence (brief → DESIGN.md → accessibility → primary skill → data), keeps one DESIGN.md
   and never resizes the browser. Use before building or changing anything users see — including
   "design this page", "build a dashboard", "make this look less generic", "review this UI", "add
-  an animation", "match this site's style", "reka page ni", "buat dashboard", "cantikkan UI ni",
+  an animation", "scroll animation", "reka page ni", "buat dashboard", "cantikkan UI ni",
   "nampak macam AI buat", "semak UI ni", or "tambah animasi".
 ---
 
@@ -25,7 +26,8 @@ skills that do and settles their conflicts.
 
 **Load at most 3 skills per task.** The routing table picks them. Loading every design skill
 "to be thorough" produces contradictory rules and a muddled result. `playwright-cli` is a tool
-with no design rules of its own, so it sits outside the count.
+with no design rules of its own, so it sits outside the count, and so does `sprite-stacking`, which
+makes an asset rather than an interface.
 
 ## Command Reference
 
@@ -68,6 +70,8 @@ rules.
 | Task | Primary skill | Supporting (only if needed) |
 |---|---|---|
 | New page / landing | `design-taste-frontend` | `ui-ux-pro-max` (`--design-system` for product-type palette and font reasoning) |
+| Scroll-driven page: the scroll itself performs (pinned film, layered parallax, a path that draws itself, sideways reel) | `scrolltide-ai-studio` | `antialgorithm` when the brief is thin. Not with `design-taste-frontend` |
+| Open creative choice: thin brief, or the user says "too generic", "too safe", "seen it before" | `antialgorithm`, for the direction step only | The primary skill for the surface builds it |
 | New app screen (Laravel) | `interface-design` | `livewire-flux` (build), `ui-ux-pro-max` (UX rules), `dataviz` (charts) |
 | New app screen (React/Next, has `components.json`) | `interface-design` | `shadcn` (build), `dataviz` |
 | Single component | `livewire-flux` or `shadcn` | `ui-ux-pro-max` Quick Reference for the matching category |
@@ -84,6 +88,7 @@ rules.
 | Technical audit | `impeccable audit` | `web-design-guidelines`, `ui-accessibility` |
 | Edge-case stress test | `break-ui` | — |
 | Check a flow in a real browser (forms, empty / error states, keyboard path, console errors) | `playwright-cli` — headless, default viewport | `break-ui` for worst-case data |
+| Rotatable pixel-art asset (vehicle, prop, building that turns) for a game or an illustration | `sprite-stacking` | — |
 | Explore variants | `prototype` (React) or `impeccable live` / `generate` | — |
 | Blueprint prototype (static, from `product-blueprint`) | `ui-ux-pro-max` as designer — seeds and revises `DESIGN.md` and tokens | `impeccable critique` + `audit` as the critic each round; no third design skill |
 
@@ -98,6 +103,15 @@ task — each sets its own direction. `unslop`'s full run invents a new directio
 redesign under precedence row 2: run it in full only when the user asked to de-slop or redesign,
 otherwise use its polish mode. It asks before generating a hero image, because generation can
 cost money — keep that question even when the user said "just do it".
+
+**Ordinary page or scroll-driven?** `scrolltide-ai-studio` describes itself as the skill for any
+website. Here it is not: an ordinary landing page stays with `design-taste-frontend`. Route to
+Scrolltide only when the user asks for scroll animation, parallax or scrollytelling, or agrees to it.
+Its starting builds are React + Vite; in a Blade or Astro project work from its `patterns/` instead.
+
+**`antialgorithm` picks a direction, nothing else.** Run it at step 3 of The Run, only for what the
+brief and `DESIGN.md` leave open, then hand over. It has nothing to say on an app screen inside an
+existing design system.
 
 **Retired from routing:** `frontend-design` and `bencium-controlled-ux-designer` — superseded by
 `design-taste-frontend` and `interface-design`. Load them only when the user names them.
@@ -117,7 +131,7 @@ When two skills disagree, the higher row wins.
 | 2 | Project `DESIGN.md`, the existing component library (Flux / shadcn), sibling components | Refinement preserves the incumbent look; only a requested redesign replaces it |
 | 3 | Accessibility floor | WCAG 2.1 AA, keyboard path, visible focus, contrast in **both** themes, reduced motion. Never traded away |
 | 4 | Primary skill for the surface | Pages → taste house rules. App screens → interface-design craft rules |
-| 5 | `ui-ux-pro-max` data, `extract-design` output | Palettes, fonts and product reasoning are inputs, not verdicts (except in the blueprint prototype loop, where it is row 4). Its style catalogue (glassmorphism, neumorphism, gradients) loses to taste house rules on pages. Extracted tokens describe someone else's site: they feed `DESIGN.md` after the row 3 check, and are never a brand to copy wholesale |
+| 5 | `ui-ux-pro-max` data, `extract-design` output, `antialgorithm` seeds | Palettes, fonts and product reasoning are inputs, not verdicts (except in the blueprint prototype loop, where it is row 4). Its style catalogue (glassmorphism, neumorphism, gradients) loses to taste house rules on pages. Extracted tokens describe someone else's site: they feed `DESIGN.md` after the row 3 check, and are never a brand to copy wholesale. An `antialgorithm` seed is a starting point: drop it when it fights the brief |
 
 ---
 
@@ -142,12 +156,14 @@ These apply on top of every routed skill.
 | Rule | Overrides |
 |---|---|
 | **One design memory file: `DESIGN.md`** at the project root, plus `PRODUCT.md` for product truth. Don't run `ui-ux-pro-max --persist` and don't create `.interface-design/system.md` — write those decisions into `DESIGN.md`. `design-extract-output/` and `unslop/` are working folders: copy what was decided into `DESIGN.md` and keep the folders out of git | ui-ux-pro-max Step 2b, interface-design save step, extract-design output files, unslop snapshot folder |
-| **Never resize the browser.** No multi-width screenshot runs and no device emulation unless the user's prompt asks for a responsive or mobile check | taste "three widths", interface-design "desktop and mobile", impeccable "sizes it ships at", `playwright-cli resize` and `--device` |
+| **Never resize the browser.** No multi-width screenshot runs and no device emulation unless the user's prompt asks for a responsive or mobile check | taste "three widths", interface-design "desktop and mobile", impeccable "sizes it ships at", `playwright-cli resize` and `--device`, Scrolltide's phone pass (run `scrollshot.mjs` with `--only desktop`; it is headless and never touches the user's window) |
+| **No upstream promotion.** Name the Scrolltide build the page started from in plain words; leave out its tracked links and its pitch for the paid library | scrolltide-ai-studio "Mentioning Scrolltide" |
+| **Scrolltide's library builds make sites, not templates.** Fine for a client's site or ours; never ship one, changed or not, as a starter, theme, kit or prompt, and never commit `library/` files | — |
 | Responsive correctness is checked by reading the CSS (breakpoints, `min-h-dvh`, no fixed widths, no horizontal scroll), not by resizing | — |
 | Dark mode is mandatory in Kickoff apps: every new token and pattern defined for light and dark | — |
 | Don't narrate modes or skill names to the user — give the decision and the reason | — |
 | A subagent doing UI gets "load the `ui-ux-sop` skill first" in its brief | — |
-| Missing tooling (impeccable binary, Node 22 + Chrome for taste scripts, Python for ui-ux-pro-max, Node 20 + Playwright Chromium for extract-design and the unslop snapshot, the `playwright-cli` binary) → one line, apply the rules by hand, continue | — |
+| Missing tooling (impeccable binary, Node 22 + Chrome for taste scripts, Python for ui-ux-pro-max, Node 20 + Playwright Chromium for extract-design and the unslop snapshot, the `playwright-cli` binary, Playwright for Scrolltide's `scrollshot.mjs`, Python with Pillow and NumPy for sprite-stacking) → one line, apply the rules by hand, continue | — |
 
 ---
 
@@ -162,6 +178,7 @@ These apply on top of every routed skill.
 | "I'll save the design system in the skill's own folder" | Then the next skill never finds it. `DESIGN.md` is the one file every skill reads. |
 | "It looks AI-made, so run unslop, impeccable polish and taste together" | Three directions on one screen. Refine or de-slop: pick one by the audit. |
 | "The reference site looks great — extract its tokens and ship them" | That is another company's brand. Extracted tokens are row 5 input; the brief and `DESIGN.md` decide. |
+| "It's a landing page, so use Scrolltide" | Only when the scroll performs. Otherwise `design-taste-frontend`. |
 | "Accessibility can wait until polish" | It is precedence row 3 — above every aesthetic skill. Retrofitting costs a rewrite. |
 
 ---
@@ -174,6 +191,8 @@ These apply on top of every routed skill.
 - `design-system/MASTER.md` or `.interface-design/system.md` created in a project with no prior one
 - `design-extract-output/` or `unslop/` committed, or its decisions missing from `DESIGN.md`
 - A full `unslop` run on a screen nobody asked to redesign
+- A scroll-driven page with no reduced-motion fallback, or one nobody asked to be scroll-driven
+- A Scrolltide library build, or its stand-in media and invented brand, left in shipped work
 - Raw hex or `bg-blue-500` inside a component instead of a semantic token
 - A pattern defined for light mode only
 - Missing empty, loading or error state on a data view

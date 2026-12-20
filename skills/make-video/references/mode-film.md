@@ -6,9 +6,10 @@ mode picks which upstream film skill does the work, measures the music and the v
 result. The film skills are companions installed from their own repositories (never copied into the
 toolkit); librosa and WhisperX are Python libraries installed on first use.
 
-**Engine:** Remotion, through cinetic, unless the input calls for one of the other two (see step 1).
+**Engine:** Remotion, through cinetic, unless the input calls for one of the others (see step 1).
 
-Credit: the set of five comes from a public reel by Artem Novitckii. Each tool belongs to its authors
+Credit: the first five tools come from a public reel by Artem Novitckii, `cartoon-3d-short` from
+[Andi Xiong's](https://www.facebook.com/reel/1175125295479455). Each tool belongs to its authors
 and keeps its own licence (see `references/film-routing.md`).
 
 **Not for this mode:** live-action editing, talking heads or AI-generated footage; a brand from
@@ -31,6 +32,7 @@ before any work. The short version:
 | A brief or a product and wants a film ("make a launch video for X") | **cinetic** (Remotion, React) |
 | A URL, gif or video of motion they want rebuilt in their code | **reanimate** |
 | A website and wants a brand film, or a film whose motion feels stiff | **motionmaxxing** (HTML + GSAP) |
+| A story for Shorts, Reels or TikTok with cartoon characters (a "how X was invented", a true odd event) | **cartoon-3d-short** (Remotion + three.js, 55-70 s, 9:16) |
 | A docs page | Not this mode: `references/mode-docs.md` |
 
 If the user's project already uses Remotion, prefer cinetic; if it is plain HTML or GSAP, prefer
@@ -42,6 +44,17 @@ Then hand control to that skill and follow its own method. This mode only adds s
 When the pick is cinetic, also load `remotion-best-practices` (from `remotion-dev/skills`) before
 writing any composition, and keep the film's durations, cut frames, music offsets and caption path in
 one `timeline.json` as `references/timeline-contract.md` describes.
+
+**When the pick is cartoon-3d-short**, its method holds, with these changes:
+
+| Its rule | Here |
+|---|---|
+| Built around its author's own channel: user rules, gold references, private style study | Keep the craft rules. The language, the voice and the finish come from the user's brief |
+| Captions come from a separate `captions` skill as a green-screen clip | That skill is not installed. Use step 3 and deliver the `.srt` |
+| Optional ElevenLabs voice, charged to the user's account | Its `request` step prices the voice without spending; show the price and wait for a yes |
+| Minecraft look and formulas | Not routed. Only when the user asks, and the textures come from their own copy of the game |
+
+It sets its own timing from the voice, so step 2 applies only when the short is cut to music.
 
 ## 2. Measure the music (librosa)
 
@@ -64,6 +77,7 @@ and the grid's worst drift against the detected beats.
 | cinetic | `const g = beats(BPM, OFFSET)` with the printed numbers; snap cuts with `g.snap(f)`. When the script warns of drift, place cuts at the frames in `beats.json` instead of the fixed grid |
 | motionmaxxing | Read `beats.json` frames for cut points; its `mix.py` events stay as they are |
 | reanimate | Not needed: the reference sets the timing |
+| cartoon-3d-short | Not needed: the voice sets the timing |
 
 Downbeats are estimated (librosa tracks beats, not bars). Listen to the first bar; if the hit is one
 beat early or late, pass `--phase N` to move it.
@@ -115,6 +129,7 @@ Installed by `install.sh` from upstream (`--no-motion` skips them, `--no-compani
 | remotion-best-practices | `npx skills add remotion-dev/skills -g -y --agent claude-code` | A Remotion project (cinetic creates one) |
 | cinetic | `npx skills add Leonxlnx/cinetic -g -y --agent claude-code` | Node 22+, ffmpeg 6+, Chromium; Remotion licence for companies over 3 people |
 | reanimate | `npx skills add NiazMorshed2007/reanimate -g -y --agent claude-code` | Bun 1.1+, macOS or Linux; downloads ffmpeg and Chromium (~250 MB) on first run |
+| cartoon-3d-short | `npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short -g -y --agent claude-code` | Node 20+, Remotion with `@remotion/three`, Python 3, ffmpeg; Remotion licence as for cinetic; optional `ELEVENLABS_API_KEY`; its author has not tested Linux |
 | motionmaxxing | `git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing` | Node 22+, Python 3, ffmpeg, Chrome; optional `ELEVENLABS_API_KEY`; bundles GSAP under GreenSock's own licence |
 
 **Fallback when none is installed:** say so, then build with the docs-mode frame engine (`references/mode-docs.md`: frames

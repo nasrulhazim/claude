@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- Five companions from [Andi Xiong's reel](https://www.facebook.com/reel/1175125295479455), each installed from
+  its own upstream and none vendored:
+  - `antialgorithm` in `ui-ux-sop`: picks the direction when the brief is open or reads as generic
+  - `scrolltide-ai-studio` in `ui-ux-sop`: scroll-driven pages only; ordinary landing pages stay with
+    `design-taste-frontend`. House overrides drop its tracked promo links and its phone pass, and keep
+    its library builds out of anything shipped as a template
+  - `sprite-stacking` in `ui-ux-sop`: rotatable pixel-art assets, outside the three-skill count
+  - `visualize` in `courseware-builder`: interactive 3D explainers; asks before a full build and never
+    publishes to its public Commons unasked
+  - `cartoon-3d-short` in `make-video` film mode: vertical cartoon story shorts. The other three skills
+    in that repo (`captions`, `minecraft-shorts`, `minecraft-story`) are not installed
+- `install.sh --no-visual` skips `visualize` (about 140 MB) and `sprite-stacking`
+
 ## [2.22.0] - 2026-12-19
 
 ### Added

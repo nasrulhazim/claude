@@ -8,8 +8,9 @@
 # Flags:
 #   --dry-run            Show what would be installed/removed without writing anything
 #   --only <name>        Install a single skill, agent or command by name
-#   --no-companions      Skip the companion tools (graphify, ponytail, design skills, motion skills)
-#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices)
+#   --no-companions      Skip the companion tools (graphify, ponytail, design, motion and visual skills)
+#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short)
+#   --no-visual          Skip only the visual skills (visualize ~140 MB, sprite-stacking)
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
 #   --no-browser-rules   Skip the browser-sessions block in ~/.claude/CLAUDE.md
 #   --no-ui-sop          Skip the UI/UX SOP block in ~/.claude/CLAUDE.md
@@ -23,6 +24,7 @@ DRY_RUN=0
 ONLY=""
 COMPANIONS=1
 MOTION=1
+VISUAL=1
 OUTPUT_FORMAT=1
 BROWSER_RULES=1
 UI_SOP=1
@@ -34,6 +36,7 @@ while [ $# -gt 0 ]; do
         --only) ONLY="$2"; shift ;;
         --no-companions) COMPANIONS=0 ;;
         --no-motion) MOTION=0 ;;
+        --no-visual) VISUAL=0 ;;
         --no-output-format) OUTPUT_FORMAT=0 ;;
         --no-browser-rules) BROWSER_RULES=0 ;;
         --no-ui-sop) UI_SOP=0 ;;
@@ -351,6 +354,30 @@ install_companions() {
     fi
 }
 
+# Install one skill out of an upstream repo via the skills CLI.
+# Naming the skill matters when a repo ships several and only one is routed here.
+install_one_skill() {
+    local repo="$1" name="$2"
+    local cmd="npx skills add $repo --skill $name -g -y --agent claude-code"
+    if [ -d "$CLAUDE_DIR/skills/$name" ]; then
+        echo -e "  ${GREEN}✓${NC} $name (already installed)"
+    elif [ $DRY_RUN -eq 1 ]; then
+        echo -e "  ${BLUE}would install${NC} $name (npx skills add $repo --skill $name)"
+    elif ! command -v npx >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} $name (needs Node — run: $cmd)"
+    elif npx -y skills add "$repo" --skill "$name" -g -y --agent claude-code >/dev/null 2>&1 </dev/null; then
+        echo -e "  ${GREEN}✓${NC} $name"
+    else
+        echo -e "  ${YELLOW}!${NC} $name (install failed — run: $cmd)"
+    fi
+}
+
+# Visual skills: 3D explainers (courseware-builder) and rotatable pixel art (ui-ux-sop)
+install_visual_skills() {
+    install_one_skill Aaryan1524/Visualize visualize
+    install_one_skill danielwh2/ply2d sprite-stacking
+}
+
 # Design skills routed by ui-ux-sop — each from its own upstream via the skills CLI
 install_design_skills() {
     local repo name
@@ -372,6 +399,8 @@ install_design_skills() {
             echo -e "  ${YELLOW}!${NC} $name (install failed — run: npx skills add $repo -g -y --agent claude-code)"
         fi
     done
+    install_one_skill mankidev/antialgorithm antialgorithm
+    install_one_skill scrolltide/ai-studio-skill scrolltide-ai-studio
 }
 
 # Motion skills used by make-video (film mode) — each from its own upstream, never vendored.
@@ -407,6 +436,9 @@ install_motion_skills() {
     else
         echo -e "  ${YELLOW}!${NC} $name (install failed — run: git clone $repo $CLAUDE_DIR/skills/$name)"
     fi
+
+    # The repo also ships captions and two Minecraft skills; only the cartoon short is routed
+    install_one_skill fahniazz/claude-shorts-skills cartoon-3d-short
 }
 
 if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
@@ -415,6 +447,9 @@ if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
     install_design_skills
     if [ $MOTION -eq 1 ]; then
         install_motion_skills
+    fi
+    if [ $VISUAL -eq 1 ]; then
+        install_visual_skills
     fi
     echo ""
 fi
