@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.26.0] - 2026-12-20
+
 ### Added
 
 - Companions from two reels, each installed from its own upstream and none vendored.
