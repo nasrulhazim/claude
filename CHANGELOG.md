@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.25.1] - 2026-12-20
+
+### Changed
+
+- `README.md` is now a short front page: banner in light and dark, intro, install, example phrases and working
+  principles. The detail moved into `docs/02-development/`: `07-catalog.md` (every skill, agent and command),
+  `08-installation.md` (flags, plugin and manual install, output and browser defaults) and `09-companions.md`
+- `CLAUDE.md`, the contributor workflows and the release process now send new entries to the catalog
+
+### Fixed
+
+- Project Management skill count (said 12, lists 13)
+
 ## [2.25.0] - 2026-12-20
 
 ### Added

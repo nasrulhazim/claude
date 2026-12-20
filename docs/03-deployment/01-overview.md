@@ -19,7 +19,7 @@ Use either the installer or the plugin, not both.
 ## Release Process
 
 1. Ensure all skills, agents and commands pass manual validation
-2. Run `bash generate-manifest.sh`; update root README if content was added or changed
+2. Run `bash generate-manifest.sh`; update `docs/02-development/07-catalog.md` and the counts in the root README if content was added or removed
 3. Update CHANGELOG.md
 4. Bump the version in `install.sh`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
 5. Tag the release:
