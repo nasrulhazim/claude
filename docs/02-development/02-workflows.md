@@ -27,7 +27,7 @@ description: >
 
 3. Add a Reference Files table at the end of SKILL.md.
 
-4. Update the root `README.md` skills directory table.
+4. Update the skills table in the [catalog](07-catalog.md), and the count in the root `README.md`.
 
 ## Creating a New Agent
 
@@ -45,12 +45,12 @@ tools: Read, Grep, Glob, Bash, Skill  # optional — restrict read-only roles; o
 
 1. Keep the body thin (25–75 lines): role persona, which skills to load first, how to work, rules. Knowledge lives in skills — never duplicate it into the agent.
 
-2. Run `bash generate-manifest.sh` and update the root `README.md` agents table.
+2. Run `bash generate-manifest.sh` and update the agents table in the [catalog](07-catalog.md), and the count in the root `README.md`.
 
 ## Creating a New Command
 
 1. Create `commands/my-command.md` (subdirectories namespace: `commands/data/analyze.md` → `/data/analyze`). Frontmatter is optional.
-2. Run `bash generate-manifest.sh` and update the root `README.md` commands table.
+2. Run `bash generate-manifest.sh` and update the commands table in the [catalog](07-catalog.md), and the count in the root `README.md`.
 
 ## Modifying an Existing Skill
 
@@ -67,6 +67,8 @@ tools: Read, Grep, Glob, Bash, Skill  # optional — restrict read-only roles; o
 - [ ] Reference files have no YAML frontmatter
 - [ ] SKILL.md ends with a Reference Files table
 - [ ] Trigger phrases include both English and Bahasa Malaysia
+- [ ] Renames and removals are recorded in `migrations.txt`
+- [ ] `manifest.txt` regenerated with `bash generate-manifest.sh`
 
 ## Git Workflow
 
@@ -75,7 +77,7 @@ Follow conventional commits:
 ```text
 feat: add new skill for X
 fix: correct frontmatter in pest-testing skill
-docs: update README with new skill entry
+docs: update catalog with new skill entry
 ```
 
 See the [git-workflow skill](../../skills/git-workflow/) for full conventions.
