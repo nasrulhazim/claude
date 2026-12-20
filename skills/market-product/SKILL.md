@@ -131,12 +131,22 @@ One document, or one folder with a file per step, using the order in `references
 Open with the summary: angle, best hook, next action with owner and date, proof still missing. If the
 pack will be shared, leave out internal finance figures and raw system data.
 
-## Companion: make-video, sales-planner
+## Companion: make-video, sales-planner, claude-seo, instagram-agent
 
 | Skill | Used for | If it's missing |
 |---|---|---|
 | `make-video` | Rendering an approved script | Deliver the shot table; any editor can follow it |
 | `sales-planner` | Price and offer details | Take prices from the live pricing page and mark them |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) | Steps 2 and 5: `/seo page`, `/seo technical`, `/seo geo` on our landing page; `/seo content-brief` for an article | Check title, description, one `h1`, indexability, speed and schema by hand |
+| [instagram-agent](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT) | Steps 4 and 5 when Instagram is a channel: `ig-reel` hooks, `ig-caption` lint, `ig-carousel`, `ig-plan`; step 8: `ig-audit` | Use the beat sheet and the copy scorecard |
+
+Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules that hold over them:
+
+- The claims table and the copy scorecard win. A hook that scores well but has no proof stays on hold.
+- Replies, comments and messages are drafts; a person reads and sends each one.
+- `ig-human` removes stock AI phrasing. Its score is a local guess, so never promise that text
+  "passes as human".
+- Say what a full `/seo audit` will do first: it starts many agents. Paid data sources need a yes.
 
 ## Common Rationalizations
 

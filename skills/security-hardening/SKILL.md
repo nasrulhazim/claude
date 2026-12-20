@@ -300,6 +300,31 @@ GitHub Actions hardening:
 
 ---
 
+## Companion: security-audit
+
+[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT) audits a whole
+codebase in any language: it splits the code into units, sends reviewers through them, and gives every
+candidate to a fresh verifier that tries to disprove it. Installed by `install.sh` (`--no-security` skips it).
+
+| Job | Use |
+|---|---|
+| A diff, a file, a Laravel module, a hardening pass | This skill |
+| "Audit the whole codebase", a pre-release audit, a Go / Node / Python service | `security-audit`, then this skill's Verification list for the Laravel items |
+| A finding from here that may be a false positive | Its rule: a second reader who tries to prove the finding wrong |
+
+- **Show the cost first.** A full audit can take 50 or more agents and over an hour. Run its `advise.cjs`,
+  show the plan and wait for a yes.
+- **Ask before the network step.** The dependency check sends public package names and versions to OSV.
+- **Code from others runs in a container.** Its authors recommend a container or VM for every audit.
+- Reports hold unfixed weaknesses: keep them out of public repositories and issues.
+
+**Fallback when it is missing:** run `/secure review` module by module with
+`references/laravel-owasp-checklist.md`, then re-read each finding once with the aim of disproving it.
+
+By hand: `npx skills add cloudflare/security-audit-skill --skill security-audit -g -y --agent claude-code`
+
+---
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

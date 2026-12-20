@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.25.0] - 2026-12-20
+
+### Added
+
+- Companions from [Charles J Dove's reel](https://www.facebook.com/reel/1177783848268503) on ten fast-growing Claude
+  repositories, each installed from its own upstream and none vendored:
+  - `line-art-animation` in `make-video` film mode and `ui-ux-sop`: moving ink illustrations
+  - `ffmpeg-skill` in `make-video`, as a new **edit** mode for footage the user already has
+  - `agent-browser` in `ui-ux-sop` and `qa-engineer`: after `playwright-cli`, for a running Chrome, the iOS
+    Simulator and Electron apps
+  - `security-audit` (Cloudflare) in `security-hardening` and `security-analyst`: whole-codebase audits
+  - `claude-seo` and `instagram-agent` in `market-product`
+- Opt-in companions: `--with-hyperframes` (Remotion stays the video default; no usage notes sent unless
+  asked) and `--with-bughunter` (`penetration-tester` uses only its web and reporting skills, inside its own gate)
+- `install.sh`: `install_one_plugin` helper, `--no-security` and `--no-marketing`
+- Not installed: `claude-animated-shorts`, which has the same skill name as the `cartoon-3d-short` already
+  routed, and T3 Code, which is an app
+
 ## [2.24.0] - 2026-12-20
 
 ### Added

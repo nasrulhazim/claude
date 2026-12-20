@@ -9,10 +9,11 @@ toolkit); librosa and WhisperX are Python libraries installed on first use.
 **Engine:** Remotion, through cinetic, unless the input calls for one of the others (see step 1).
 
 Credit: the first five tools come from a public reel by Artem Novitckii, `cartoon-3d-short` from
-[Andi Xiong's](https://www.facebook.com/reel/1175125295479455). Each tool belongs to its authors
+[Andi Xiong's](https://www.facebook.com/reel/1175125295479455), `line-art-animation` from
+[Charles J Dove's](https://www.facebook.com/reel/1177783848268503). Each tool belongs to its authors
 and keeps its own licence (see `references/film-routing.md`).
 
-**Not for this mode:** live-action editing, talking heads or AI-generated footage; a brand from
+**Not for this mode:** editing existing footage (`references/mode-edit.md`) or AI-generated footage; a brand from
 scratch (run `product-brand-kit` first, then come back with the brand).
 
 | Step command | What it does |
@@ -33,6 +34,7 @@ before any work. The short version:
 | A URL, gif or video of motion they want rebuilt in their code | **reanimate** |
 | A website and wants a brand film, or a film whose motion feels stiff | **motionmaxxing** (HTML + GSAP) |
 | A story for Shorts, Reels or TikTok with cartoon characters (a "how X was invented", a true odd event) | **cartoon-3d-short** (Remotion + three.js, 55-70 s, 9:16) |
+| An ink, pen or hand-drawn scene with people and places that move | **line-art-animation** (SVG + TypeScript, exported to video) |
 | A docs page | Not this mode: `references/mode-docs.md` |
 
 If the user's project already uses Remotion, prefer cinetic; if it is plain HTML or GSAP, prefer
@@ -78,6 +80,7 @@ and the grid's worst drift against the detected beats.
 | motionmaxxing | Read `beats.json` frames for cut points; its `mix.py` events stay as they are |
 | reanimate | Not needed: the reference sets the timing |
 | cartoon-3d-short | Not needed: the voice sets the timing |
+| line-art-animation | Not needed: gaits and scene time set the timing |
 
 Downbeats are estimated (librosa tracks beats, not bars). Listen to the first bar; if the hit is one
 beat early or late, pass `--phase N` to move it.
@@ -130,6 +133,7 @@ Installed by `install.sh` from upstream (`--no-motion` skips them, `--no-compani
 | cinetic | `npx skills add Leonxlnx/cinetic -g -y --agent claude-code` | Node 22+, ffmpeg 6+, Chromium; Remotion licence for companies over 3 people |
 | reanimate | `npx skills add NiazMorshed2007/reanimate -g -y --agent claude-code` | Bun 1.1+, macOS or Linux; downloads ffmpeg and Chromium (~250 MB) on first run |
 | cartoon-3d-short | `npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short -g -y --agent claude-code` | Node 20+, Remotion with `@remotion/three`, Python 3, ffmpeg; Remotion licence as for cinetic; optional `ELEVENLABS_API_KEY`; its author has not tested Linux |
+| line-art-animation | `claude plugin marketplace add JDhruv14/line-art-animation` then `claude plugin install line-art-animation@line-art-animation-kit` | Node 22.18+, ffmpeg for video; the plugin also starts a small local MCP server |
 | motionmaxxing | `git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing` | Node 22+, Python 3, ffmpeg, Chrome; optional `ELEVENLABS_API_KEY`; bundles GSAP under GreenSock's own licence |
 
 **Fallback when none is installed:** say so, then build with the docs-mode frame engine (`references/mode-docs.md`: frames

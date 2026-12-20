@@ -1,16 +1,21 @@
 #!/bin/bash
 
 # Claude Toolkit Installer — skills, agents and commands
-# Version: 2.24.0
+# Version: 2.25.0
 # Usage (remote): curl -fsSL https://raw.githubusercontent.com/nasrulhazim/claude/main/install.sh | bash
 # Usage (local):  bash install.sh [--dry-run] [--only <name>]
 #
 # Flags:
 #   --dry-run            Show what would be installed/removed without writing anything
 #   --only <name>        Install a single skill, agent or command by name
-#   --no-companions      Skip the companion tools (graphify, ponytail, design, motion and visual skills)
-#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short)
+#   --no-companions      Skip the companion tools (graphify, ponytail, design, motion, visual, security and marketing skills)
+#   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short,
+#                        line-art-animation, ffmpeg-skill)
 #   --no-visual          Skip only the visual skills (visualize ~140 MB, sprite-stacking)
+#   --no-security        Skip only the security-audit skill
+#   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent)
+#   --with-hyperframes   Also install HyperFrames (HTML video engine; Remotion stays the default)
+#   --with-bughunter     Also install Claude-BugHunter (87 offensive-security skills, for systems you own)
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
 #   --no-browser-rules   Skip the browser-sessions block in ~/.claude/CLAUDE.md
 #   --no-ui-sop          Skip the UI/UX SOP block in ~/.claude/CLAUDE.md
@@ -25,6 +30,10 @@ ONLY=""
 COMPANIONS=1
 MOTION=1
 VISUAL=1
+SECURITY=1
+MARKETING=1
+HYPERFRAMES=0
+BUGHUNTER=0
 OUTPUT_FORMAT=1
 BROWSER_RULES=1
 UI_SOP=1
@@ -37,6 +46,10 @@ while [ $# -gt 0 ]; do
         --no-companions) COMPANIONS=0 ;;
         --no-motion) MOTION=0 ;;
         --no-visual) VISUAL=0 ;;
+        --no-security) SECURITY=0 ;;
+        --no-marketing) MARKETING=0 ;;
+        --with-hyperframes) HYPERFRAMES=1 ;;
+        --with-bughunter) BUGHUNTER=1 ;;
         --no-output-format) OUTPUT_FORMAT=0 ;;
         --no-browser-rules) BROWSER_RULES=0 ;;
         --no-ui-sop) UI_SOP=0 ;;
@@ -50,7 +63,7 @@ done
 echo ""
 echo "Claude Toolkit Installer"
 echo "========================"
-echo "Version: 2.24.0"
+echo "Version: 2.25.0"
 [ $DRY_RUN -eq 1 ] && echo "(dry run — nothing will be written)"
 echo ""
 
@@ -372,6 +385,46 @@ install_one_skill() {
     fi
 }
 
+# Install one Claude Code plugin from its own marketplace. Used when the skill needs files that sit
+# outside its skill folder (scripts, hooks, an MCP server), which the skills CLI would leave behind.
+install_one_plugin() {
+    local repo="$1" plugin="$2" market="$3"
+    local cmd="claude plugin marketplace add $repo && claude plugin install $plugin@$market"
+    if ! command -v claude >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} $plugin (claude CLI not found — run: $cmd)"
+    elif claude plugin list 2>/dev/null </dev/null | grep -qF "$plugin@$market"; then
+        echo -e "  ${GREEN}✓${NC} $plugin (already installed)"
+    elif [ $DRY_RUN -eq 1 ]; then
+        echo -e "  ${BLUE}would install${NC} $plugin (claude plugin install $plugin@$market)"
+    else
+        claude plugin marketplace add "$repo" >/dev/null 2>&1 </dev/null || true
+        if claude plugin install "$plugin@$market" >/dev/null 2>&1 </dev/null; then
+            echo -e "  ${GREEN}✓${NC} $plugin"
+        else
+            echo -e "  ${YELLOW}!${NC} $plugin (install failed — run: $cmd)"
+        fi
+    fi
+}
+
+# Security: source-first audit (security-hardening, security-analyst)
+install_security_skills() {
+    install_one_skill cloudflare/security-audit-skill security-audit
+}
+
+# Marketing: SEO and Instagram (market-product)
+install_marketing_plugins() {
+    install_one_plugin AgriciDaniel/claude-seo claude-seo agricidaniel-claude-seo
+    install_one_plugin Jakeschincariol/instagram-agent-skill instagram-agent instagram-agent-skill
+}
+
+# Opt-in: a second video engine. Remotion stays the default in make-video.
+install_hyperframes() {
+    local name
+    for name in hyperframes hyperframes-cli hyperframes-registry media-use; do
+        install_one_skill heygen-com/hyperframes "$name"
+    done
+}
+
 # Visual skills: 3D explainers (courseware-builder) and rotatable pixel art (ui-ux-sop)
 install_visual_skills() {
     install_one_skill Aaryan1524/Visualize visualize
@@ -401,6 +454,7 @@ install_design_skills() {
     done
     install_one_skill mankidev/antialgorithm antialgorithm
     install_one_skill scrolltide/ai-studio-skill scrolltide-ai-studio
+    install_one_skill vercel-labs/agent-browser agent-browser
 }
 
 # Motion skills used by make-video (film mode) — each from its own upstream, never vendored.
@@ -439,6 +493,10 @@ install_motion_skills() {
 
     # The repo also ships captions and two Minecraft skills; only the cartoon short is routed
     install_one_skill fahniazz/claude-shorts-skills cartoon-3d-short
+
+    # Both keep their scripts outside the skill folder, so they install as plugins
+    install_one_plugin JDhruv14/line-art-animation line-art-animation line-art-animation-kit
+    install_one_plugin kajisho5/ffmpeg-skill ffmpeg-skill ffmpeg-skill
 }
 
 if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
@@ -450,6 +508,18 @@ if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
     fi
     if [ $VISUAL -eq 1 ]; then
         install_visual_skills
+    fi
+    if [ $SECURITY -eq 1 ]; then
+        install_security_skills
+    fi
+    if [ $MARKETING -eq 1 ]; then
+        install_marketing_plugins
+    fi
+    if [ $HYPERFRAMES -eq 1 ]; then
+        install_hyperframes
+    fi
+    if [ $BUGHUNTER -eq 1 ]; then
+        install_one_plugin elementalsouls/Claude-BugHunter claude-bughunter elementalsouls
     fi
     echo ""
 fi
