@@ -35,6 +35,7 @@ before any work. The short version:
 | A website and wants a brand film, or a film whose motion feels stiff | **motionmaxxing** (HTML + GSAP) |
 | A story for Shorts, Reels or TikTok with cartoon characters (a "how X was invented", a true odd event) | **cartoon-3d-short** (Remotion + three.js, 55-70 s, 9:16) |
 | An ink, pen or hand-drawn scene with people and places that move | **line-art-animation** (SVG + TypeScript, exported to video) |
+| A web or desktop product with real screens to show, and a wish to pick shots, use a ready template or edit shot by shot afterwards | **video-shotcraft** (Remotion, 124 shot recipes) |
 | A docs page | Not this mode: `references/mode-docs.md` |
 
 If the user's project already uses Remotion, prefer cinetic; if it is plain HTML or GSAP, prefer
@@ -58,6 +59,19 @@ one `timeline.json` as `references/timeline-contract.md` describes.
 
 It sets its own timing from the voice, so step 2 applies only when the short is cut to music.
 
+**When the pick is video-shotcraft**, its method holds, with these changes:
+
+| Its rule | Here |
+|---|---|
+| Written in Chinese | Reply, caption and label in the user's language |
+| Stops to ask which of three modes to use | Choose and say why: co-creation when the user wants to approve the storyboard, otherwise its self-directed mode. Its Ink Press template only when asked for |
+| Ends by asking the user to credit its author and to submit the film to its showcase | Leave both out |
+| Opens its editing workbench by itself after delivery | Offer it in one line; open it when the user says yes |
+| Can post the film through Upload-Post | Never unless the user asks, and then with the text and platforms confirmed first |
+| Captures real product pages | Demo data only. No client names, personal data or keys on screen |
+
+Its music grid and its Freesound search replace steps 2 and the sound-effects route for that film.
+
 ## 2. Measure the music (librosa)
 
 Unpack the toolkit once, then run the beat grid on the actual bed the film will use:
@@ -80,6 +94,7 @@ and the grid's worst drift against the detected beats.
 | motionmaxxing | Read `beats.json` frames for cut points; its `mix.py` events stay as they are |
 | reanimate | Not needed: the reference sets the timing |
 | cartoon-3d-short | Not needed: the voice sets the timing |
+| video-shotcraft | Not needed: it measures the bed itself |
 | line-art-animation | Not needed: gaits and scene time set the timing |
 
 Downbeats are estimated (librosa tracks beats, not bars). Listen to the first bar; if the hit is one
@@ -134,6 +149,7 @@ Installed by `install.sh` from upstream (`--no-motion` skips them, `--no-compani
 | reanimate | `npx skills add NiazMorshed2007/reanimate -g -y --agent claude-code` | Bun 1.1+, macOS or Linux; downloads ffmpeg and Chromium (~250 MB) on first run |
 | cartoon-3d-short | `npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short -g -y --agent claude-code` | Node 20+, Remotion with `@remotion/three`, Python 3, ffmpeg; Remotion licence as for cinetic; optional `ELEVENLABS_API_KEY`; its author has not tested Linux |
 | line-art-animation | `claude plugin marketplace add JDhruv14/line-art-animation` then `claude plugin install line-art-animation@line-art-animation-kit` | Node 22.18+, ffmpeg for video; the plugin also starts a small local MCP server |
+| video-shotcraft | `npx skills add Vincentwei1021/video-shotcraft --skill video-shotcraft -g -y --agent claude-code` | Node 22+, ffmpeg, Python 3; about 65 MB; Remotion licence as for cinetic |
 | motionmaxxing | `git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing` | Node 22+, Python 3, ffmpeg, Chrome; optional `ELEVENLABS_API_KEY`; bundles GSAP under GreenSock's own licence |
 
 **Fallback when none is installed:** say so, then build with the docs-mode frame engine (`references/mode-docs.md`: frames

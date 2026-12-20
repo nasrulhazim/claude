@@ -122,15 +122,16 @@ from the skills and agents that use them. None is copied into this repo. Wiring:
 |---|---|---|
 | graphify | `repo-research`, `project-ddd`, `debugging` | `software-architect`, `fleet-auditor` |
 | ponytail | `design-patterns`, `php-best-practices`, `performance-tuning` | `code-reviewer`, `laravel-developer`, `typescript-developer`, `go-developer`, `python-developer` |
-| Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn, unslop, design-extract, playwright-cli, antialgorithm, scrolltide-ai-studio, agent-browser) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer`, `qa-engineer` (agent-browser) |
-| Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short, line-art-animation, ffmpeg-skill) | `make-video` film mode (librosa beat grid + WhisperX captions on top) and edit mode (ffmpeg-skill); `ui-ux-sop` (line-art-animation) | — |
+| Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn, unslop, design-extract, playwright-cli, antialgorithm, scrolltide-ai-studio, agent-browser, gsap-skills) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer`, `qa-engineer` (agent-browser) |
+| Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short, line-art-animation, ffmpeg-skill, video-shotcraft, real-sfx, earshot) | `make-video` film mode (librosa beat grid + WhisperX captions on top), edit mode (ffmpeg-skill) and sound effects (real-sfx, earshot); `ui-ux-sop` (line-art-animation) | — |
 | Visual skills (visualize, sprite-stacking) | `courseware-builder` (visualize), `ui-ux-sop` (sprite-stacking) | `courseware-developer` (visualize) |
 | security-audit | `security-hardening` | `security-analyst` |
 | Marketing plugins (claude-seo, instagram-agent) | `market-product` | — |
-| Opt-in: HyperFrames (`--with-hyperframes`), claude-bughunter (`--with-bughunter`) | `make-video` | `penetration-tester` |
+| Opt-in: HyperFrames (`--with-hyperframes`), Blender MCP (`--with-blender`), claude-bughunter (`--with-bughunter`) | `make-video` | `penetration-tester` |
 
 > **Gotcha:** `npx skills add` copies only the skill folder. A companion whose scripts, hooks or MCP server
 > sit outside it (line-art-animation, ffmpeg-skill, claude-seo) must install through `install_one_plugin`.
+> One whose `SKILL.md` header is not valid YAML (real-sfx) is skipped by that CLI: use `install_one_folder`.
 
 ## Managed Preference Blocks
 

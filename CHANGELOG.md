@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- Companions from two reels, each installed from its own upstream and none vendored.
+  [Marktalksai's reel](https://www.facebook.com/reel/1448512913551137) on video repositories:
+  - `video-shotcraft` in `make-video` film mode: product promos from real screens, editable shot by shot. House
+    changes drop its author credit and showcase requests and its automatic workbench
+  - GreenSock's eight `gsap-*` skills in `ui-ux-sop`: only for motion CSS and Alpine cannot do
+  - MCP for Blender, opt-in with `--with-blender`, connected with its usage data switched off
+  - HyperFrames, the fourth it names, was already opt-in
+- [Thomas Smith's reel](https://www.facebook.com/reel/28813916061610901) on sound effects, as `references/sound-effects.md` in
+  `make-video` for film and edit modes: `real-sfx` places real recordings on a finished film, Openverse finds
+  licensed ones (no install), `earshot` makes new ones. One route per film, credits saved with each download
+- `install.sh`: `install_one_folder` for a skill the skills CLI cannot read, `install_blender_mcp`
+
 ## [2.25.1] - 2026-12-20
 
 ### Changed
