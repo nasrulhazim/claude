@@ -81,6 +81,7 @@ rules.
 | Take tokens from an existing site (the client's current site, a rebrand, a reference the user names) | `extract-design` (`npx designlang <url>`) → write the result into `DESIGN.md` | `impeccable document` |
 | UX copy, labels, errors | `impeccable clarify` | `design:ux-copy` |
 | Build motion | `animate` | `apple-design` for gestures, springs, sheets |
+| Sequenced or scroll-linked motion in a project that uses GSAP, or that CSS and Alpine cannot do (pinning, scrub, Flip, SplitText) | the matching `gsap-*` skill | `animate` for whether it should move at all |
 | Find where motion belongs | `find-animation-opportunities` | — |
 | Review motion / fix jank | `review-animations` · `animation-performance` | `improve-animations` for a roadmap |
 | Web app must feel native on a phone | `mobile-native` | — |
@@ -114,6 +115,11 @@ Its starting builds are React + Vite; in a Blade or Astro project work from its 
 **`antialgorithm` picks a direction, nothing else.** Run it at step 3 of The Run, only for what the
 brief and `DESIGN.md` leave open, then hand over. It has nothing to say on an app screen inside an
 existing design system.
+
+**GSAP is not the default.** Its skills recommend GSAP whenever no library is named. Here CSS and Alpine
+come first and the Emil Kowalski skills decide; add GSAP only for what those cannot do. In Livewire, start it in
+`x-init`, revert it on teardown and keep animated nodes under `wire:ignore`. Load one or two `gsap-*` skills, which
+count as one of the three.
 
 **Retired from routing:** `frontend-design` and `bencium-controlled-ux-designer` — superseded by
 `design-taste-frontend` and `interface-design`. Load them only when the user names them.

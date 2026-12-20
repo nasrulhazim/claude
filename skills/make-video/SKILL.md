@@ -12,7 +12,7 @@ description: >
   series (a docs site to a planned series) and edit (cut, caption or export footage). Use this
   skill whenever the user asks to "make a video", "launch video for X", "promo video", "explainer
   video for this page", "turn the docs into a video", "plan videos for all our docs", "add a
-  voice-over", "trim this clip", "sync the cuts to the music", "render it in 1080p / 4K", "buat video", "buat video
+  voice-over", "add sound effects", "trim this clip", "sync the cuts to the music", "buat video", "buat video
   promo produk", "buat video explainer untuk page ni", "jadikan docs ni video", "rancang siri
   video untuk docs", "tambah suara", or "potong video ni".
 ---
@@ -89,7 +89,7 @@ Follow the mode file from its first step to its last. The engine depends on the 
 
 | Mode | Engine | Needs |
 |---|---|---|
-| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP), reanimate, cartoon-3d-short or line-art-animation when the input calls for them | Node 22+, ffmpeg, Chromium |
+| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP), reanimate, cartoon-3d-short, line-art-animation or video-shotcraft when the input calls for them | Node 22+, ffmpeg, Chromium |
 | docs | The bundled frame engine: frames as a pure function of time, music and SFX synthesised from the timeline | Python 3, ffmpeg, Chromium |
 | series | None; the output is a plan document | A way to read the docs site |
 | edit | Local FFmpeg, through ffmpeg-skill | FFmpeg 6.1+, Python 3.10+ |
@@ -98,6 +98,9 @@ Follow the mode file from its first step to its last. The engine depends on the 
 organisations of up to 3 people, a paid company licence for larger for-profit organisations. Say this
 in one line the first time a Remotion render happens in a project, with
 `https://www.remotion.dev/license`. Do not ask, block or check.
+
+**Sound effects** (film and edit): when the film needs effects, better ones, or a missing one, read
+`references/sound-effects.md` and pick one route. Docs mode makes its own.
 
 ## 5. Review, then render
 
@@ -129,9 +132,11 @@ and Remotion skills, `--no-companions` skips all).
 | Companion | Used in | Install by hand |
 |---|---|---|
 | `remotion-best-practices` | film (with cinetic) | `npx skills add remotion-dev/skills -g -y --agent claude-code` |
-| cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation | film | See `references/mode-film.md` |
+| cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation, video-shotcraft | film | See `references/mode-film.md` |
 | ffmpeg-skill | edit | See `references/mode-edit.md` |
 | HyperFrames (opt-in, `--with-hyperframes`) | film, only when the user names it | See `references/film-routing.md` |
+| real-sfx, earshot | film and edit, effects | See `references/sound-effects.md` |
+| Blender MCP (opt-in, `--with-blender`) | film, only when the user names Blender | See `references/film-routing.md` |
 | `extract-design` | Step 2 | `npx skills add Manavarya09/design-extract -g -y --agent claude-code` |
 
 **Fallback when one is missing:** say so in one line and carry on. Without the film skills or
@@ -156,6 +161,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 - A duration, cut frame or cue time that appears in two files.
 - A full render started with no contact sheet reviewed.
 - A logo redrawn, or colours typed as hex literals in scene code.
+- Two sound-effect tools run over the same film.
 - An MP4 whose audio and video streams differ in length.
 - A Remotion render delivered without the one-line licence note.
 - A series plan delivered as a long chat message instead of an editable document.
@@ -177,11 +183,12 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 
 | File | Read When |
 |---|---|
-| `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing, cartoon-3d-short or line-art-animation, the beat grid, captions, the render check |
+| `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation or video-shotcraft, the beat grid, captions, the render check |
 | `references/mode-docs.md` | Docs mode: the seven steps from a docs page to a narrated explainer |
 | `references/mode-edit.md` | Edit mode: footage the user already has, through ffmpeg-skill |
 | `references/mode-series.md` | Series mode: inventory, triage, series map, waves and the plan document |
 | `references/timeline-contract.md` | Any mode that renders: where the timeline lives and what must be derived from it |
+| `references/sound-effects.md` | Film and edit: adding or replacing sound effects; real-sfx, Openverse, earshot |
 | `references/film-routing.md` | Film mode: the companions' licences, requirements and which one fits which input |
 | `references/film-launch-pipeline.md` | Film mode: the full 60-second launch-film sequence |
 | `references/beat-caption-scripts.md` | Film mode: `beatgrid.py`, `captions.py` and `check_render.py` to unpack |

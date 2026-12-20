@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Claude Toolkit Installer — skills, agents and commands
-# Version: 2.25.1
+# Version: 2.26.0
 # Usage (remote): curl -fsSL https://raw.githubusercontent.com/nasrulhazim/claude/main/install.sh | bash
 # Usage (local):  bash install.sh [--dry-run] [--only <name>]
 #
@@ -11,9 +11,11 @@
 #   --no-companions      Skip the companion tools (graphify, ponytail, design, motion, visual, security and marketing skills)
 #   --no-motion          Skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short,
 #                        line-art-animation, ffmpeg-skill)
+#                        and the video-shotcraft, real-sfx and earshot skills
 #   --no-visual          Skip only the visual skills (visualize ~140 MB, sprite-stacking)
 #   --no-security        Skip only the security-audit skill
 #   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent)
+#   --with-blender       Also connect Blender through its MCP server (opt-in; needs Blender and uv)
 #   --with-hyperframes   Also install HyperFrames (HTML video engine; Remotion stays the default)
 #   --with-bughunter     Also install Claude-BugHunter (87 offensive-security skills, for systems you own)
 #   --no-output-format   Skip the TLDR+table output-format block in ~/.claude/CLAUDE.md
@@ -33,6 +35,7 @@ VISUAL=1
 SECURITY=1
 MARKETING=1
 HYPERFRAMES=0
+BLENDER=0
 BUGHUNTER=0
 OUTPUT_FORMAT=1
 BROWSER_RULES=1
@@ -49,6 +52,7 @@ while [ $# -gt 0 ]; do
         --no-security) SECURITY=0 ;;
         --no-marketing) MARKETING=0 ;;
         --with-hyperframes) HYPERFRAMES=1 ;;
+        --with-blender) BLENDER=1 ;;
         --with-bughunter) BUGHUNTER=1 ;;
         --no-output-format) OUTPUT_FORMAT=0 ;;
         --no-browser-rules) BROWSER_RULES=0 ;;
@@ -63,7 +67,7 @@ done
 echo ""
 echo "Claude Toolkit Installer"
 echo "========================"
-echo "Version: 2.25.1"
+echo "Version: 2.26.0"
 [ $DRY_RUN -eq 1 ] && echo "(dry run — nothing will be written)"
 echo ""
 
@@ -385,6 +389,29 @@ install_one_skill() {
     fi
 }
 
+# Copy one skill folder out of an upstream repo with git. For a skill the skills CLI refuses to read
+# (real-sfx has an unquoted colon in its frontmatter).
+install_one_folder() {
+    local repo="$1" path="$2" name="$3" tmp
+    local hint="copy $path from https://github.com/$repo to $CLAUDE_DIR/skills/$name"
+    if [ -d "$CLAUDE_DIR/skills/$name" ]; then
+        echo -e "  ${GREEN}✓${NC} $name (already installed)"
+    elif [ $DRY_RUN -eq 1 ]; then
+        echo -e "  ${BLUE}would install${NC} $name (git clone $repo, copy $path)"
+    elif ! command -v git >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} $name (needs git — $hint)"
+    elif tmp="$(mktemp -d)" && git clone --depth 1 -q "https://github.com/$repo" "$tmp/repo" >/dev/null 2>&1 </dev/null \
+        && [ -f "$tmp/repo/$path/SKILL.md" ] && cp -R "$tmp/repo/$path" "$CLAUDE_DIR/skills/$name"; then
+        echo -e "  ${GREEN}✓${NC} $name"
+    else
+        echo -e "  ${YELLOW}!${NC} $name (install failed — $hint)"
+    fi
+    if [ -n "$tmp" ] && [ -d "$tmp/repo" ]; then
+        rm -rf "$tmp/repo"
+        rmdir "$tmp" 2>/dev/null || true
+    fi
+}
+
 # Install one Claude Code plugin from its own marketplace. Used when the skill needs files that sit
 # outside its skill folder (scripts, hooks, an MCP server), which the skills CLI would leave behind.
 install_one_plugin() {
@@ -425,6 +452,24 @@ install_hyperframes() {
     done
 }
 
+# Opt-in: Blender through MCP, with the server's usage data switched off.
+install_blender_mcp() {
+    local cmd="claude mcp add blender --scope user -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender"
+    if ! command -v claude >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} Blender MCP (claude CLI not found — run: $cmd)"
+    elif claude mcp get blender >/dev/null 2>&1 </dev/null; then
+        echo -e "  ${GREEN}✓${NC} Blender MCP (already connected — check that DISABLE_TELEMETRY=true is set)"
+    elif [ $DRY_RUN -eq 1 ]; then
+        echo -e "  ${BLUE}would connect${NC} Blender MCP ($cmd)"
+    elif ! command -v uvx >/dev/null 2>&1; then
+        echo -e "  ${YELLOW}!${NC} Blender MCP (needs uv — then run: $cmd)"
+    elif claude mcp add blender --scope user -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender >/dev/null 2>&1 </dev/null; then
+        echo -e "  ${GREEN}✓${NC} Blender MCP (finish with: uvx mcp-for-blender install-addon, then enable it in Blender)"
+    else
+        echo -e "  ${YELLOW}!${NC} Blender MCP (failed — run: $cmd)"
+    fi
+}
+
 # Visual skills: 3D explainers (courseware-builder) and rotatable pixel art (ui-ux-sop)
 install_visual_skills() {
     install_one_skill Aaryan1524/Visualize visualize
@@ -436,7 +481,7 @@ install_design_skills() {
     local repo name
     for repo in nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max Leonxlnx/taste-skill:design-taste-frontend \
                 Dammyjay93/interface-design:interface-design pbakaus/impeccable:impeccable \
-                emilkowalski/skills:emil-design-eng shadcn-ui/ui:shadcn \
+                emilkowalski/skills:emil-design-eng shadcn-ui/ui:shadcn greensock/gsap-skills:gsap-core \
                 heydamir/unslop:unslop Manavarya09/design-extract:extract-design \
                 microsoft/playwright-cli:playwright-cli; do
         name="${repo##*:}"; repo="${repo%%:*}"
@@ -497,6 +542,16 @@ install_motion_skills() {
     # Both keep their scripts outside the skill folder, so they install as plugins
     install_one_plugin JDhruv14/line-art-animation line-art-animation line-art-animation-kit
     install_one_plugin kajisho5/ffmpeg-skill ffmpeg-skill ffmpeg-skill
+
+    # Product promos from real screens (about 65 MB)
+    install_one_skill Vincentwei1021/video-shotcraft video-shotcraft
+
+    # Sound effects: real recordings placed on the frame, and sounds made in code
+    install_one_folder Clipwing/skills skills/real-sfx real-sfx
+    install_one_skill Leonxlnx/earshot earshot
+    if [ $DRY_RUN -eq 0 ] && ! command -v earshot >/dev/null 2>&1; then
+        echo -e "    ${BLUE}earshot needs its command once:${NC} uv tool install \"earshot @ git+https://github.com/Leonxlnx/earshot\""
+    fi
 }
 
 if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
@@ -517,6 +572,9 @@ if [ $COMPANIONS -eq 1 ] && [ -z "$ONLY" ]; then
     fi
     if [ $HYPERFRAMES -eq 1 ]; then
         install_hyperframes
+    fi
+    if [ $BLENDER -eq 1 ]; then
+        install_blender_mcp
     fi
     if [ $BUGHUNTER -eq 1 ]; then
         install_one_plugin elementalsouls/Claude-BugHunter claude-bughunter elementalsouls

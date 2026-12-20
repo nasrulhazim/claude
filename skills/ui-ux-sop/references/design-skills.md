@@ -20,6 +20,7 @@ upstream (see `install_companions()` in `install.sh`) and keeps its own licence.
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) | MIT for the skill; the nine builds in `library/` are © Scrolltide: free to make your own and client sites, not to redistribute as templates, kits or prompts | Pages where the scroll performs: pinned films, layered parallax, drawn paths, sideways reels, with screenshots at scroll checkpoints | Claims every website by its description (routing overrides that); React + Vite builds; asks for tracked promo links in replies (overridden); assets download from Scrolltide |
 | `sprite-stacking` | [danielwh2/ply2d](https://github.com/danielwh2/ply2d) | MIT | Fake-3D pixel art from four views or a drawn idea: carves slices, checks them, renders for Canvas, Godot, Unity or Phaser | Game and illustration assets only; needs Python 3, Pillow and NumPy; no Flutter adapter |
 | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `apple-design`, `mobile-native`, `break-ui`, `prototype` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Motion craft (easing, springs, interruptibility, composite-only properties), phone-native web feel, worst-case data stress tests | Motion examples lean React / Framer Motion; translate to Alpine/CSS for Livewire |
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-frameworks`, `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT (GSAP itself has GreenSock's own free licence) | Correct GSAP from its makers: timelines, easing, ScrollTrigger, plugins, cleanup | Recommend GSAP for everything (routing overrides that); nothing on Livewire or Alpine |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | React projects with `components.json`: CLI search/add, composition rules, semantic tokens, forms with `Field` | Irrelevant to Livewire/Flux projects |
 
 ## Compared with ui-ux-pro-max
@@ -50,6 +51,7 @@ npx skills add Dammyjay93/interface-design -g -y --agent claude-code
 npx skills add pbakaus/impeccable -g -y --agent claude-code
 npx skills add emilkowalski/skills -g -y --agent claude-code
 npx skills add shadcn-ui/ui -g -y --agent claude-code
+npx skills add greensock/gsap-skills -g -y --agent claude-code
 npx skills add heydamir/unslop -g -y --agent claude-code
 npx skills add Manavarya09/design-extract -g -y --agent claude-code
 npx skills add microsoft/playwright-cli -g -y --agent claude-code
@@ -98,5 +100,6 @@ Apply these by hand, then keep going.
 | `antialgorithm` | Say "the default here is X" in one line, then don't use X; start from a fact only this project has; don't swap a cliché for its opposite; give a one-sentence reason for every choice |
 | `scrolltide-ai-studio` | One scroll moment per page, written as a sentence before any code; `position: sticky` stage with progress read from one scroll loop; transform and opacity only; a static version under reduced motion; look at 0, 25, 50, 75 and 100 % of the scroll |
 | `sprite-stacking` | Horizontal strip of top-down slices, ground first; draw bottom to top, same rotation, y scale 0.75, 1 px lift per slice, nearest filtering, one outline around the finished stack |
+| `gsap-*` | Register plugins once; one timeline with position parameters instead of chained delays; transforms and `autoAlpha` only; `gsap.matchMedia()` for reduced motion; `ScrollTrigger.refresh()` after layout changes; revert on teardown |
 | `shadcn` | Existing component first; built-in variants; semantic colours; `gap-*` not `space-*`; Dialog/Sheet always titled |
 | `ui-ux-pro-max` | AA contrast, 44px touch targets, 16px body, 1.5 line height, 4/8pt spacing, semantic tokens, skeleton after 300ms |

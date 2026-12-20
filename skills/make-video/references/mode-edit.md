@@ -22,6 +22,8 @@ through checked Python scripts. No cloud and no API key.
    cut or a loudness fix does not need one.
 5. **Deliver** the file, what changed, and any warning its check reported.
 
+**Adding or replacing sound effects** on finished footage: follow `references/sound-effects.md`.
+
 ## House rules
 
 | Its behaviour | Here |
