@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.23.0] - 2026-12-20
+
 ### Added
 
 - Five companions from [Andi Xiong's reel](https://www.facebook.com/reel/1175125295479455), each installed from
