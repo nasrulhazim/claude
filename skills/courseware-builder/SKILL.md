@@ -217,6 +217,32 @@ Save the file and present it to the user. Include in the summary:
 
 ---
 
+## Companion: visualize
+
+`visualize` ([Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize), MIT) builds one offline
+HTML file around a working 3D or diagram model with controls, guided steps and cited sources. Found
+via [Andi Xiong's reel](https://www.facebook.com/reel/1175125295479455).
+
+| The lesson needs | Use |
+|---|---|
+| A flow between actors, code beside each step, a deck to teach from | This skill |
+| A machine, an organ or a mechanism to turn and cut open; an algorithm or formula where the learner changes an input and watches the result | `visualize` |
+| Both | The deck from this skill, with a link to the `visualize` page on the step it explains |
+
+- **Ask first for a full build.** It writes a tested model, checks sources and runs two separate
+  reviewers, so it costs far more time and tokens than a deck. Look for a matching finished lesson in
+  its `examples/` before building a new one.
+- **Never publish to its Commons** (`/visualize publish`) unless the user asks for it; that opens a
+  public pull request from their GitHub account.
+- Needs Node 24+ and Chrome. Run `npm install` once in `~/.claude/skills/visualize`.
+- Install by hand: `npx skills add Aaryan1524/Visualize --skill visualize -g -y --agent claude-code`
+  (about 140 MB; `install.sh --no-visual` skips it).
+
+**Fallback when it is missing:** say so in one line and teach the mechanism with this skill's flow
+diagram and Simulate button, or a labelled SVG cutaway per step.
+
+---
+
 ## Reference Files
 
 | File | Purpose |

@@ -8,7 +8,7 @@ description: >
   it picks the mode, reads only that mode's reference file and runs the whole job: brand from
   DESIGN.md or the live site, one timeline that picture, music, voice and captions all follow,
   stills before any full render, a check on the finished MP4. Modes: film (launch film, promo,
-  teaser or a cloned motion, on Remotion through cinetic), docs (one documentation page to a
+  cartoon story short or cloned motion, on Remotion), docs (one documentation page to a
   narrated 60-second explainer) and series (a whole docs site to a planned video series). Use this
   skill whenever the user asks to "make a video", "launch video for X", "promo video", "explainer
   video for this page", "turn the docs into a video", "plan videos for all our docs", "add a
@@ -28,7 +28,7 @@ video lives in one reference file per mode, and only the chosen mode's file is r
 | Command | Description |
 |---|---|
 | `/make-video <brief \| URL \| docs page \| docs site>` | Detect the mode and run the whole job |
-| `/make-video film <brief>` | Launch film, promo, teaser, social clip, or a motion to rebuild |
+| `/make-video film <brief>` | Launch film, promo, teaser, social clip, cartoon story short, or a motion to rebuild |
 | `/make-video docs <docs-url>` | One documentation page to a narrated explainer |
 | `/make-video series <docs-url>` | A whole docs site to a video series plan (plans, renders nothing) |
 | `/make-video stills` | One still per scene in a contact sheet, before any full render |
@@ -55,7 +55,7 @@ modes.
 
 | The input is | Mode | Read |
 |---|---|---|
-| A brief or a product name ("launch video for X"), a site to turn into a brand film, or a URL, gif or clip of motion to rebuild | **film** | `references/mode-film.md` |
+| A brief or a product name ("launch video for X"), a story to tell as a vertical cartoon short, a site to turn into a brand film, or a URL, gif or clip of motion to rebuild | **film** | `references/mode-film.md` |
 | One docs, guide, tutorial or getting-started page | **docs** | `references/mode-docs.md` |
 | A docs site or a section of 10+ pages | **series** | `references/mode-series.md` |
 
@@ -87,7 +87,7 @@ Follow the mode file from its first step to its last. The engine depends on the 
 
 | Mode | Engine | Needs |
 |---|---|---|
-| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP) or reanimate when the input calls for them | Node 22+, ffmpeg, Chromium |
+| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP), reanimate or cartoon-3d-short when the input calls for them | Node 22+, ffmpeg, Chromium |
 | docs | The bundled frame engine: frames as a pure function of time, music and SFX synthesised from the timeline | Python 3, ffmpeg, Chromium |
 | series | None; the output is a plan document | A way to read the docs site |
 
@@ -126,7 +126,7 @@ and Remotion skills, `--no-companions` skips all).
 | Companion | Used in | Install by hand |
 |---|---|---|
 | `remotion-best-practices` | film (with cinetic) | `npx skills add remotion-dev/skills -g -y --agent claude-code` |
-| cinetic, reanimate, motionmaxxing | film | See `references/mode-film.md` |
+| cinetic, reanimate, motionmaxxing, cartoon-3d-short | film | See `references/mode-film.md` |
 | `extract-design` | Step 2 | `npx skills add Manavarya09/design-extract -g -y --agent claude-code` |
 
 **Fallback when one is missing:** say so in one line and carry on. Without the film skills or
@@ -172,7 +172,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 
 | File | Read When |
 |---|---|
-| `references/mode-film.md` | Film mode: routing to cinetic, reanimate or motionmaxxing, the beat grid, captions, the render check |
+| `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing or cartoon-3d-short, the beat grid, captions, the render check |
 | `references/mode-docs.md` | Docs mode: the seven steps from a docs page to a narrated explainer |
 | `references/mode-series.md` | Series mode: inventory, triage, series map, waves and the plan document |
 | `references/timeline-contract.md` | Any mode that renders: where the timeline lives and what must be derived from it |

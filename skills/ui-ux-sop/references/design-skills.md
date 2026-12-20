@@ -14,6 +14,9 @@ upstream (see `install_companions()` in `install.sh`) and keeps its own licence.
 | `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 (keep the credit to Damir Sokolovsky in any copy) | De-slopping an existing screen: a sign-by-sign audit, a five-line direction from the product itself, then nine ordered passes (spacing → colour → icons → copy → type → layout → details → visuals → motion); works from a live URL or a screenshot when there is no code; RTL and CJK rules | A full run is a redesign, not a refinement; overlaps `impeccable polish`; the URL snapshot needs Node + Playwright Chromium, the story video needs ffmpeg; a generated hero image can cost money |
 | `extract-design` | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) (`designlang`) | MIT | Reading a live site: colours, type, spacing, shadows, components and a WCAG score, written as markdown, W3C tokens, Tailwind config, CSS variables, shadcn theme and Figma variables | Describes what a site *is*, not what it should be — no judgement; output lands in its own `design-extract-output/` folder (overridden → `DESIGN.md`); needs Node 20+ and Playwright Chromium |
 | `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Apache-2.0 | Driving a real browser from the shell, headless by default: snapshots with element refs, clicks, form fills, console and network, tracing, several sessions at once | A tool, not a design voice — it says nothing about what good looks like; the skill needs the `playwright-cli` binary (`npm install -g @playwright/cli@latest`) |
+| `antialgorithm` | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | MIT | Getting off the first, most average idea: names the default, then starts from the project's own facts or a rolled seed (method, colour, layout, type, setting) and remembers past moves | A direction tool, not a builder; seeds can fight a real brief; keeps a history file in `~/.local/state/antialgorithm/` |
+| `scrolltide-ai-studio` | [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) | MIT for the skill; the nine builds in `library/` are © Scrolltide: free to make your own and client sites, not to redistribute as templates, kits or prompts | Pages where the scroll performs: pinned films, layered parallax, drawn paths, sideways reels, with screenshots at scroll checkpoints | Claims every website by its description (routing overrides that); React + Vite builds; asks for tracked promo links in replies (overridden); assets download from Scrolltide |
+| `sprite-stacking` | [danielwh2/ply2d](https://github.com/danielwh2/ply2d) | MIT | Fake-3D pixel art from four views or a drawn idea: carves slices, checks them, renders for Canvas, Godot, Unity or Phaser | Game and illustration assets only; needs Python 3, Pillow and NumPy; no Flutter adapter |
 | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `apple-design`, `mobile-native`, `break-ui`, `prototype` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Motion craft (easing, springs, interruptibility, composite-only properties), phone-native web feel, worst-case data stress tests | Motion examples lean React / Framer Motion; translate to Alpine/CSS for Livewire |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | React projects with `components.json`: CLI search/add, composition rules, semantic tokens, forms with `Field` | Irrelevant to Livewire/Flux projects |
 
@@ -48,6 +51,9 @@ npx skills add shadcn-ui/ui -g -y --agent claude-code
 npx skills add heydamir/unslop -g -y --agent claude-code
 npx skills add Manavarya09/design-extract -g -y --agent claude-code
 npx skills add microsoft/playwright-cli -g -y --agent claude-code
+npx skills add mankidev/antialgorithm --skill antialgorithm -g -y --agent claude-code
+npx skills add scrolltide/ai-studio-skill --skill scrolltide-ai-studio -g -y --agent claude-code
+npx skills add danielwh2/ply2d --skill sprite-stacking -g -y --agent claude-code
 npm install -g @playwright/cli@latest   # the binary the playwright-cli skill drives
 ```
 
@@ -59,6 +65,10 @@ A copied `unslop` skill shadows the plugin, so install it one way only.
 `unslop`, `extract-design` and `playwright-cli` were added from
 [Chase AI's reel](https://www.facebook.com/reel/1646972863639764) on five front-end design skills;
 the other two it names, `impeccable` and Taste Skill, were already routed.
+
+`antialgorithm`, `scrolltide-ai-studio` and `sprite-stacking` were added from
+[Andi Xiong's reel](https://www.facebook.com/reel/1175125295479455) on five new Claude skills. The other two
+it names are wired elsewhere: `visualize` in `courseware-builder`, `cartoon-3d-short` in `make-video`.
 
 ## Fallback Rules When a Skill Is Missing
 
@@ -74,5 +84,8 @@ Apply these by hand, then keep going.
 | `unslop` | List every sign of slop with where it lives; write product, character, world, moments and signature before editing; fix in order — spacing on a 4px grid, one tinted neutral ramp plus one accent, icons, copy, type, layout, details, visuals, motion; one bright element per screen, quiet chrome; no gradient text, glows or emoji labels |
 | `extract-design` | Open the site, read the computed styles of body, headings, buttons, links, cards and inputs; record colours, families, sizes, weights, spacing steps, radii and shadows in `DESIGN.md`; check contrast before reusing any pair |
 | `playwright-cli` | Use the browser tool that is available at the user's real viewport; walk the flow by hand — submit empty, submit invalid, tab through, read the console |
+| `antialgorithm` | Say "the default here is X" in one line, then don't use X; start from a fact only this project has; don't swap a cliché for its opposite; give a one-sentence reason for every choice |
+| `scrolltide-ai-studio` | One scroll moment per page, written as a sentence before any code; `position: sticky` stage with progress read from one scroll loop; transform and opacity only; a static version under reduced motion; look at 0, 25, 50, 75 and 100 % of the scroll |
+| `sprite-stacking` | Horizontal strip of top-down slices, ground first; draw bottom to top, same rotation, y scale 0.75, 1 px lift per slice, nearest filtering, one outline around the finished stack |
 | `shadcn` | Existing component first; built-in variants; semantic colours; `gap-*` not `space-*`; Dialog/Sheet always titled |
 | `ui-ux-pro-max` | AA contrast, 44px touch targets, 16px body, 1.5 line height, 4/8pt spacing, semantic tokens, skeleton after 300ms |
