@@ -37,14 +37,16 @@ cp -r skills/kickoff-pest-testing \
 
 ```text
 claude/
-├── CLAUDE.md           ← Project conventions
-├── README.md           ← Public-facing directory
-├── install.sh          ← Installer script
-├── docs/               ← This documentation
-└── skills/             ← All skill definitions
-    └── [skill-name]/
-        ├── SKILL.md
-        └── references/
+├── .claude-plugin/       # Plugin + marketplace manifests
+├── skills/[skill-name]/
+│   ├── SKILL.md          # Skill definition (YAML frontmatter + instructions)
+│   └── references/       # Reference files (templates, patterns, examples)
+├── agents/[agent-name].md      # Role agent definitions
+├── commands/[command-name].md  # Slash command definitions
+├── install.sh            # Installer (remote or local mode)
+├── generate-manifest.sh  # Regenerates manifest.txt
+├── manifest.txt          # Type-prefixed file list for remote installs
+└── migrations.txt        # Rename/removal mappings applied by the installer
 ```
 
 ## Next Steps

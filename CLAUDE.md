@@ -63,7 +63,8 @@ migrations.txt                # Rename/removal mappings (legacy skill format + t
 
 ## DO / DON'T (continued)
 
-- ✅ DO run `bash generate-manifest.sh` and update `README.md` when adding, renaming, or removing any skill, agent, or command
+- ✅ DO run `bash generate-manifest.sh` and update `docs/02-development/07-catalog.md` when adding, renaming, or removing any skill, agent, or command; then fix the counts in `README.md`
+- ❌ DON'T list skills, flags or companions in `README.md` — it is the front page. Detail lives in `docs/02-development/` (`07-catalog`, `08-installation`, `09-companions`)
 - ✅ DO update `migrations.txt` when renaming or removing anything
 - ✅ DO bump the version in `install.sh`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` together when tagging a release
 - ✅ DO keep companions (graphify, ponytail, design skills, motion skills, visual skills, security and marketing companions) referenced, never vendored — each installs from upstream via `install_companions()` in `install.sh`
