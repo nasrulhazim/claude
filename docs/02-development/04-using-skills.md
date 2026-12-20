@@ -220,6 +220,10 @@ Skills for non-code deliverables.
 - **sales-planner** — Pricing calculator,
   quotation generator, reseller margins, and
   marketing copy
+- **market-product** — One call for a product's
+  marketing: competitor recon, angle, reel
+  scripts, scored copy, ads test and lead
+  follow-up
 - **svg-logo-system** — Generates 25 logo
   concepts, wordmarks, icon marks, preview
   galleries, and export assets

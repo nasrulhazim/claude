@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.24.0] - 2026-12-20
+
+### Added
+
+- `market-product` skill: one call to market a product, course or event. Profile with a claims table
+  checked against the docs, competitor recon that ends in the gap, three angles, three short-video
+  scripts handed to `make-video`, copy scored out of 10 with proof held down until it exists, a
+  capped ads test that a person switches on, lead follow-up and a results review. Same pack order
+  for every product, plain instructions so it also runs in other assistants. The six-role idea and
+  the reel structure come from [Dave.cto's reel](https://www.facebook.com/reel/1653185929408684);
+  piloted on a real product before release
+- `business-analyst` routes campaign work to `market-product`
+
+### Fixed
+
+- README count for Business & Design (said 12, listed 10; now 11 with `market-product`)
+
 ## [2.23.0] - 2026-12-20
 
 ### Added

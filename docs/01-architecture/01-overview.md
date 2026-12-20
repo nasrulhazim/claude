@@ -74,7 +74,7 @@ Subdirectories namespace commands
 | Project Mgmt | project-docs, project-roadmap | Planning |
 | Deploy & Ops | ci-cd-pipeline, git-workflow | Release |
 | Research | repo-research, dev-summary | Analysis |
-| Business | sales-planner, svg-logo | Non-code |
+| Business | sales-planner, market-product, svg-logo | Non-code |
 
 ## Agent Roster
 
