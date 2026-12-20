@@ -14,6 +14,8 @@ upstream (see `install_companions()` in `install.sh`) and keeps its own licence.
 | `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 (keep the credit to Damir Sokolovsky in any copy) | De-slopping an existing screen: a sign-by-sign audit, a five-line direction from the product itself, then nine ordered passes (spacing → colour → icons → copy → type → layout → details → visuals → motion); works from a live URL or a screenshot when there is no code; RTL and CJK rules | A full run is a redesign, not a refinement; overlaps `impeccable polish`; the URL snapshot needs Node + Playwright Chromium, the story video needs ffmpeg; a generated hero image can cost money |
 | `extract-design` | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) (`designlang`) | MIT | Reading a live site: colours, type, spacing, shadows, components and a WCAG score, written as markdown, W3C tokens, Tailwind config, CSS variables, shadcn theme and Figma variables | Describes what a site *is*, not what it should be — no judgement; output lands in its own `design-extract-output/` folder (overridden → `DESIGN.md`); needs Node 20+ and Playwright Chromium |
 | `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Apache-2.0 | Driving a real browser from the shell, headless by default: snapshots with element refs, clicks, form fills, console and network, tracing, several sessions at once | A tool, not a design voice — it says nothing about what good looks like; the skill needs the `playwright-cli` binary (`npm install -g @playwright/cli@latest`) |
+| `agent-browser` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | A native browser CLI: text snapshots with element refs; can attach to a running Chrome, drive Safari in the iOS Simulator or an Electron app; a click on a hidden or covered element fails instead of passing | Overlaps `playwright-cli`; the skill file is a stub that loads its guide from the CLI (`npm i -g agent-browser && agent-browser install`) |
+| `line-art-animation` | [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) | MIT | Animated ink illustration in SVG and TypeScript: planted walks, cloth, wind, a day and night palette, scenes that react to the pointer | One look only; build one figure and get a yes before a full scene; needs Node 22.18+ |
 | `antialgorithm` | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | MIT | Getting off the first, most average idea: names the default, then starts from the project's own facts or a rolled seed (method, colour, layout, type, setting) and remembers past moves | A direction tool, not a builder; seeds can fight a real brief; keeps a history file in `~/.local/state/antialgorithm/` |
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) | MIT for the skill; the nine builds in `library/` are © Scrolltide: free to make your own and client sites, not to redistribute as templates, kits or prompts | Pages where the scroll performs: pinned films, layered parallax, drawn paths, sideways reels, with screenshots at scroll checkpoints | Claims every website by its description (routing overrides that); React + Vite builds; asks for tracked promo links in replies (overridden); assets download from Scrolltide |
 | `sprite-stacking` | [danielwh2/ply2d](https://github.com/danielwh2/ply2d) | MIT | Fake-3D pixel art from four views or a drawn idea: carves slices, checks them, renders for Canvas, Godot, Unity or Phaser | Game and illustration assets only; needs Python 3, Pillow and NumPy; no Flutter adapter |
@@ -54,7 +56,11 @@ npx skills add microsoft/playwright-cli -g -y --agent claude-code
 npx skills add mankidev/antialgorithm --skill antialgorithm -g -y --agent claude-code
 npx skills add scrolltide/ai-studio-skill --skill scrolltide-ai-studio -g -y --agent claude-code
 npx skills add danielwh2/ply2d --skill sprite-stacking -g -y --agent claude-code
+npx skills add vercel-labs/agent-browser --skill agent-browser -g -y --agent claude-code
 npm install -g @playwright/cli@latest   # the binary the playwright-cli skill drives
+npm install -g agent-browser && agent-browser install   # the binary the agent-browser skill drives
+claude plugin marketplace add JDhruv14/line-art-animation
+claude plugin install line-art-animation@line-art-animation-kit
 ```
 
 Plugin route, where the upstream offers one: `/plugin marketplace add Leonxlnx/taste-skill`,
@@ -70,6 +76,9 @@ the other two it names, `impeccable` and Taste Skill, were already routed.
 [Andi Xiong's reel](https://www.facebook.com/reel/1175125295479455) on five new Claude skills. The other two
 it names are wired elsewhere: `visualize` in `courseware-builder`, `cartoon-3d-short` in `make-video`.
 
+`agent-browser` and `line-art-animation` were added from
+[Charles J Dove's reel](https://www.facebook.com/reel/1177783848268503) on ten fast-growing Claude repositories.
+
 ## Fallback Rules When a Skill Is Missing
 
 Apply these by hand, then keep going.
@@ -84,6 +93,8 @@ Apply these by hand, then keep going.
 | `unslop` | List every sign of slop with where it lives; write product, character, world, moments and signature before editing; fix in order — spacing on a 4px grid, one tinted neutral ramp plus one accent, icons, copy, type, layout, details, visuals, motion; one bright element per screen, quiet chrome; no gradient text, glows or emoji labels |
 | `extract-design` | Open the site, read the computed styles of body, headings, buttons, links, cards and inputs; record colours, families, sizes, weights, spacing steps, radii and shadows in `DESIGN.md`; check contrast before reusing any pair |
 | `playwright-cli` | Use the browser tool that is available at the user's real viewport; walk the flow by hand — submit empty, submit invalid, tab through, read the console |
+| `agent-browser` | `playwright-cli`, or the browser tool at hand. After each click, check that the page really changed |
+| `line-art-animation` | One pen weight, one paper colour, one or two flat accents; limbs as two open strokes; feet stay planted while the body passes over them; a still version under reduced motion |
 | `antialgorithm` | Say "the default here is X" in one line, then don't use X; start from a fact only this project has; don't swap a cliché for its opposite; give a one-sentence reason for every choice |
 | `scrolltide-ai-studio` | One scroll moment per page, written as a sentence before any code; `position: sticky` stage with progress read from one scroll loop; transform and opacity only; a static version under reduced motion; look at 0, 25, 50, 75 and 100 % of the scroll |
 | `sprite-stacking` | Horizontal strip of top-down slices, ground first; draw bottom to top, same rotation, y scale 0.75, 1 px lift per slice, nearest filtering, one outline around the finished stack |

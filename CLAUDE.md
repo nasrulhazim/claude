@@ -66,7 +66,7 @@ migrations.txt                # Rename/removal mappings (legacy skill format + t
 - ✅ DO run `bash generate-manifest.sh` and update `README.md` when adding, renaming, or removing any skill, agent, or command
 - ✅ DO update `migrations.txt` when renaming or removing anything
 - ✅ DO bump the version in `install.sh`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` together when tagging a release
-- ✅ DO keep companions (graphify, ponytail, design skills, motion skills, visual skills) referenced, never vendored — each installs from upstream via `install_companions()` in `install.sh`
+- ✅ DO keep companions (graphify, ponytail, design skills, motion skills, visual skills, security and marketing companions) referenced, never vendored — each installs from upstream via `install_companions()` in `install.sh`
 - ❌ DON'T make a companion a hard requirement — every skill that mentions one must state its fallback when the companion is absent
 - ❌ DON'T rename anything without a migration entry — users will have stale copies in `~/.claude/`
 
@@ -121,9 +121,15 @@ from the skills and agents that use them. None is copied into this repo. Wiring:
 |---|---|---|
 | graphify | `repo-research`, `project-ddd`, `debugging` | `software-architect`, `fleet-auditor` |
 | ponytail | `design-patterns`, `php-best-practices`, `performance-tuning` | `code-reviewer`, `laravel-developer`, `typescript-developer`, `go-developer`, `python-developer` |
-| Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn, unslop, design-extract, playwright-cli, antialgorithm, scrolltide-ai-studio) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer` |
-| Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short) | `make-video` film mode (librosa beat grid + WhisperX captions on top) | — |
+| Design skills (ui-ux-pro-max, taste, interface-design, impeccable, emilkowalski/skills, shadcn, unslop, design-extract, playwright-cli, antialgorithm, scrolltide-ai-studio, agent-browser) | `ui-ux-sop`, `product-blueprint` (ui-ux-pro-max + impeccable prototype loop) | `ui-designer`, `qa-engineer` (agent-browser) |
+| Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short, line-art-animation, ffmpeg-skill) | `make-video` film mode (librosa beat grid + WhisperX captions on top) and edit mode (ffmpeg-skill); `ui-ux-sop` (line-art-animation) | — |
 | Visual skills (visualize, sprite-stacking) | `courseware-builder` (visualize), `ui-ux-sop` (sprite-stacking) | `courseware-developer` (visualize) |
+| security-audit | `security-hardening` | `security-analyst` |
+| Marketing plugins (claude-seo, instagram-agent) | `market-product` | — |
+| Opt-in: HyperFrames (`--with-hyperframes`), claude-bughunter (`--with-bughunter`) | `make-video` | `penetration-tester` |
+
+> **Gotcha:** `npx skills add` copies only the skill folder. A companion whose scripts, hooks or MCP server
+> sit outside it (line-art-animation, ffmpeg-skill, claude-seo) must install through `install_one_plugin`.
 
 ## Managed Preference Blocks
 

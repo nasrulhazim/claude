@@ -8,13 +8,13 @@ description: >
   it picks the mode, reads only that mode's reference file and runs the whole job: brand from
   DESIGN.md or the live site, one timeline that picture, music, voice and captions all follow,
   stills before any full render, a check on the finished MP4. Modes: film (launch film, promo,
-  cartoon story short or cloned motion, on Remotion), docs (one documentation page to a
-  narrated 60-second explainer) and series (a whole docs site to a planned video series). Use this
+  cartoon short or cloned motion, on Remotion), docs (one docs page to a narrated explainer),
+  series (a docs site to a planned series) and edit (cut, caption or export footage). Use this
   skill whenever the user asks to "make a video", "launch video for X", "promo video", "explainer
   video for this page", "turn the docs into a video", "plan videos for all our docs", "add a
-  voice-over", "sync the cuts to the music", "render it in 1080p / 4K", "buat video", "buat video
+  voice-over", "trim this clip", "sync the cuts to the music", "render it in 1080p / 4K", "buat video", "buat video
   promo produk", "buat video explainer untuk page ni", "jadikan docs ni video", "rancang siri
-  video untuk docs", "tambah suara / voice over", or "render video resolusi tinggi".
+  video untuk docs", "tambah suara", or "potong video ni".
 ---
 
 # Make Video
@@ -31,6 +31,7 @@ video lives in one reference file per mode, and only the chosen mode's file is r
 | `/make-video film <brief>` | Launch film, promo, teaser, social clip, cartoon story short, or a motion to rebuild |
 | `/make-video docs <docs-url>` | One documentation page to a narrated explainer |
 | `/make-video series <docs-url>` | A whole docs site to a video series plan (plans, renders nothing) |
+| `/make-video edit <file>` | Cut, join, reframe, caption, clean up or export footage the user already has |
 | `/make-video stills` | One still per scene in a contact sheet, before any full render |
 | `/make-video render [720\|1080\|2160]` | Render at a size; 720p preview first |
 | `/make-video check <mp4>` | The gate on a finished render |
@@ -44,7 +45,7 @@ Each mode file lists its own step commands (`beats`, `captions`, `voice`, `serie
 - A re-render, a new voice, a new aspect ratio or a wording change on a project this skill made.
 
 **Not for:**
-- Live-action editing, talking heads, screen recordings cut together, or AI-generated footage.
+- AI-generated footage.
 - A brand identity from scratch; run `product-brand-kit` first, then come back with the brand.
 - Motion inside a product UI (transitions, gestures); that is `ui-ux-sop`.
 
@@ -58,6 +59,7 @@ modes.
 | A brief or a product name ("launch video for X"), a story to tell as a vertical cartoon short, a site to turn into a brand film, or a URL, gif or clip of motion to rebuild | **film** | `references/mode-film.md` |
 | One docs, guide, tutorial or getting-started page | **docs** | `references/mode-docs.md` |
 | A docs site or a section of 10+ pages | **series** | `references/mode-series.md` |
+| A video or audio file to cut, caption, reframe, repair or export | **edit** | `references/mode-edit.md` |
 
 Ask one question only when the input fits two modes and the answer changes what gets built (a single
 URL that is both a docs index and a page, for example). A thin brief is not a reason to ask: state
@@ -87,9 +89,10 @@ Follow the mode file from its first step to its last. The engine depends on the 
 
 | Mode | Engine | Needs |
 |---|---|---|
-| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP), reanimate or cartoon-3d-short when the input calls for them | Node 22+, ffmpeg, Chromium |
+| film | Remotion, through cinetic, with `remotion-best-practices` loaded. motionmaxxing (HTML + GSAP), reanimate, cartoon-3d-short or line-art-animation when the input calls for them | Node 22+, ffmpeg, Chromium |
 | docs | The bundled frame engine: frames as a pure function of time, music and SFX synthesised from the timeline | Python 3, ffmpeg, Chromium |
 | series | None; the output is a plan document | A way to read the docs site |
+| edit | Local FFmpeg, through ffmpeg-skill | FFmpeg 6.1+, Python 3.10+ |
 
 **Remotion's licence** applies to whoever runs it, not to this skill: free for individuals and for
 organisations of up to 3 people, a paid company licence for larger for-profit organisations. Say this
@@ -126,7 +129,9 @@ and Remotion skills, `--no-companions` skips all).
 | Companion | Used in | Install by hand |
 |---|---|---|
 | `remotion-best-practices` | film (with cinetic) | `npx skills add remotion-dev/skills -g -y --agent claude-code` |
-| cinetic, reanimate, motionmaxxing, cartoon-3d-short | film | See `references/mode-film.md` |
+| cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation | film | See `references/mode-film.md` |
+| ffmpeg-skill | edit | See `references/mode-edit.md` |
+| HyperFrames (opt-in, `--with-hyperframes`) | film, only when the user names it | See `references/film-routing.md` |
 | `extract-design` | Step 2 | `npx skills add Manavarya09/design-extract -g -y --agent claude-code` |
 
 **Fallback when one is missing:** say so in one line and carry on. Without the film skills or
@@ -137,7 +142,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 
 | Rationalization | Reality |
 |---|---|
-| "Read all three mode files to be safe" | They describe different engines and different timing rules. One mode, one file. |
+| "Read every mode file to be safe" | They describe different engines and different timing rules. One mode, one file. |
 | "It's a docs page but a launch film would look better" | The input decides the mode. Offer the other as the next step; don't swap silently. |
 | "I'll set this scene's length here and fix the audio after" | Then two places hold the same number. Change the timeline and regenerate. |
 | "Skip the stills, render the whole thing" | A full render takes minutes; a contact sheet takes seconds and catches layout bugs. |
@@ -172,8 +177,9 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 
 | File | Read When |
 |---|---|
-| `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing or cartoon-3d-short, the beat grid, captions, the render check |
+| `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing, cartoon-3d-short or line-art-animation, the beat grid, captions, the render check |
 | `references/mode-docs.md` | Docs mode: the seven steps from a docs page to a narrated explainer |
+| `references/mode-edit.md` | Edit mode: footage the user already has, through ffmpeg-skill |
 | `references/mode-series.md` | Series mode: inventory, triage, series map, waves and the plan document |
 | `references/timeline-contract.md` | Any mode that renders: where the timeline lives and what must be derived from it |
 | `references/film-routing.md` | Film mode: the companions' licences, requirements and which one fits which input |

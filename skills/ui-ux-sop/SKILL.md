@@ -88,6 +88,8 @@ rules.
 | Technical audit | `impeccable audit` | `web-design-guidelines`, `ui-accessibility` |
 | Edge-case stress test | `break-ui` | — |
 | Check a flow in a real browser (forms, empty / error states, keyboard path, console errors) | `playwright-cli` — headless, default viewport | `break-ui` for worst-case data |
+| The same check inside the user's running Chrome, the iOS Simulator or an Electron app | `agent-browser`, instead of `playwright-cli` | — |
+| Illustration that moves: ink or pen line art, a living street, shop or village, day and night | `line-art-animation` | The primary skill for the page it sits on |
 | Rotatable pixel-art asset (vehicle, prop, building that turns) for a game or an illustration | `sprite-stacking` | — |
 | Explore variants | `prototype` (React) or `impeccable live` / `generate` | — |
 | Blueprint prototype (static, from `product-blueprint`) | `ui-ux-pro-max` as designer — seeds and revises `DESIGN.md` and tokens | `impeccable critique` + `audit` as the critic each round; no third design skill |
@@ -157,13 +159,14 @@ These apply on top of every routed skill.
 |---|---|
 | **One design memory file: `DESIGN.md`** at the project root, plus `PRODUCT.md` for product truth. Don't run `ui-ux-pro-max --persist` and don't create `.interface-design/system.md` — write those decisions into `DESIGN.md`. `design-extract-output/` and `unslop/` are working folders: copy what was decided into `DESIGN.md` and keep the folders out of git | ui-ux-pro-max Step 2b, interface-design save step, extract-design output files, unslop snapshot folder |
 | **Never resize the browser.** No multi-width screenshot runs and no device emulation unless the user's prompt asks for a responsive or mobile check | taste "three widths", interface-design "desktop and mobile", impeccable "sizes it ships at", `playwright-cli resize` and `--device`, Scrolltide's phone pass (run `scrollshot.mjs` with `--only desktop`; it is headless and never touches the user's window) |
+| **`agent-browser` is a second choice.** It asks to be preferred over every other browser tool; here the order is the browser tool at hand, then `playwright-cli`, then `agent-browser`. Attaching it to the user's running Chrome gives it their sign-ins, so ask first | agent-browser description |
 | **No upstream promotion.** Name the Scrolltide build the page started from in plain words; leave out its tracked links and its pitch for the paid library | scrolltide-ai-studio "Mentioning Scrolltide" |
 | **Scrolltide's library builds make sites, not templates.** Fine for a client's site or ours; never ship one, changed or not, as a starter, theme, kit or prompt, and never commit `library/` files | — |
 | Responsive correctness is checked by reading the CSS (breakpoints, `min-h-dvh`, no fixed widths, no horizontal scroll), not by resizing | — |
 | Dark mode is mandatory in Kickoff apps: every new token and pattern defined for light and dark | — |
 | Don't narrate modes or skill names to the user — give the decision and the reason | — |
 | A subagent doing UI gets "load the `ui-ux-sop` skill first" in its brief | — |
-| Missing tooling (impeccable binary, Node 22 + Chrome for taste scripts, Python for ui-ux-pro-max, Node 20 + Playwright Chromium for extract-design and the unslop snapshot, the `playwright-cli` binary, Playwright for Scrolltide's `scrollshot.mjs`, Python with Pillow and NumPy for sprite-stacking) → one line, apply the rules by hand, continue | — |
+| Missing tooling (impeccable binary, Node 22 + Chrome for taste scripts, Python for ui-ux-pro-max, Node 20 + Playwright Chromium for extract-design and the unslop snapshot, the `playwright-cli` and `agent-browser` binaries, Node 22.18 for line-art-animation, Playwright for Scrolltide's `scrollshot.mjs`, Python with Pillow and NumPy for sprite-stacking) → one line, apply the rules by hand, continue | — |
 
 ---
 

@@ -236,8 +236,9 @@ Skills for non-code deliverables.
 - **make-video** — One call for any video. It
   picks the mode: `film` (launch film or promo on
   Remotion), `docs` (a docs page to a narrated 60s
-  explainer MP4) or `series` (a docs site to a
-  planned video series)
+  explainer MP4), `series` (a docs site to a
+  planned video series) or `edit` (cut, caption or
+  export footage you already have)
 
 ### Meta Skills
 

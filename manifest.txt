@@ -70,6 +70,7 @@ skills/make-video/references/example-g8deck.md
 skills/make-video/references/film-launch-pipeline.md
 skills/make-video/references/film-routing.md
 skills/make-video/references/mode-docs.md
+skills/make-video/references/mode-edit.md
 skills/make-video/references/mode-film.md
 skills/make-video/references/mode-series.md
 skills/make-video/references/narration-guide.md
