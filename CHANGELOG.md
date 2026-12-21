@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Changed
+
+- `start-project` app baseline (step 7b) now also covers, straight after `kickoff start` and without being asked:
+  a **Setup → Integrations** page joining API tokens and MCP, with set-up steps per AI provider (Claude, Claude Code,
+  ChatGPT, Cursor and VS Code) checked against each provider's docs; sign-in first with a branded consent screen
+  and `offline_access`; the MCP server's title, description and PNG logo; tool names and titles in the user's
+  words instead of the code's; an opt-in demo seeder; a screenshot list with one retake script; and a user guide at
+  the root of its domain with AI and Developers sections. Learned on Ledgerline.
+
 ## [2.26.0] - 2026-12-20
 
 ### Added

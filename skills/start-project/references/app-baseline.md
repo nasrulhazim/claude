@@ -74,7 +74,31 @@ PNG), brand colours in `themes/default.css` (button fill with white text ≥ 4.5
 name and the install's support contact. Preview every notification in Mailpit (or a mail preview route)
 in light and dark clients before calling it done.
 
-## 7. Screenshots and explainer
+## 7. Integrations: REST API and MCP
+
+Kickoff ships an MCP server (laravel-mcp-kit) and API tokens. Before the first feature, make them usable by
+someone who is not a developer.
+
+| Item | What |
+|---|---|
+| One **Setup → Integrations** page | Not separate "API" and "MCP" pages. In order: **Connect an AI assistant** (server address with a copy button, then a tab per provider: Claude web/Desktop, Claude Code, ChatGPT, other apps such as Cursor and VS Code with a config snippet), **Connected apps** (disconnect), **API tokens** (OpenAPI link, log). Any member may see the connect steps; tokens and connected apps stay with the owner |
+| Provider steps from the provider's own docs | Check each provider's current help page before writing its steps, and give plan limits in one line (e.g. ChatGPT custom MCP: Business, Enterprise and Edu, added by an admin; Claude free plan: one custom connector). Leave a provider out rather than guess |
+| Sign-in first | OAuth sign-in is the recommended way; a pasted token is the fallback for clients that cannot sign in. Branded consent screen: app name, where it sends you back to, signed-in user, which company, what it may do, Deny / Approve |
+| `offline_access` | Accepted as a scope and listed in the OAuth metadata, so ChatGPT gets a refresh token instead of asking people to sign in again |
+| Server identity | serverInfo has the brand `title`, a one-line `description`, `websiteUrl`, and icons as absolute URLs: a 512 px PNG first, then 180 px PNG, then SVG (clients often skip SVG). This is the logo a connector shows |
+| Tool names and titles in the user's words | Name tools in the domain's plain language, not the code's (`get_company_details`, `lock_month`, `add_contact`, `approve_and_post`; not `get_setup`, `lock_period`, `create_contact`, `approve_draft`). Every tool's `title` is its name in words ("Get company details"); laravel/mcp's fallback is the class name ("Api Tool"). The assistant shows these to people |
+| Safe by default | Every feature gets REST + OpenAPI + an MCP tool. Writes are drafts unless the connection has a manage scope; destructive tools need `confirm` repeating the target uuid |
+
+## 8. Demo data, screenshots and the user guide
+
+| Item | What |
+|---|---|
+| `DemoSeeder` | Opt-in, deterministic (fixed dates and names, a made-up company and people that match the guide's text), built through the app's own Actions, with a test that the seeded data is consistent (e.g. books balance). Never real customer names or emails |
+| Screenshot list + script | `manifest.json` (file, url, login, steps, what it shows) and one Playwright script that retakes every shot at desktop (1440×900) and loads each page at phone width (390×844) to catch sideways scrolling |
+| User guide | Starlight site at the root of its domain (no `/docs` prefix). Sections by job, plus **AI** (what AI does, connect an assistant, the tools by area) and **Developers** (REST API, tokens, webhooks, MCP for developers). Every screen has a screenshot from the demo data |
+| Retake rule | Retake every shot when the shell, auth pages, logo or demo data change, and look at each one |
+
+## 9. Screenshots and explainer
 
 After 1–6, capture the real flow end to end at the user's window size (never resize it), then:
 
@@ -93,4 +117,7 @@ Re-take the screenshots whenever the shell, auth pages or logo change.
 | Rail for every role | Screenshot per role |
 | Chosen logo in app, favicon, manifest, mail, landing | Browser tab at 16 px, `site.webmanifest`, a Mailpit message, the live landing |
 | Auth, error and mail pages branded, light and dark | Screenshots |
+| Integrations page with provider steps, consent screen branded, `offline_access` in the OAuth metadata | Screenshots; `curl /.well-known/oauth-authorization-server` |
+| MCP serverInfo has title, description and absolute PNG icons; tool titles in words | MCP initialize and tools/list in a test |
+| Demo seeder test passes; screenshot script retakes every shot with no phone overflow | Test output; script report |
 | Explainer artifact and video use the new screenshots | Artifact link, mp4 |

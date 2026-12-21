@@ -72,7 +72,7 @@ the spec's **Naming** section on day one.
 | 5 | **Roadmap** | `project-roadmap` | `00-product/03-roadmap.md`, `roadmap/<code>-roadmap.html`, `roadmap/milestones.html` | Keep a **Parked / later** list (e.g. SBOM, competitive benchmark) so ideas aren't lost or smuggled into the MVP |
 | 6 | **Brand** | `product-brand-kit`, `ui-ux-pro-max` (required for logo/UI work) | `documentation/brand/` (logos, mascot, wordmark, tokens.css, photos + CREDITS.md, export pack) | Checklist: `references/brand-checklist.md` |
 | 7 | **App** | Kickoff (latest) | `platform/<code>-app` | `composer global update cleaniquecoders/kickoff`, then `kickoff start <owner> <code>-app platform/<code>-app -n`, then set `APP_NAME="<Brand>"` in `.env` and `.env.example` |
-| 7b | **App baseline** | `logo-designer`, `ui-ux-sop`, `make-video` | Refined logo (user picks from a review artifact), favicons + manifest, branded auth, error and mail pages, rail sidebar, Turnstile on every public form, screenshots + explainer | Checklist: `references/app-baseline.md`. Nobody should have to ask for any of it |
+| 7b | **App baseline** | `logo-designer`, `ui-ux-sop`, `make-video` | Refined logo (user picks from a review artifact), favicons + manifest, branded auth, error and mail pages, rail sidebar, Turnstile on every public form, **Setup → Integrations** (API + MCP with provider steps, branded consent, server logo, tool names in the user's words), demo seeder, screenshot script, user guide, screenshots + explainer | Checklist: `references/app-baseline.md`. Do all of it straight after `kickoff start`, in one pass, without being asked and without asking which parts; the landing page (step 8) uses the same logo in the same run |
 | 8 | **Web** | `ui-ux-sop` + `ui-ux-pro-max` (+ `design-taste-frontend`) | `platform/<code>-web` with `DESIGN.md`, `netlify.toml` | See "Web" below |
 | 9 | **Repos** | `gh-workflow` | `<org>/<code>-docs`, `-app`, `-web` | Visibility as confirmed. Runbook: `references/deploy-runbook.md#repos` |
 | 10 | **Deploy** | Netlify CLI | `https://<brand>.netlify.app` | Runbook: `references/deploy-runbook.md#netlify` |
@@ -115,7 +115,7 @@ npm create astro@latest platform/<code>-web -- --template minimal --install --no
 | Mockups cover every lifecycle step + reporting + glossary, screenshots viewed | `mockups/index.html` |
 | Brand tokens pass WCAG AA in light and dark, export pack exists, photo credits exist | `brand/` |
 | App boots with `APP_NAME` = brand | `platform/<code>-app/.env` |
-| App baseline done: logo picked and installed everywhere, auth/error/mail branded, rail, Turnstile | `references/app-baseline.md` → Done means |
+| App baseline done: logo picked and installed everywhere, auth/error/mail branded, rail, Turnstile, Integrations page, MCP identity and plain tool names, demo seeder, screenshots, user guide | `references/app-baseline.md` → Done means |
 | Landing builds, brand only (no code name) in visible copy/title/OG | `npm run build`, grep `dist/` for the code name |
 | Repos pushed with the user's attribution lines | `git log -1` per repo |
 | Live URL returns 200 | `curl -sI https://<brand>.netlify.app` |
