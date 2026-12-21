@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.27.0] - 2026-12-21
+
 ### Added
 
 - `youtube-agent` companion (MIT, eleven YouTube skills) from
