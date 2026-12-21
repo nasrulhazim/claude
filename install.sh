@@ -14,7 +14,7 @@
 #                        and the video-shotcraft, real-sfx and earshot skills
 #   --no-visual          Skip only the visual skills (visualize ~140 MB, sprite-stacking)
 #   --no-security        Skip only the security-audit skill
-#   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent)
+#   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent, youtube-agent)
 #   --with-blender       Also connect Blender through its MCP server (opt-in; needs Blender and uv)
 #   --with-hyperframes   Also install HyperFrames (HTML video engine; Remotion stays the default)
 #   --with-bughunter     Also install Claude-BugHunter (87 offensive-security skills, for systems you own)
@@ -438,10 +438,11 @@ install_security_skills() {
     install_one_skill cloudflare/security-audit-skill security-audit
 }
 
-# Marketing: SEO and Instagram (market-product)
+# Marketing: SEO, Instagram and YouTube (market-product; make-video edit mode uses three YouTube skills)
 install_marketing_plugins() {
     install_one_plugin AgriciDaniel/claude-seo claude-seo agricidaniel-claude-seo
     install_one_plugin Jakeschincariol/instagram-agent-skill instagram-agent instagram-agent-skill
+    install_one_plugin Jakeschincariol/youtube-agent-skill youtube-agent youtube-agent-skill
 }
 
 # Opt-in: a second video engine. Remotion stays the default in make-video.

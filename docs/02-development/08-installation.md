@@ -27,7 +27,7 @@ bash install.sh --no-companions               # skip every companion
 bash install.sh --no-motion                   # skip only the motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short, line-art-animation, ffmpeg-skill, video-shotcraft ~65 MB, real-sfx, earshot)
 bash install.sh --no-visual                   # skip only the visual skills (visualize ~140 MB, sprite-stacking)
 bash install.sh --no-security                 # skip only security-audit
-bash install.sh --no-marketing                # skip only claude-seo and instagram-agent
+bash install.sh --no-marketing                # skip only claude-seo, instagram-agent and youtube-agent
 bash install.sh --with-blender                # also connect Blender through MCP (opt-in, needs Blender and uv)
 bash install.sh --with-hyperframes            # also install HyperFrames (opt-in)
 bash install.sh --with-bughunter              # also install Claude-BugHunter (opt-in, offensive security)

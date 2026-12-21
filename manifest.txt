@@ -87,6 +87,7 @@ skills/market-product/SKILL.md
 skills/market-product/references/copy-scorecard.md
 skills/market-product/references/pack-template.md
 skills/market-product/references/reel-beat-sheet.md
+skills/market-product/references/youtube.md
 skills/package-dev/SKILL.md
 skills/package-dev/references/package-structure.md
 skills/package-dev/references/testbench-patterns.md

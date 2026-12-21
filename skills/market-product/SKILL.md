@@ -2,14 +2,15 @@
 name: market-product
 metadata:
   compatible_agents: [claude-code, codex-cli, gemini-cli, cursor, chatgpt, gemini]
-  tags: [marketing, sales, positioning, competitor-research, short-video, copywriting, ads, lead-generation, campaign]
+  tags: [marketing, youtube, sales, positioning, competitor-research, short-video, copywriting, ads, lead-generation, campaign]
 description: >
   Markets one product, course or event from a single call, in the same format every time: product
   profile, competitor recon, angle, three short-video scripts, scored copy, a small ads test, lead
   follow-up and a results review. Only shipped features and evidence that exists go in. Use this
   skill whenever the user asks to "market this product", "make a marketing plan for X", "campaign
   for X", "research our competitors' marketing", "write reel scripts", "short video script for our
-  product", "score this copy", "plan a small ad test", "how do we get leads for X", "buat marketing
+  product", "score this copy", "plan a small ad test", "how do we get leads for X", "YouTube script", "title and thumbnail",
+  "audit our YouTube channel", "buat skrip YouTube", "kenapa orang tak habis tonton video", "buat marketing
   untuk produk ni", "plan kempen produk", "buat skrip reel", "kaji marketing pesaing", "semak copy
   ni", "rancang iklan", or "macam mana nak dapat lead". Not for pricing or quotations
   (sales-planner), rendering the video (make-video) or a brand identity (product-brand-kit).
@@ -32,6 +33,7 @@ published or paid for.
 | `/market-product copy <product \| pasted text>` | Write copy, or score copy that is pasted in |
 | `/market-product ads <product>` | Channels, calendar and paid test |
 | `/market-product leads <product>` | Buying signals, first messages, follow-up |
+| `/market-product youtube <product \| channel>` | YouTube only: niche study, long script, title and thumbnail, description, retention |
 | `/market-product review <product>` | Step 8, once results are in |
 
 ## When to Use
@@ -93,6 +95,9 @@ hold, not published.
 Three scripts, portrait 9:16, 15 seconds by default, one per hook, following
 `references/reel-beat-sheet.md`. Hand the approved script to `make-video`.
 
+When YouTube is a channel, read `references/youtube.md` first: it adds a niche study to step 2, a long
+script here, title and thumbnail to step 5, and the retention chart to step 8.
+
 ## 5. Copy
 
 Caption, landing page top, three ads, one email, one WhatsApp or chat message. Score each with
@@ -131,7 +136,7 @@ One document, or one folder with a file per step, using the order in `references
 Open with the summary: angle, best hook, next action with owner and date, proof still missing. If the
 pack will be shared, leave out internal finance figures and raw system data.
 
-## Companion: make-video, sales-planner, claude-seo, instagram-agent
+## Companion: make-video, sales-planner, claude-seo, instagram-agent, youtube-agent
 
 | Skill | Used for | If it's missing |
 |---|---|---|
@@ -139,10 +144,12 @@ pack will be shared, leave out internal finance figures and raw system data.
 | `sales-planner` | Price and offer details | Take prices from the live pricing page and mark them |
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) | Steps 2 and 5: `/seo page`, `/seo technical`, `/seo geo` on our landing page; `/seo content-brief` for an article | Check title, description, one `h1`, indexability, speed and schema by hand |
 | [instagram-agent](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT) | Steps 4 and 5 when Instagram is a channel: `ig-reel` hooks, `ig-caption` lint, `ig-carousel`, `ig-plan`; step 8: `ig-audit` | Use the beat sheet and the copy scorecard |
+| [youtube-agent](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT) | YouTube in steps 2 and 4 to 8, routed by `references/youtube.md` | The last column of that file's first table |
 
-Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules that hold over them:
+The three plugins are installed by `install.sh` (`--no-marketing` skips them). Rules that hold over them:
 
 - The claims table and the copy scorecard win. A hook that scores well but has no proof stays on hold.
+- Study other people's videos for structure only. Titles, wording and thumbnails are ours.
 - Replies, comments and messages are drafts; a person reads and sends each one.
 - `ig-human` removes stock AI phrasing. Its score is a local guess, so never promise that text
   "passes as human".
@@ -158,6 +165,7 @@ Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules 
 | "Many customers tell us…" | Name who, or cut the line. |
 | "It got lots of likes" | Likes are not the goal. Count requests, calls and sales. |
 | "Let's put the budget behind all three" | Split spend teaches nothing. Post first, then back one. |
+| "Automate the channel and post daily" | YouTube can demonetise a whole channel for templated videos. Fewer, each with its own point. |
 | "His reel worked because of the characters" | Those belong to someone else. Take the structure and invent the theme. |
 
 ## Red Flags
@@ -167,6 +175,7 @@ Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules 
 - A keyword call to action with nothing ready to send
 - A campaign date that ignores the year's marketing plan
 - A count in the video that differs from the caption or the giveaway
+- A title or hook that is another creator's with the nouns swapped
 - Finance figures or customer names in a pack that will be shared
 
 ## Verification
@@ -178,6 +187,7 @@ Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules 
 - [ ] Copy scores are shown, and pieces without proof are on hold
 - [ ] The paid test has a cap, a stopping rule and a person who switches it on
 - [ ] Dates match their weekdays and fit the period's marketing plan
+- [ ] YouTube work passes "Before anything goes up" in `references/youtube.md`
 - [ ] Missing proof is listed at the top
 
 ## Reference Files
@@ -186,4 +196,5 @@ Both plugins are installed by `install.sh` (`--no-marketing` skips them). Rules 
 |---|---|
 | [references/reel-beat-sheet.md](references/reel-beat-sheet.md) | Timings for 15 and 60 to 75 second videos, craft rules, shot table. Read in step 4 |
 | [references/copy-scorecard.md](references/copy-scorecard.md) | The 10-point score, automatic fails, how to handle missing proof. Read in step 5 |
+| [references/youtube.md](references/youtube.md) | Which youtube-agent skill to use when, house rules, fallbacks, upload checks. Read when YouTube is a channel |
 | [references/pack-template.md](references/pack-template.md) | Order of the finished pack, tables for each part, review scorecard. Read in steps 1 and 8 |

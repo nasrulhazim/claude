@@ -24,6 +24,24 @@ through checked Python scripts. No cloud and no API key.
 
 **Adding or replacing sound effects** on finished footage: follow `references/sound-effects.md`.
 
+## Talking footage: cut plan, Shorts, chapters
+
+For a recording of someone speaking, plan from the transcript before cutting. These three come from the
+[youtube-agent](https://github.com/Jakeschincariol/youtube-agent-skill) plugin (MIT); they print a plan and never
+touch the file.
+
+| Want | Skill | Then | Without the plugin |
+|---|---|---|---|
+| Dead air, filler and repeated takes out | `yt-edit` | The user approves the cut list; `ffmpeg-skill` applies it | Let `ffmpeg-skill` remove silence; mark retakes by reading the transcript |
+| Shorts from a long video | `yt-shorts` | The user picks from five; cut and reframe to 9:16 | Pick 20 to 55 second spans that open on a full thought and end on a line |
+| Chapters for the description | `yt-chapters` | Rename every line; its titles are only topic words | First entry 0:00, at least three, each 10 seconds or longer |
+
+- Use one silence remover per file: `yt-edit`'s list or `ffmpeg-skill`'s own, not both.
+- Cut first, then transcribe the finished file for captions and chapters, so the times match.
+- `yt-edit` knows English fillers only. For Malay or mixed speech, find "aa", "macam", "kan" by reading the
+  transcript, and keep them where they carry meaning.
+- Look at the picture before cutting a silence. A quiet screen demo is not dead air.
+
 ## House rules
 
 | Its behaviour | Here |
@@ -52,5 +70,6 @@ re-encode is needed, a new output file every time, and `loudnorm` for loudness.
 
 - [ ] The original file is unchanged, unless the user asked to replace it
 - [ ] Length, size, frame rate and loudness were read from the output, not assumed
+- [ ] The cut list was approved before cutting speech, and chapters were made from the finished file
 - [ ] A contact sheet was viewed after any change to the picture
 - [ ] Captions match the speech; a person has read the ones that are not in English
