@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Claude Toolkit Installer — skills, agents and commands
-# Version: 2.26.0
+# Version: 2.27.0
 # Usage (remote): curl -fsSL https://raw.githubusercontent.com/nasrulhazim/claude/main/install.sh | bash
 # Usage (local):  bash install.sh [--dry-run] [--only <name>]
 #
@@ -14,7 +14,7 @@
 #                        and the video-shotcraft, real-sfx and earshot skills
 #   --no-visual          Skip only the visual skills (visualize ~140 MB, sprite-stacking)
 #   --no-security        Skip only the security-audit skill
-#   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent)
+#   --no-marketing       Skip only the marketing plugins (claude-seo, instagram-agent, youtube-agent)
 #   --with-blender       Also connect Blender through its MCP server (opt-in; needs Blender and uv)
 #   --with-hyperframes   Also install HyperFrames (HTML video engine; Remotion stays the default)
 #   --with-bughunter     Also install Claude-BugHunter (87 offensive-security skills, for systems you own)
@@ -67,7 +67,7 @@ done
 echo ""
 echo "Claude Toolkit Installer"
 echo "========================"
-echo "Version: 2.26.0"
+echo "Version: 2.27.0"
 [ $DRY_RUN -eq 1 ] && echo "(dry run — nothing will be written)"
 echo ""
 
@@ -438,10 +438,11 @@ install_security_skills() {
     install_one_skill cloudflare/security-audit-skill security-audit
 }
 
-# Marketing: SEO and Instagram (market-product)
+# Marketing: SEO, Instagram and YouTube (market-product; make-video edit mode uses three YouTube skills)
 install_marketing_plugins() {
     install_one_plugin AgriciDaniel/claude-seo claude-seo agricidaniel-claude-seo
     install_one_plugin Jakeschincariol/instagram-agent-skill instagram-agent instagram-agent-skill
+    install_one_plugin Jakeschincariol/youtube-agent-skill youtube-agent youtube-agent-skill
 }
 
 # Opt-in: a second video engine. Remotion stays the default in make-video.

@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.27.0] - 2026-12-21
+
+### Added
+
+- `youtube-agent` companion (MIT, eleven YouTube skills) from
+  [Ash and Claude's reel](https://www.facebook.com/reel/2491761331563989), installed from its own upstream with the
+  marketing plugins and not vendored:
+  - `market-product`: `/market-product youtube` and `references/youtube.md`: niche study, long scripts, title with
+    thumbnail, description, weekly plan, comments, retention. House rules: claims table over hook score,
+    structure only from other creators, no score for Malay hooks, YouTube's mass-production and AI disclosure rules
+  - `make-video` edit mode: cut plan for dead air and retakes, Shorts and chapters from a transcript
+
 ### Changed
 
 - `start-project` app baseline (step 7b) now also covers, straight after `kickoff start` and without being asked:

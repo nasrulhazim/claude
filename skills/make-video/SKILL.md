@@ -12,7 +12,7 @@ description: >
   series (a docs site to a planned series) and edit (cut, caption or export footage). Use this
   skill whenever the user asks to "make a video", "launch video for X", "promo video", "explainer
   video for this page", "turn the docs into a video", "plan videos for all our docs", "add a
-  voice-over", "add sound effects", "trim this clip", "sync the cuts to the music", "buat video", "buat video
+  voice-over", "add sound effects", "trim this clip", "make shorts", "sync the cuts to the music", "buat video", "buat video
   promo produk", "buat video explainer untuk page ni", "jadikan docs ni video", "rancang siri
   video untuk docs", "tambah suara", or "potong video ni".
 ---
@@ -135,6 +135,7 @@ and Remotion skills, `--no-companions` skips all).
 | cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation, video-shotcraft | film | See `references/mode-film.md` |
 | ffmpeg-skill | edit | See `references/mode-edit.md` |
 | HyperFrames (opt-in, `--with-hyperframes`) | film, only when the user names it | See `references/film-routing.md` |
+| youtube-agent (`yt-edit`, `yt-shorts`, `yt-chapters`) | edit, talking footage | See `references/mode-edit.md` |
 | real-sfx, earshot | film and edit, effects | See `references/sound-effects.md` |
 | Blender MCP (opt-in, `--with-blender`) | film, only when the user names Blender | See `references/film-routing.md` |
 | `extract-design` | Step 2 | `npx skills add Manavarya09/design-extract -g -y --agent claude-code` |
@@ -185,7 +186,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 |---|---|
 | `references/mode-film.md` | Film mode: routing to cinetic, reanimate, motionmaxxing, cartoon-3d-short, line-art-animation or video-shotcraft, the beat grid, captions, the render check |
 | `references/mode-docs.md` | Docs mode: the seven steps from a docs page to a narrated explainer |
-| `references/mode-edit.md` | Edit mode: footage the user already has, through ffmpeg-skill |
+| `references/mode-edit.md` | Edit mode: footage the user already has, through ffmpeg-skill; cut plans, Shorts and chapters from a transcript |
 | `references/mode-series.md` | Series mode: inventory, triage, series map, waves and the plan document |
 | `references/timeline-contract.md` | Any mode that renders: where the timeline lives and what must be derived from it |
 | `references/sound-effects.md` | Film and edit: adding or replacing sound effects; real-sfx, Openverse, earshot |

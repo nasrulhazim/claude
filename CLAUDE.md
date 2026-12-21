@@ -126,7 +126,7 @@ from the skills and agents that use them. None is copied into this repo. Wiring:
 | Motion skills (cinetic, reanimate, motionmaxxing, remotion-best-practices, cartoon-3d-short, line-art-animation, ffmpeg-skill, video-shotcraft, real-sfx, earshot) | `make-video` film mode (librosa beat grid + WhisperX captions on top), edit mode (ffmpeg-skill) and sound effects (real-sfx, earshot); `ui-ux-sop` (line-art-animation) | — |
 | Visual skills (visualize, sprite-stacking) | `courseware-builder` (visualize), `ui-ux-sop` (sprite-stacking) | `courseware-developer` (visualize) |
 | security-audit | `security-hardening` | `security-analyst` |
-| Marketing plugins (claude-seo, instagram-agent) | `market-product` | — |
+| Marketing plugins (claude-seo, instagram-agent, youtube-agent) | `market-product`; `make-video` edit mode (youtube-agent) | — |
 | Opt-in: HyperFrames (`--with-hyperframes`), Blender MCP (`--with-blender`), claude-bughunter (`--with-bughunter`) | `make-video` | `penetration-tester` |
 
 > **Gotcha:** `npx skills add` copies only the skill folder. A companion whose scripts, hooks or MCP server
