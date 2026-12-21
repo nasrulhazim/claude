@@ -18,7 +18,7 @@ handoff current. Specialists do the heavy building.
 | Blueprint + docs + roadmap | `tech-writer` | `documentation/blueprint/`, `documentation/00-product/02-*`…, `01-…05-*`, `roadmap/`, `README.md` | product-blueprint, project-docs, project-roadmap |
 | Brand | `brand-designer` | `documentation/brand/` | product-brand-kit, ui-ux-pro-max (required), ui-ux-sop |
 | Mockups | `ui-designer` | `documentation/mockups/` | ui-ux-sop (load first), interface-design, ui-ux-pro-max |
-| App + app baseline | `laravel-developer` | `platform/<code>-app/` | Kickoff (latest), ui-ux-sop (load first), livewire-flux; start-project `references/app-baseline.md` |
+| App + app baseline | `laravel-developer` | `platform/<code>-app/` | Kickoff (latest), ui-ux-sop (load first), livewire-flux; start-project `references/app-baseline.md` (logo, auth, error and mail pages, Integrations page with MCP, demo seeder, screenshots, user guide), all in one pass without being asked |
 | Web | `ui-designer` (2nd instance) | `platform/<code>-web/` | ui-ux-sop (load first), ui-ux-pro-max, design-taste-frontend |
 | Repos + deploy | `devops-engineer` | `.git` remotes, Netlify site | gh-workflow; start-project `references/deploy-runbook.md` |
 
