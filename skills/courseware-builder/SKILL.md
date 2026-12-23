@@ -144,12 +144,15 @@ Generate a **single self-contained HTML file** with zero external dependencies (
 
 CSS-only syntax highlighting via span classes — **no external libraries**:
 
-| Class | Purpose | Example colour |
+Colours come from the theme's `--syn-*` variables, because dark-theme code colours vanish on a light
+background. Values for the default dark theme:
+
+| Class | Purpose | Dark theme colour |
 |-------|---------|----------------|
 | `.kw` | Keyword | `#c792ea` (purple) |
 | `.fn` | Function name | `#82aaff` (blue) |
 | `.str` | String literal | `#c3e88d` (green) |
-| `.cmt` | Comment | `#546e7a` (grey) |
+| `.cmt` | Comment | `#7a8b99` (grey) |
 | `.var` | Variable | `#f78c6c` (orange) |
 | `.cls` | Class name | `#ffcb6b` (gold) |
 | `.num` | Number | `#f78c6c` (orange) |
@@ -203,7 +206,9 @@ Before saving the file, verify:
 - [ ] Step dots are clickable and reflect current position
 - [ ] Progress bar updates smoothly
 - [ ] Zero external dependencies (except optional Google Fonts CDN)
-- [ ] Code snippets have proper syntax highlighting
+- [ ] Code snippets have proper syntax highlighting, readable in the chosen theme
+- [ ] The accent marks the current step, the action and at most one key phrase, nothing else
+- [ ] Custom theme colours measured: 4.5:1 for text, 3:1 for large text and shapes
 - [ ] Actor tags display with correct colours
 - [ ] Key points cards show correct type styling (info/warn/danger/success)
 

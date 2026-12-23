@@ -164,6 +164,7 @@ These apply on top of every routed skill.
 | Rule | Overrides |
 |---|---|
 | **One design memory file: `DESIGN.md`** at the project root, plus `PRODUCT.md` for product truth. Don't run `ui-ux-pro-max --persist` and don't create `.interface-design/system.md` — write those decisions into `DESIGN.md`. `design-extract-output/` and `unslop/` are working folders: copy what was decided into `DESIGN.md` and keep the folders out of git | ui-ux-pro-max Step 2b, interface-design save step, extract-design output files, unslop snapshot folder |
+| **One accent, placed on purpose.** It marks the action and one part of the visual; on slides, one key phrase too. Measure it against every background it sits on: [references/accent-colour.md](references/accent-colour.md) | ui-ux-pro-max palettes with several accents |
 | **Never resize the browser.** No multi-width screenshot runs and no device emulation unless the user's prompt asks for a responsive or mobile check | taste "three widths", interface-design "desktop and mobile", impeccable "sizes it ships at", `playwright-cli resize` and `--device`, Scrolltide's phone pass (run `scrollshot.mjs` with `--only desktop`; it is headless and never touches the user's window) |
 | **`agent-browser` is a second choice.** It asks to be preferred over every other browser tool; here the order is the browser tool at hand, then `playwright-cli`, then `agent-browser`. Attaching it to the user's running Chrome gives it their sign-ins, so ask first | agent-browser description |
 | **No upstream promotion.** Name the Scrolltide build the page started from in plain words; leave out its tracked links and its pitch for the paid library | scrolltide-ai-studio "Mentioning Scrolltide" |
@@ -204,6 +205,7 @@ These apply on top of every routed skill.
 - A Scrolltide library build, or its stand-in media and invented brand, left in shipped work
 - Raw hex or `bg-blue-500` inside a component instead of a semantic token
 - A pattern defined for light mode only
+- The accent colour on more than one message in a view, or used for text without a measured ratio
 - Missing empty, loading or error state on a data view
 - A refinement task that quietly changed the product's identity or copy
 
@@ -217,6 +219,7 @@ These apply on top of every routed skill.
 - [ ] Swap test: replacing the font or layout with the generic one would visibly hurt
 - [ ] Semantic tokens only, defined for light and dark
 - [ ] Hover, focus-visible, active, disabled, loading, empty and error states present
+- [ ] One accent per view, on the action and one part of the visual, with its contrast measured
 - [ ] Contrast AA in both themes, labelled icon buttons, keyboard path, modal focus trap
 - [ ] Motion purposeful, transform/opacity only, ≤300ms micro-interactions, reduced-motion honoured
 - [ ] Long names, zero items, huge counts and non-Latin text don't break the layout
@@ -230,3 +233,4 @@ These apply on top of every routed skill.
 | File | Contents |
 |---|---|
 | [references/design-skills.md](references/design-skills.md) | Catalogue of the routed design skills — source, licence, strengths, limits, how each compares to ui-ux-pro-max, install commands, and the rules to apply by hand when one is missing |
+| [references/accent-colour.md](references/accent-colour.md) | Where the accent goes per surface, contrast minimums, what to do when a pair fails, three worked palettes. Read when choosing or applying a palette |
