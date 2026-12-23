@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.28.0] - 2026-12-23
+
 ### Added
 
 - `sell-item` skill: sells physical things on Facebook Marketplace, Carousell and Mudah from photos, in English or BM
