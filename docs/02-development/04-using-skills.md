@@ -224,6 +224,9 @@ Skills for non-code deliverables.
   marketing: competitor recon, angle, reel
   scripts, scored copy, ads test and lead
   follow-up
+- **sell-item** — Sells physical things from
+  photos: price from real sales, listing, buyer
+  replies, pickup, price drops and sales record
 - **svg-logo-system** — Generates 25 logo
   concepts, wordmarks, icon marks, preview
   galleries, and export assets

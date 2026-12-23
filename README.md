@@ -28,13 +28,14 @@ English, Bahasa Malaysia or a mix, the way you'd say it to a teammate.
 | "test ni kejap pass kejap fail" | The root cause, a fix, and a test so it stays fixed |
 | "what's next" | A status report checked against your GitHub issues and the code |
 | "launch video for this app" | A finished MP4 with music, voice and captions on one timeline |
+| "jual barang ni" + photos | A price from real sales, a listing ready to paste, and replies to lowballers |
 | "macam mana nak dapat lead" | Competitor research, ad copy, reel scripts and a small ads test |
 
 ## What's inside
 
 | Part | What it does |
 |---|---|
-| **45 skills** | Know how to do the work; loaded only when needed |
+| **46 skills** | Know how to do the work; loaded only when needed |
 | **24 agents** | Take on a role, from software architect to support analyst |
 | **12 commands** | Start the jobs you repeat |
 

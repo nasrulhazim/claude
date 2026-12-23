@@ -194,6 +194,12 @@ skills/schema-diagram/references/schema-extractor.md
 skills/security-hardening/SKILL.md
 skills/security-hardening/references/authorization-patterns.md
 skills/security-hardening/references/laravel-owasp-checklist.md
+skills/sell-item/SKILL.md
+skills/sell-item/references/buyers.md
+skills/sell-item/references/channels.md
+skills/sell-item/references/listing.md
+skills/sell-item/references/pricing.md
+skills/sell-item/references/rules-script.md
 skills/soc-analyst/SKILL.md
 skills/soc-analyst/references/hardening-checklist.md
 skills/soc-analyst/references/incident-report-templates.md

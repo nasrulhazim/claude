@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.28.0] - 2026-12-23
+
+### Added
+
+- `sell-item` skill: sells physical things on Facebook Marketplace, Carousell and Mudah from photos, in English or BM
+  and in RM by default. One skill with modes: `/sell-item <photos>`, `scan`, `price`, `reply`, `pickup`, `stale`,
+  `bundle`, `flip`, `sold`. Idea from [Maverick Maltin's reel](https://www.facebook.com/reel/1508778201207898) and his
+  [marketplace-skill](https://github.com/maverickmaltin/marketplace-skill) (MIT); instructions and script written for
+  this toolkit
+  - `rules.py`, embedded in `references/rules-script.md`: list price and private lowest, next move per offer, and a
+    check that fails any reply under the lowest or carrying a link, phone, account number, address or code
+  - Drafts only. The seller posts and sends; there is no autopilot
+
 ## [2.27.0] - 2026-12-21
 
 ### Added
