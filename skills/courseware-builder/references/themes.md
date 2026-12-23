@@ -27,7 +27,20 @@ Best for: developers, tech workshops, hackathons, advanced audiences.
   /* Text */
   --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8492a6;
+
+  /* Code */
+  --syn-kw: #c792ea;
+  --syn-fn: #82aaff;
+  --syn-str: #c3e88d;
+  --syn-cmt: #7a8b99;
+  --syn-var: #f78c6c;
+  --syn-cls: #ffcb6b;
+  --syn-num: #f78c6c;
+  --syn-arr: #89ddff;
+
+  /* Actor tags: share of the tag colour, the rest is --text-primary */
+  --tag-mix: 100%;
 
   /* Borders */
   --border: rgba(0, 229, 255, 0.15);
@@ -102,7 +115,20 @@ Best for: non-technical audiences, management presentations, student workshops, 
   /* Text */
   --text-primary: #1e293b;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #5b6b80;
+
+  /* Code */
+  --syn-kw: #7c3aed;
+  --syn-fn: #1d4ed8;
+  --syn-str: #15803d;
+  --syn-cmt: #5b6b80;
+  --syn-var: #c2410c;
+  --syn-cls: #92400e;
+  --syn-num: #c2410c;
+  --syn-arr: #0e7490;
+
+  /* Actor tags: share of the tag colour, the rest is --text-primary */
+  --tag-mix: 40%;
 
   /* Borders */
   --border: #e2e8f0;
@@ -177,7 +203,20 @@ Best for: community events, BM workshops, Kelas Terbuka, casual/friendly trainin
   /* Text */
   --text-primary: #fef3c7;
   --text-secondary: #d4a574;
-  --text-muted: #92703a;
+  --text-muted: #b08a4c;
+
+  /* Code */
+  --syn-kw: #c792ea;
+  --syn-fn: #82aaff;
+  --syn-str: #c3e88d;
+  --syn-cmt: #7a8b99;
+  --syn-var: #f78c6c;
+  --syn-cls: #ffcb6b;
+  --syn-num: #f78c6c;
+  --syn-arr: #89ddff;
+
+  /* Actor tags: share of the tag colour, the rest is --text-primary */
+  --tag-mix: 100%;
 
   /* Borders */
   --border: rgba(245, 158, 11, 0.15);
@@ -222,6 +261,25 @@ Best for: community events, BM workshops, Kelas Terbuka, casual/friendly trainin
 
 - **Headings & UI**: `Nunito`, sans-serif
 - **Code**: `Fira Code`, monospace
+
+---
+
+## Using the Accent
+
+`--accent` tells the room where to look. In every theme it marks the current step, the button to press and
+the moving packet. A slide may also give it one key phrase in the title:
+
+```html
+<span style="color: var(--accent)">one phrase</span>
+```
+
+- One phrase per slide, never a whole title, and none when the diagram already carries the point.
+- `--secondary` is for glows and gradients. It is too weak for text in the two dark themes.
+- Info, warn, danger and success keep their own colours. Never borrow the accent for them.
+- For a client palette, measure each text colour against `--bg-primary`, `--bg-panel` and `--bg-card`, and
+  each `--syn-*` colour against `--bg-code`: 4.5:1 for text, 3:1 for large text and shapes. If the client's
+  accent fails as text, keep it for shapes and buttons and set the words in `--text-primary`.
+- Projectors wash colour out, so treat 4.5:1 as the floor and look at the deck in the room.
 
 ---
 

@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.28.1] - 2026-12-23
+
+### Added
+
+- Accent colour rule, from [Infographics Design's reel](https://www.facebook.com/reel/2146748925971523): one accent per
+  view, on the action and one part of the visual, plus one key phrase on slides, with contrast measured
+  - `ui-ux-sop`: `references/accent-colour.md`, a house override and two checks. Pages still never colour a headline word
+  - `courseware-builder`: "Using the Accent" in `references/themes.md` and two checks
+
+### Fixed
+
+- `courseware-builder`: code was almost invisible in the Light Editorial theme (strings at 1.3:1), because syntax
+  colours were fixed for dark backgrounds. They are now `--syn-*` variables set per theme
+- `courseware-builder`: actor tags were unreadable in the same theme; `--tag-mix` now darkens them on light backgrounds
+- `courseware-builder`: the code panel header no longer shows a stray `</span>` after the filename
+- `courseware-builder`: muted text and code comments were under 4.5:1 and are now above it in all three themes
+
 ## [2.28.0] - 2026-12-23
 
 ### Added
