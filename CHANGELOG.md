@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- `die-cut-card` skill: handout cards shaped like a real object, with a small card behind for the punchline, logo
+  and a QR code tracked per design. Five ideas per product on one review canvas, four tests for every idea, a
+  computed one-piece cut line, and rules on where a card may be left. Idea from
+  [Jon Davids' reel](https://www.facebook.com/reel/1468338778806725)
+- `brand-designer` agent: loads `die-cut-card` for flyers and booth handouts
+
 ## [2.29.0] - 2026-12-24
 
 ### Added

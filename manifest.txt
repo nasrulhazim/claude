@@ -26,6 +26,10 @@ skills/design-patterns/references/laravel-patterns.md
 skills/design-patterns/references/pattern-catalog.md
 skills/dev-summary/SKILL.md
 skills/dev-summary/references/git-commands.md
+skills/die-cut-card/SKILL.md
+skills/die-cut-card/references/build-recipe.md
+skills/die-cut-card/references/idea-bank.md
+skills/die-cut-card/references/print-and-placement.md
 skills/gh-workflow/SKILL.md
 skills/gh-workflow/references/gh-actions-patterns.md
 skills/gh-workflow/references/gh-api-recipes.md
