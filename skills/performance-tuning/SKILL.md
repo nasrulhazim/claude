@@ -211,6 +211,7 @@ $config = Cache::rememberForever("tenant:{$id}:config",
 |---|---|---|
 | `once()` / static | Same value read repeatedly in one request | End of request |
 | `Cache::remember` + short TTL | Dashboards, counts, aggregates | Time |
+| `Cache::flexible` | Heavy reads where slightly old is fine; refreshes after the response | Time |
 | `rememberForever` | Config, reference data, rarely-changing lookups | Model event on write |
 | `config:cache` / `route:cache` / `view:cache` | Always, in production | Deploy |
 
@@ -305,6 +306,28 @@ amount of front-end work matters — go back to section 2.
 
 ---
 
+## 7. Perceived performance — last, not first
+
+When the real numbers are as good as they will get, shorten the wait people feel.
+
+| Instead of | Do |
+|---|---|
+| A grey box where a photo will be | A tiny blurred copy in the HTML, then the photo |
+| A loading screen on open | The last result straight away, refreshed behind it |
+| Waiting for the server on a like or toggle | Update now, sync after, undo on failure |
+| Uploading when they press Save | Uploading as soon as the file is chosen |
+
+Two rules that are not optional:
+
+- **Never optimistic on money, approvals, stock or attendance.** A "done" the server later rejects is a
+  false record.
+- **Clear stored screens on logout**, and key them by user and tenant.
+
+Report these as *perceived*. They change no server time and must not appear as a before/after gain.
+Code, tests and the full lists are in `references/perceived-performance.md`.
+
+---
+
 ## Companion: ponytail
 
 The fastest code is the code that does not run. Before adding a cache layer, a queue, a
@@ -331,6 +354,7 @@ the same ordering by hand.
 | "I changed five things and it's faster" | You cannot report which one worked, or which one is a latent bug. Change one, measure, repeat. |
 | "Caching user data with a shared key is fine, it's the same query" | Until it serves customer A's dashboard to customer B. That is a security incident, not a cache miss. |
 | "Queueing it is over-engineering" | A three-second synchronous email is three seconds of every user's time and one SMTP outage from a broken checkout. |
+| "It feels instant now, so it's fixed" | Optimistic UI hides a slow endpoint; it does not speed it up. The queue still fills and the next screen still waits. |
 | "We'll optimise it when it becomes a problem" | Reasonable — and it is a problem now, which is why you are reading this. It was not reasonable to skip the index at write time. |
 
 ---
@@ -350,6 +374,8 @@ the same ordering by hand.
 - `wire:poll` on a component that runs an aggregate query
 - Front-end optimisation started while TTFB is over a second
 - `Model::preventLazyLoading()` disabled to make a page work
+- An optimistic update with no undo, or one on a payment, approval, stock or attendance action
+- A stored screen that survives logout
 
 ---
 
@@ -364,6 +390,7 @@ the same ordering by hand.
 - [ ] Every cache key includes the tenant/user where the data is scoped
 - [ ] Every cache has a stated invalidation path, and it is exercised by a test
 - [ ] Correctness is unchanged: the full test suite passes after the optimisation
+- [ ] Optimistic updates undo themselves on failure, and perceived gains are reported separately
 - [ ] The report states baseline → change → result, plus remaining bottlenecks ranked by expected impact
 
 ---
@@ -374,3 +401,4 @@ the same ordering by hand.
 |---|---|
 | `references/query-optimisation.md` | Hunting N+1s, reading `EXPLAIN`, choosing indexes, handling large result sets |
 | `references/caching-strategy.md` | Choosing a cache tier, writing keys, and designing invalidation that cannot leak across tenants |
+| `references/perceived-performance.md` | Making waits feel shorter — blurred previews, last result first, optimistic updates, early uploads |

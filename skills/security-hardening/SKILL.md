@@ -40,6 +40,7 @@ with a written scope; investigating an actual breach belongs to `soc-analyst`.
 | `/secure uploads` | Audit file upload handling and storage |
 | `/secure config` | Audit `.env`, session, cookie, headers and production config |
 | `/secure deps` | Audit dependencies and CI/CD workflow permissions |
+| `/secure exposure` | Audit what the shipped app reveals: Livewire state, bundle, routes, prompts, MCP tools |
 
 ---
 
@@ -300,6 +301,30 @@ GitHub Actions hardening:
 
 ---
 
+## 9. Exposure — what the app tells a stranger
+
+Sections 1 to 8 stop people getting in. This one covers what is handed out at the door.
+
+| Check | Passes when | Severity |
+|---|---|---|
+| Livewire public properties | No cost, margin, prompt or internal flag in `wire:snapshot` | High |
+| Paid features | Enforced in a policy or Action; a direct call on a lower plan gets `403` | High |
+| AI prompts | Built on the server; absent from views, bundle, API responses and errors | Medium |
+| Route list | Ziggy output is filtered; no admin routes in the page source | Medium |
+| API docs | Gated in production, unless the API is public by design | Medium |
+| MCP tools | Hidden from users who may not call them; descriptions carry no internal logic | Medium |
+| Bundle | No `.map` files, debug logs, or admin and unreleased screens | Low |
+
+**`#[Locked]` is not a secret.** It stops the browser changing a value; the value is still readable.
+
+Before a public release, run the **rebuild test** on apps you own: a fresh AI agent gets the URL and
+nothing else. Anything it learns beyond the visible interface is a finding. Commands, tests and the
+prompt are in `references/exposure-check.md`.
+
+Call this exposure reduction, never "anti-clone". Nothing stops someone copying an interface.
+
+---
+
 ## Companion: security-audit
 
 [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT) audits a whole
@@ -339,6 +364,7 @@ By hand: `npx skills add cloudflare/security-audit-skill --skill security-audit 
 | "It's just a `whereRaw`, the input is an integer" | It is an integer until someone changes the form, the API, or the caller. Bind it. |
 | "We removed the secret from the repo" | It is still in the git history and in every clone. Rotate it. |
 | "`composer audit` has too many false positives" | Then triage them and record the decision. Silence is not triage. |
+| "The view never prints it, so nobody sees it" | Livewire sends every public property to the browser, printed or not. Read the page source. |
 | "Debug mode is off in production, I'm sure" | Run `php artisan about` and be sure. This one leaks the entire `.env`. |
 
 ---
@@ -360,6 +386,9 @@ By hand: `npx skills add cloudflare/security-audit-skill --skill security-audit 
 - `pull_request_target` in a workflow that checks out the PR head
 - A GitHub Action pinned to `@main` or `@v4` rather than a SHA
 - Telescope or Debugbar in `require` rather than `require-dev`
+- A public Livewire property holding cost, margin, a prompt or a plan rule
+- `.map` files in `public/build`, or a `VITE_` variable holding a secret
+- A paid feature hidden with `@can` and not enforced behind the route
 - A security finding closed with "won't fix" and no stated risk acceptance
 
 ---
@@ -377,6 +406,9 @@ By hand: `npx skills add cloudflare/security-audit-skill --skill security-audit 
 - [ ] Login, reset and registration routes are rate limited by identity and IP
 - [ ] `composer audit` and `npm audit` reviewed — each finding fixed or triaged in writing
 - [ ] Workflow `permissions:` are least-privilege and actions are SHA-pinned
+- [ ] Page source checked: `wire:snapshot`, route list and bundle reveal no internal values
+- [ ] A direct call to each paid feature on a lower plan is tested and returns `403`
+- [ ] Rebuild test run before a public release, on an app you own
 - [ ] Every finding is reported with severity, the exact `file:line`, and the concrete fix
 
 ---
@@ -387,3 +419,4 @@ By hand: `npx skills add cloudflare/security-audit-skill --skill security-audit 
 |---|---|
 | `references/laravel-owasp-checklist.md` | Running a full audit — OWASP Top 10 mapped to Laravel with the grep for each |
 | `references/authorization-patterns.md` | Designing or fixing policies, gates, tenant scoping and Livewire authorization |
+| `references/exposure-check.md` | Checking what the shipped app reveals — Livewire state, bundle, routes, prompts, MCP tools, the rebuild test |

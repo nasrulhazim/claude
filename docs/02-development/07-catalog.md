@@ -16,7 +16,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 | [design-patterns](../../skills/design-patterns/) | PHP & Laravel design patterns with decision matrix |
 | [livewire-flux](../../skills/livewire-flux/) | Livewire 4 + Flux UI component patterns |
 | [debugging](../../skills/debugging/) | Five-step triage — reproduce, localise, reduce, fix at the root, guard with a regression test |
-| [performance-tuning](../../skills/performance-tuning/) | Measure-first optimisation — baselines, N+1s, indexing, caching tiers, queue offloading, Livewire payloads |
+| [performance-tuning](../../skills/performance-tuning/) | Measure-first optimisation — baselines, N+1s, indexing, caching tiers, queue offloading, Livewire payloads, perceived performance |
 | [ui-accessibility](../../skills/ui-accessibility/) | WCAG 2.1 AA for Livewire/Flux — keyboard paths, accessible names, contrast in both themes, live regions |
 | [ui-ux-sop](../../skills/ui-ux-sop/) | UI/UX SOP — classifies the surface, routes to at most three design skills, precedence when they disagree, one `DESIGN.md`, pre-delivery gate |
 
@@ -49,7 +49,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 | [package-dev](../../skills/package-dev/) | Laravel package scaffolding, testing, and release |
 | [log-monitor](../../skills/log-monitor/) | Production log analysis, error triage, and GitHub issue creation |
 | [soc-analyst](../../skills/soc-analyst/) | Senior SOC analyst — security triage, investigation, remediation, and hardening |
-| [security-hardening](../../skills/security-hardening/) | Defensive Laravel hardening — OWASP Top 10, authorization coverage, uploads, secrets, config, CI/CD |
+| [security-hardening](../../skills/security-hardening/) | Defensive Laravel hardening — OWASP Top 10, authorization coverage, uploads, secrets, config, CI/CD, and what the shipped app reveals |
 
 ### Research & Analytics
 
