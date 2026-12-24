@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.29.0] - 2026-12-24
+
+### Added
+
+- `security-hardening`: section 9, Exposure, with `/secure exposure` and `references/exposure-check.md`: what
+  Livewire state, the bundle, the route list, AI prompts and MCP tools reveal, and a rebuild test for apps you
+  own. Idea from [Spillin AI's reel](https://www.facebook.com/reel/4750291948555332); its legal items are left
+  to the launch checklist
+- `performance-tuning`: section 7, Perceived performance, and `references/perceived-performance.md`: blurred
+  previews, last result first, optimistic updates with undo, early uploads, and where never to use them. Idea from
+  [GadirLabs' reel](https://www.facebook.com/reel/1160131520186936)
+- `performance-tuning`: `Cache::flexible` in the caching tiers
+- `product-brand-kit`: back neck and statement back placements, and the rule that every print size states the point
+  it is measured from. Idea from [WennyVisual Studio's reel](https://www.facebook.com/reel/1817562232683966)
+
 ## [2.28.1] - 2026-12-23
 
 ### Added

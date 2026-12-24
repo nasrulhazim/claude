@@ -93,6 +93,7 @@ skills/package-dev/references/package-structure.md
 skills/package-dev/references/testbench-patterns.md
 skills/performance-tuning/SKILL.md
 skills/performance-tuning/references/caching-strategy.md
+skills/performance-tuning/references/perceived-performance.md
 skills/performance-tuning/references/query-optimisation.md
 skills/php-best-practices/SKILL.md
 skills/php-best-practices/references/code-smells.md
@@ -193,6 +194,7 @@ skills/schema-diagram/references/domain-map.md
 skills/schema-diagram/references/schema-extractor.md
 skills/security-hardening/SKILL.md
 skills/security-hardening/references/authorization-patterns.md
+skills/security-hardening/references/exposure-check.md
 skills/security-hardening/references/laravel-owasp-checklist.md
 skills/sell-item/SKILL.md
 skills/sell-item/references/buyers.md

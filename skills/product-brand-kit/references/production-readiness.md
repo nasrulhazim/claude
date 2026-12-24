@@ -123,7 +123,7 @@ Keep each under 3% and note it on the construction drawing:
 | Vector masters | PDF and EPS with outlined fonts, plus SVG. Many local printers work in CorelDRAW (CDR) or Illustrator (AI); ask early and send PDF/EPS as the safe default. |
 | Raster | Transparent PNG at 300 dpi at print size, for DTF/DTG |
 | Spec sheet (1–2 pages) | Colour table, minimum sizes, clear space, which variant on which medium, placement guide, don'ts |
-| Placement guide | Left chest 75–100 mm · full front 250–300 mm · upper back 200–250 mm · sleeve 50–70 mm · cap front 45–60 mm tall · lanyard repeat every 100–150 mm · mug 60–80 mm · tote 200–250 mm |
+| Placement guide | Left chest 75–100 mm · full front 250–300 mm · back neck 50 mm · upper back 200–250 mm · statement back 300 mm · sleeve 50–70 mm · cap front 45–60 mm tall · lanyard repeat every 100–150 mm · mug 60–80 mm · tote 200–250 mm. Give the distance and the point it is measured from (`logo-placement.md`) |
 | Garment test | Show the logo on white, black, navy, heather grey and the brand colour. Heather lowers contrast; the brand colour takes mono paper. |
 
 ## Legal
