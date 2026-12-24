@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.30.0] - 2026-12-24
+
 ### Added
 
 - `die-cut-card` skill: handout cards shaped like a real object, with a small card behind for the punchline, logo
