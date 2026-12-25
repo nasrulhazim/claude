@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.31.0] - 2026-12-25
+
 ### Added
 
 - `product-blueprint`: a detailed flow map, published as an artifact of its own beside the blueprint. It chains
