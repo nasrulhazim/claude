@@ -7,18 +7,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ### Added
 
-- `product-blueprint`: a flow map step before any mockup, with `/blueprint flows`, `/blueprint redesign` and
-  `/blueprint promote`. It chains use case, flow, action and mockup for the current and the future state, in four
-  gates. `references/flow-map.md` has the format; `references/flow-map-tool.md` holds a dependency-free Node tool that
-  checks the map (dead ends, buttons that do nothing, actions a redesign lost), draws it as a zoomable page and turns
-  the future state into the current one after a release
-- `start-project`, `project-starter` and the Project Start block: every project keeps `documentation/flows/`, and
-  mockups wait until its actions pass
+- `product-blueprint`: a detailed flow map, published as an artifact of its own beside the blueprint. It chains
+  requirement, use case, flow, action and mockup for the current and the future state, in five gates
+  - `/blueprint flows`, `/blueprint redesign`, `/blueprint audit` and `/blueprint promote`
+  - An audit in three passes: requirement to mockup, mockup back to requirement, and a walk through every use case.
+    A change to the map or a mockup makes an earlier pass out of date
+  - `references/flow-map.md`: the order for a redesign, the gates, the format and the audit
+  - `references/flow-map-tool.md`: a dependency-free Node tool that checks the map (dead ends, buttons that do nothing,
+    actions a redesign lost, requirements nothing meets), counts the screens, draws a zoomable page and turns the future
+    state into the current one after a release
+- `start-project`, `project-starter` and the Project Start block: every project keeps `documentation/flows/`. Mockups
+  wait until its actions pass, and are done when the audit is
 - `ui-ux-sop` and `ui-designer`: redesigning an existing app starts with its current state
 
 ### Changed
 
-- `product-blueprint`: the blueprint has seven tabs (new: Flows), and the Mockups tab covers every future screen
+- `product-blueprint`: the Mockups tab is replaced by a Flows tab with an overview and a link. The mockups live in the
+  flow map
 
 ## [2.30.0] - 2026-12-24
 

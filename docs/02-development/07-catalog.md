@@ -24,7 +24,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 
 | Skill | Description |
 |---|---|
-| [product-blueprint](../../skills/product-blueprint/) | BR doc + prototype screenshots to one tabbed HTML blueprint — requirements, NFRs, a checked flow map (use case → flow → action → mockup, current and future), architecture, roadmap, sprint plan and mockups for the missing screens — then a clickable prototype designed by ui-ux-pro-max, critiqued by impeccable in up to 3 rounds, with Unsplash photos and a Netlify URL per round |
+| [product-blueprint](../../skills/product-blueprint/) | BR doc + prototype screenshots to one tabbed HTML blueprint — requirements, NFRs, architecture, roadmap, sprint plan — plus a separate flow map that takes every requirement down to its use case, flow, action and mockup, current and future, audited in three passes; then a clickable prototype designed by ui-ux-pro-max, critiqued by impeccable in up to 3 rounds, with Unsplash photos and a Netlify URL per round |
 | [project-api](../../skills/project-api/) | Full API lifecycle — design through governance |
 | [project-conventions](../../skills/project-conventions/) | Auto-update CLAUDE.md with corrections, preferences, and gotchas |
 | [project-ddd](../../skills/project-ddd/) | Pragmatic DDD — domain discovery, migration planning, and boundary enforcement |

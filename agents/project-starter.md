@@ -23,7 +23,7 @@ handoff current. Specialists do the heavy building.
 | Web | `ui-designer` (2nd instance) | `platform/<code>-web/` | ui-ux-sop (load first), ui-ux-pro-max, design-taste-frontend |
 | Repos + deploy | `devops-engineer` | `.git` remotes, Netlify site | gh-workflow; start-project `references/deploy-runbook.md` |
 
-   Ordering: blueprint and brand start after the spec. Docs, roadmap and the flow map start after the blueprint. Mockups start when the flow map passes `check actions`; the user answers any Lost action first. Web needs `brand/tokens.css`. Repos and deploy go last.
+   Ordering: blueprint and brand start after the spec. Docs, roadmap and the flow map start after the blueprint. Mockups start when the flow map passes `check actions`; the user answers any Lost action first. When the mockups are done, an agent that did not draw them runs the three audit passes. Web needs `brand/tokens.css`. Repos and deploy go last.
 
 ## Every brief must include
 - The goal, the exact folder it owns, and "do not write outside it. Re-read any shared file (spec, glossary, tokens, README, RESUME) right before editing it, because other agents are working in parallel."

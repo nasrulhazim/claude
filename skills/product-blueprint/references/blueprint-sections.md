@@ -35,15 +35,18 @@ verify-then-retry), tenancy (DB per tenant vs shared DB with scope).
 
 ## 3. Flows
 
-Everything here is read from `documentation/flows/flows.json` (see `flow-map.md`).
+An overview. Every number and line is read from `documentation/flows/flows.json`; the detail stays in the
+flow map, which is an artifact of its own (`flow-map.md`).
 
 | Block | Content |
 |---|---|
 | Counts | Use cases, screens and actions, current → future |
-| Use cases | Table: ID · Use case · Actor · Current way · Future way · BR IDs |
-| What changes | Joined and dropped actions with the reason, new screens |
-| Still open | What `check` lists, word for word. Leave the block out when all gates pass |
-| Link | The full map, `documentation/flows/index.html` or its artifact |
+| Use cases | Table: ID · Use case · Actor · Current way · Future way · BR IDs. One line each |
+| Key screens | At most three mockups that show the direction, each with its use case. For a redesign, current beside future |
+| Audit | One line per pass: round, date, result. Then the open findings, or "Nothing open" |
+| Link | A button to the flow map |
+
+No action list, no screen list and no mockup picker here.
 
 ## 4. Architecture
 
@@ -76,16 +79,6 @@ Phase pattern:
 - Sprint list: sprint id + dates, title, 2–3 bullets, phase chip, with the launch marked ◆
 - Acceptance walkthrough: a chip flow of the MVP happy path, including one failure and its recovery
 - Risks table: Risk · Likelihood chip · Impact · Mitigation
-
-## 7. Mockups
-
-- One mockup per future screen in `flows.json`. Reuse the prototype's screenshot where the screen stays the same
-- For a redesign, show the current screenshot beside the future mockup
-- Picker buttons (numbered, since the order matches the doc), a description line, use case and BR chips
-- A device frame holding the prototype's own sidebar and chrome; only the screen area changes
-- Use believable sample data from the product's own world, and label it as sample
-- Typical missing screens: composer with validation, connected accounts and token health,
-  content/asset bank, lead inbox, report, AI activity and caps, any discovery or recommendation screen
 
 ## Layout Rules
 

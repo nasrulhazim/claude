@@ -68,7 +68,7 @@ the spec's **Naming** section on day one.
 |---|---|---|---|---|
 | 1 | **Intake** | `project-docs` (spec interview) | `documentation/00-product/01-product-spec.md`, with Naming + Domains tables | Capture only what the user said. No invented customers, stats or claims. Every later page quotes this file |
 | 2 | **Blueprint** | `product-blueprint` | `documentation/blueprint/<code>-blueprint.html` | Requirements, NFRs, architecture (riskiest behaviour gets a key contract + Pest tests), roadmap, delivery plan |
-| 2b | **Flow map** | `product-blueprint` Step 3 (`references/flow-map.md`) | `documentation/flows/flows.json` + `index.html` | Use case → flow → action → mockup, current and future. No mockup starts before gate 3 (`check actions`) passes |
+| 2b | **Flow map** | `product-blueprint` Step 3 (`references/flow-map.md`) | `documentation/flows/flows.json` + `index.html` | Requirement → use case → flow → action → mockup, current and future. An artifact of its own, linked from the blueprint. No mockup starts before gate 3 (`check actions`) passes; after step 3, audit in three passes |
 | 3 | **Mockups** | `ui-ux-sop` → `interface-design`, `ui-ux-pro-max` | `documentation/mockups/NN-*.html`, `index.html`, shared `app.css`/`tokens.css`, `help.js` | Cover the **whole lifecycle**, not a few screens. Checklist: `references/mockup-coverage.md` |
 | 4 | **Docs** | `project-docs` | `00-product … 05-support`, `06-glossary.md`, root `README.md` | **Propose the file → folder mapping as a table and wait for a yes before moving anything** |
 | 5 | **Roadmap** | `project-roadmap` | `00-product/03-roadmap.md`, `roadmap/<code>-roadmap.html`, `roadmap/milestones.html` | Keep a **Parked / later** list (e.g. SBOM, competitive benchmark) so ideas aren't lost or smuggled into the MVP |
@@ -115,7 +115,7 @@ npm create astro@latest platform/<code>-web -- --template minimal --install --no
 |---|---|
 | Spec has Naming + Domains, no invented claims | `01-product-spec.md` |
 | Docs index links every section and HTML view | `documentation/README.md` |
-| Flow map passes all four gates, both states mapped | `node documentation/flows/flow-map.mjs check` |
+| Flow map passes all five gates, audit included, and is published on its own | `node documentation/flows/flow-map.mjs check` |
 | Mockups cover every lifecycle step + reporting + glossary, screenshots viewed | `mockups/index.html` |
 | Brand tokens pass WCAG AA in light and dark, export pack exists, photo credits exist | `brand/` |
 | App boots with `APP_NAME` = brand | `platform/<code>-app/.env` |

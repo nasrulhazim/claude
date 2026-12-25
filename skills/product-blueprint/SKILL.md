@@ -7,9 +7,9 @@ description: >
   Turns a product's raw source material — a business requirements (BR) document, prototype
   screenshots, a Google Drive folder or a local docs folder — into one tabbed HTML blueprint:
   English requirements with phase, MoSCoW priority and prototype coverage, non-functional
-  requirements the BR doc implies but never states, a flow map that chains every use case to its
-  flow, every button to what it does and every action to its mockup, for the current and the future
-  state side by side, an architecture section with state machines,
+  requirements the BR doc implies but never states, a separate, detailed flow map that chains every
+  requirement to its use case, flow, action and mockup, for the current and the future state side by
+  side, audited in three passes, an architecture section with state machines,
   entities, the key contract and Pest tests for the riskiest behaviour, a phased roadmap with exit
   criteria, a sprint-level delivery plan with risks, and HTML mockups for the screens the prototype
   does not have yet. Then builds a clickable static prototype of the MVP walkthrough in a design
@@ -22,7 +22,7 @@ description: >
   "rangka pelan projek dari BR ni", "buat mockup untuk skrin yang belum ada", "buat prototaip dari
   blueprint", or "deploy prototaip ke Netlify". Also use it before any redesign, repurpose or
   reorganisation of an existing app, and for "use cases", "user flow", "flow mapping", "map every
-  button", "current state and future state", "before and after", "petakan flow", "buat use case dan
+  button", "current state and future state", "before and after", "audit the mockups against the requirements", "petakan flow", "buat use case dan
   flow", or "apa jadi bila klik button ni". Pairs with project-requirements for a formal SRS
   and project-roadmap for a standalone ROADMAP.md, and hands off to product-brand-kit once the
   product is scoped.
@@ -45,10 +45,11 @@ round one.
 | `/blueprint requirements` | Requirements tab only: BRs in English, NFRs, constraints, open questions |
 | `/blueprint flows` | Flow map only: use cases, flows, actions and mockups, current and future (Step 3) |
 | `/blueprint redesign` | Existing app: map the current state from the code first, then the future state, then what changes |
+| `/blueprint audit` | Three passes that check the mockups against the requirements, repeated until nothing is open |
 | `/blueprint promote` | After a release: the future state becomes the current state |
 | `/blueprint architecture` | Architecture tab only: layers, state machines, entities, contract, tests |
 | `/blueprint roadmap` | Roadmap and delivery plan tabs only |
-| `/blueprint mockups` | Mockups for the screens the prototype is missing |
+| `/blueprint mockups` | Mockups for every action-backed screen that has no picture yet (gate 4) |
 | `/blueprint prototype` | Build the clickable prototype and run the design → critique → revise loop (Steps 6–7) |
 | `/blueprint critique` | Run one more critique round on the existing prototype and apply the fixes |
 | `/blueprint deploy` | Deploy the current prototype to Netlify (draft URL; `--prod` for the stable URL) |
@@ -103,28 +104,33 @@ Count the statuses. The coverage tiles on the Summary tab come from these counts
 
 ## Step 3: Map Use Cases, Flows and Actions
 
-Do this before drawing any screen. The map lives in `documentation/flows/` and covers two states:
-**current** (what happens today, even if today is paper and chat) and **future**. Set-up, format and
-rules: `references/flow-map.md`.
+Do this before drawing any screen. The map is an **artifact of its own**, next to the blueprint: the
+blueprint stays general, the flow map holds every detail. It lives in `documentation/flows/` and covers two states:
+**current** (what happens today, even if today is paper and chat) and **future**. Set-up, format,
+the redesign order and the audit: `references/flow-map.md`.
 
 | Gate | Question it answers | Must hold before moving on |
 |---|---|---|
-| 1. Use cases | Who wants what, and how is it done today and later? | Every Must requirement has a use case; every use case has a failure case |
+| 1. Use cases | What is required, who wants it, and how is it done today and later? | Requirements and use cases tally both ways; every use case has a failure case |
 | 2. Flows | Which screens, in what order? | Main routes are unbroken; every screen can be reached |
-| 3. Actions | What does each button or event do, and what if it fails? | No dead ends; every current action is kept, changed, joined or dropped with a reason |
+| 3. Actions | What does each button or event do, and what if it fails? | No dead ends; every current action is kept, changed, joined or dropped with a reason; every requirement ends on an action or a screen |
 | 4. Mockups | What does it look like? | One picture per screen per state; every control on it is an action |
+| 5. Audit | Do the mockups deliver what was required? | `tally`, `reverse` and `walk` all pass on the final design |
 
 1. Run `node flow-map.mjs check <gate>` after each gate. Fix what it lists before the next one.
 2. Existing app: finish the current state first, from the code (`file:line` for each action) and
    screenshots of the running app. Then propose the future state.
-3. Run `build` and show the user the map after gate 1 and after gate 3.
-4. Ask the user about each **Lost** action in one list. Never invent an answer to close a gate.
+3. The number of screens comes out of gate 3. Tell the user the total (kept, joined, new) before drawing.
+4. Run `build`, publish the page as `<Product> flow map`, and show it after gates 1, 3 and 5. Always
+   update the same artifact.
+5. Audit with the mockups open, in up to three rounds. Findings go into `audits`, never only into the chat.
+6. Ask the user about each **Lost** action in one list. Never invent an answer to close a gate.
 
 ---
 
 ## Step 4: Write the Blueprint
 
-One self-contained HTML file with seven tabs, in this order. Section contents and layout are in
+One self-contained HTML file with six tabs, in this order. Section contents and layout are in
 `references/blueprint-sections.md`.
 
 1. **Summary**:
@@ -137,11 +143,11 @@ One self-contained HTML file with seven tabs, in this order. Section contents an
    - non-functional requirements (`references/nfr-checklist.md`)
    - external constraints (third-party APIs, review processes)
    - open questions for the team
-3. **Flows**: from `flows.json`, never written separately
+3. **Flows**: an overview only, read from `flows.json`
+   - counts of use cases, screens and actions, current → future
    - one row per use case: current way, future way, BR IDs
-   - counts of screens and actions, current → future
-   - what is dropped or joined and why, and anything still open
-   - a link to the full flow map
+   - up to three key screens, and the audit result with what is still open
+   - a link to the flow map, which holds every action and every mockup
 4. **Architecture**:
    - module layers
    - separate state machines for planning and for execution
@@ -158,19 +164,16 @@ One self-contained HTML file with seven tabs, in this order. Section contents an
    - two-week sprints in detail for Phase 0–1, epics after that
    - the MVP acceptance walkthrough
    - a risks table
-7. **Mockups**:
-   - every screen of the future state; reuse the prototype's screenshot where it stays the same, and draw
-     only the ones it lacks, inside the prototype's own app chrome
-   - for a redesign, the current screenshot beside the future mockup
-   - a picker, with the use case and BR IDs each mockup covers
-   - sample data visibly labelled as sample
+
+Mockups live in the flow map, not here. Reuse the prototype's screenshot where a screen stays the same,
+draw only the ones it lacks, inside the prototype's own app chrome, and label sample data as sample.
 
 Output target:
 - **Artifact tool available** (claude.ai / Cowork): publish the page as an artifact.
 - **Otherwise**: write `docs/blueprint/<product>-blueprint.html` and tell the user the path.
 
 Once the prototype is live (Step 7), add its Netlify URL to the blueprint masthead and the
-Mockups tab, so the static mockups point to the clickable version.
+Flows tab, so the overview points to the clickable version.
 
 ---
 
@@ -239,7 +242,10 @@ protection needs a paid plan, so say so instead of promising it.
 | "The BR doc is the requirements, I'll just translate it" | A BR doc never states tenancy, idempotency, secrets, audit retention or privacy law. Those NFRs are where production incidents come from. |
 | "The prototype covers most of it" | A browser-local prototype proves the workflow, not the integration. Count Simulated separately from Prototyped. |
 | "I'll redraw every screen" | Redrawing screens the prototype already has duplicates work and hides what's actually new. Reuse its screenshot in the flow map. |
-| "I'll start with the mockups, the flow is obvious" | Then nobody notices the button that goes nowhere or the popup with no picture until it is being built. Four gates, in order. |
+| "I'll start with the mockups, the flow is obvious" | Then nobody notices the button that goes nowhere or the popup with no picture until it is being built. Five gates, in order. |
+| "All gates before the audit pass, so the design is right" | The tool proves that an action exists. Only someone looking at the mockup can say it shows what was required. |
+| "One audit is enough" | Going forward finds what is missing, going back finds what nobody asked for, walking finds where people get stuck. |
+| "The details can go in the blueprint too" | Two copies drift apart. The blueprint gives the overview and links to the flow map. |
 | "Everyone knows how the current app works" | The current state is read from the code. Popups, skip links and staff-only buttons are what people forget. |
 | "It's a new product, there is no current state" | People do the job somehow today. Map the paper form or the chat message, or write down why there is nothing. |
 | "That old button isn't important, I'll leave it out" | Then list it as dropped with a reason. Silence is how redesigns lose features. |
@@ -259,6 +265,9 @@ protection needs a paid plan, so say so instead of promising it.
 - A mockup exists for a screen that is not in `flows.json`, or a use case has no failure case
 - A redesign has future screens but no current state, or the current state has no `src`
 - The map has **Lost** actions and work has moved on to mockups or code
+- The blueprint contains an action list or a full set of mockups, or the flow map has no link back
+- An audit pass lists no findings and names no one who looked, or was done before the last mockup change
+- Mockups were drawn before the user saw the screen count
 - A gap was closed with a guess instead of the user's answer
 - A BR ID is missing from the requirements table, or two BRs were merged
 - The coverage tiles don't add up to the BR count
@@ -282,8 +291,10 @@ protection needs a paid plan, so say so instead of promising it.
 - [ ] Coverage tile counts match the table
 - [ ] NFRs cover access, isolation, timing, idempotency, secrets, audit, media, privacy, observability, mobile
 - [ ] Each phase has dates, BR chips and an exit criterion someone could test
-- [ ] `node flow-map.mjs check` passes all four gates, or the open items are listed for the user
-- [ ] Every Must requirement is in the `brs` of a use case
+- [ ] `node flow-map.mjs check` passes all five gates, or the open items are listed for the user
+- [ ] Every requirement has an `expect` and is met by an action or screen, or is marked `out` with a reason
+- [ ] The three audit passes were done with the mockups open, on the final design
+- [ ] The flow map is a separate artifact, linked from the blueprint and back
 - [ ] Current and future are both mapped (or `current.none` says why), and the Changes view was read
 - [ ] The built map was opened and a main route clicked through
 - [ ] Every future screen has a mockup; the prototype's own screens were reused, not redrawn
@@ -301,7 +312,7 @@ protection needs a paid plan, so say so instead of promising it.
 | File | Read When |
 |---|---|
 | `references/blueprint-sections.md` | Building any tab: what goes in it, the tables and their columns, layout notes |
-| `references/flow-map.md` | Step 3, and any redesign: set-up, the four gates, the format, promoting after a release |
+| `references/flow-map.md` | Step 3, and any redesign: set-up, the redesign order, the five gates, the format, the audit, promoting after a release |
 | `references/flow-map-tool.md` | Never read in full. Extract the tool from it with the command in `flow-map.md` |
 | `references/nfr-checklist.md` | Writing the non-functional requirements and the risks table |
 | `references/contract-patterns.md` | Writing the architecture tab's contract, enum, action, Pest tests and MCP surface |

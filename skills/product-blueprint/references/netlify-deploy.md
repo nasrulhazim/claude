@@ -62,7 +62,7 @@ No connector, no CLI or no token:
 - Open the URL and confirm: tour page loads, sample banner visible, theme toggle works, one photo
   loads (CSP), response has `x-robots-tag: noindex` (`curl -sI <url> | grep -i robots`)
 - Write the URL into the round entry in `CRITIQUE.md`
-- Final round only: put the production URL in the blueprint masthead and Mockups tab
+- Final round only: put the production URL in the blueprint masthead and Flows tab
 
 ## Visibility
 

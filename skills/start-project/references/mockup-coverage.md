@@ -49,4 +49,5 @@ Add empty, error and denied states for the riskiest step (here, the scope/author
 - Render every screen in the browser at the user's current window size. **Never resize the window.**
 - Screenshot it and actually look: badges, overflow, dark mode, contrast, empty columns.
 - Run `node documentation/flows/flow-map.mjs check`, then `build`, and click each main route on the map.
+- Then the three audit passes (`tally`, `reverse`, `walk`) with the mockups open. Fix and repeat until nothing is open.
 - Fix, re-render and re-check. Don't report done from reading the code.

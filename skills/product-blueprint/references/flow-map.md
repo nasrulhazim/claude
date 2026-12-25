@@ -1,8 +1,40 @@
 # Flow Map
 
-One file, `documentation/flows/flows.json`, holds the chain **use case → flow → action → mockup** twice:
-once for the current state and once for the future state. A small tool checks it and draws it. Nobody
-draws a screen that no action leads to, and nothing from today disappears without a reason.
+One file, `documentation/flows/flows.json`, holds the chain **requirement → use case → flow → action →
+mockup** twice: once for the current state and once for the future state. A small tool checks it and
+draws it. Nobody draws a screen that no action leads to, nothing from today disappears without a
+reason, and an audit proves that the mockups deliver what the requirements asked for.
+
+## Two artifacts, two jobs
+
+| Artifact | Holds | Reader's question |
+|---|---|---|
+| **Blueprint** (the main one) | Requirements, architecture, roadmap, delivery plan, and an overview of the flows: counts, one line per use case, audit result, link | Are we building the right thing, in the right order? |
+| **Flow map** (this one, always separate) | Every use case, flow, action, screen, mockup, change and audit finding, for both states | What exactly happens when I press this? |
+
+Publish the flow map as an artifact of its own, titled `<Product> flow map`, and republish the same one
+after every round. Put the blueprint's address in `blueprint` in `flows.json`, and the flow map's
+address in the blueprint's Flows tab, so each opens the other. Never copy the action list or the
+mockups into the blueprint: two copies drift apart.
+
+## The order for a redesign
+
+The number of screens is a result, not a starting point.
+
+1. **Study what exists.** List every flow, every screen in it, and every button on every screen, from
+   the code. Photograph each screen in the running app. Do not judge yet.
+2. **Look for the waste.** Buttons that go to the same place, one button that goes to different places
+   depending on the day, steps that only show a message, screens that repeat each other.
+3. **Restate the requirements.** Take them from the requirement documents, plus what the current
+   screens show people really do. Write what a person must see or be able to do for each.
+4. **Write the new use cases and flows** from those requirements, not from the old screens.
+5. **Write every action** of the new flows, and say what each old action became.
+6. **Count the screens.** Only now is the total known: `check` prints how many are kept, joined and new.
+   Show the user this number before drawing.
+7. **Draw the mockups one by one**, each from its own action list.
+8. **Audit in three passes** and repeat until nothing is open.
+
+A new product follows the same order. Step 1 is then the way people do the job today.
 
 ## Set up
 
@@ -16,8 +48,9 @@ node documentation/flows/flow-map.mjs init
 
 | Command | Does |
 |---|---|
-| `check [gate]` | Checks up to that gate: `cases`, `flows`, `actions`, `mockups`. No gate = all. Exits 1 while anything is open |
-| `build` | Writes `index.html`: a zoomable map with both states, every action as a table, and what changed. Open items show on the page |
+| `check [gate]` | Checks up to that gate: `cases`, `flows`, `actions`, `mockups`, `audit`. No gate = all. Exits 1 while anything is open, and prints the screen count |
+| `audit <pass>` | Prints the worksheet for one audit pass: `tally`, `reverse` or `walk` |
+| `build` | Writes `index.html`: a zoomable map with both states, plus every screen, every action, what changed and the audit. Open items show on the page |
 | `promote <version>` | After a release: keeps `history/<version>.json`, then the future becomes the current |
 
 ```
@@ -30,16 +63,17 @@ documentation/flows/
 └── history/            one file per release
 ```
 
-## The four gates
+## The five gates
 
 Work in this order. Do not start a gate while the one before it is open.
 
 | Gate | Write | Passes when |
 |---|---|---|
-| 1 `cases` | Who wants what, what starts it, when it is done, what can go wrong, how it is done today and how it will be done | Every use case has an actor, goal, trigger, success and a failure case |
+| 1 `cases` | The requirements with what is expected of each. Then who wants what, what starts it, when it is done, what can go wrong, how it is done today and how it will be done | Requirements and use cases tally both ways: no requirement without a use case, no use case without a requirement. Each use case has an actor, goal, trigger, success and a failure case |
 | 2 `flows` | Screens and the main route of each use case, per state | Each main route is unbroken, and every screen can be reached |
-| 3 `actions` | Every button, form, scan, notification and automatic step: what it does, where it goes, what shows when it fails | No action does nothing, no screen is a dead end, no button goes to two places, and every current action and screen has an answer |
-| 4 `mockups` | One picture per screen, per state | Every control on an HTML mockup is an action, and every action of the screen is on it |
+| 3 `actions` | Every button, form, scan, notification and automatic step: what it does, where it goes, what shows when it fails | No action does nothing, no screen is a dead end, no button goes to two places, every current action and screen has an answer, and every requirement ends on an action or a screen |
+| 4 `mockups` | One picture per screen, per state | Every control on a mockup is an action, and every action of the screen is on it |
+| 5 `audit` | Three passes over the finished mockups, with their findings | Each pass was done on the design as it is now, and nothing is open |
 
 Show the user the map after gate 1 and after gate 3. Changing a line there costs nothing; changing a
 finished mockup does.
@@ -60,12 +94,17 @@ always loses something.
 ```json
 {
   "product": "Name", "version": "1.4.0", "root": "../../platform/app",
+  "blueprint": "https://…",
+  "requirements": [{
+    "id": "BR-03", "text": "Staff can ask for leave", "priority": "Must",
+    "expect": "The balance is visible before sending, and the approver is named after", "met": ["F-02"]
+  }],
   "useCases": [{
     "id": "UC-01", "title": "Ask for leave", "actor": "Staff",
     "goal": "Get days off approved.", "trigger": "Staff knows the dates",
     "success": "The approver has the request",
     "failure": ["Not enough days left: the form says how many remain"],
-    "brs": ["BR-03", "BR-04"],
+    "brs": ["BR-03"],
     "current": { "how": "A paper form, then a chat message to the manager.", "main": ["C-01", "C-02"] },
     "future": { "how": "One form that shows the balance.", "main": ["F-01", "F-02"] }
   }],
@@ -81,16 +120,26 @@ always loses something.
       "was": ["C-02"], "why": "No more chat message"
     }]
   },
-  "dropped": [{ "id": "C-05", "why": "The balance is on the form" }]
+  "dropped": [{ "id": "C-05", "why": "The balance is on the form" }],
+  "audits": []
 }
 ```
+
+**Requirement**
+
+| Field | Rule |
+|---|---|
+| `id`, `text`, `priority` | Copied from the requirement document. Keep its ids |
+| `expect` | What a person must see or be able to do. Something you can point at on a mockup, not "easy to use" |
+| `met` | The future actions or screens that deliver it. They must belong to a use case that lists this requirement in `brs` |
+| `out` | The reason it is not in this release. Then `expect` and `met` are not needed |
 
 **Use case**
 
 | Field | Rule |
 |---|---|
 | `current`, `future` | `how` in one sentence, `main` = the action ids of the shortest route, in order. Leave `current` out for a new use case and `future` out for a dropped one, and say `why` |
-| `brs` | The requirement ids it covers. A Must requirement with no use case is a gap |
+| `brs` | The requirement ids it covers |
 
 **Screen**
 
@@ -99,6 +148,8 @@ always loses something.
 | `kind` | `screen`, `sheet` (popup, dialog, drawer), `offline` (outside the system) or `done` (leaves the flow: maps app, payment page) |
 | `mockup` | Path from `flows/`. `noMockup` with a reason when a picture adds nothing |
 | `was` | Future only: the current screens it replaces. Leave it out when the screen is new |
+| `controls` | Image mockups only: every control drawn on it, with its action id or a reason: `{ "Send": "F-02", "Back": "Goes back one page" }`. An empty value stays open |
+| `states` | Other looks of the same screen, each with a `name` and a `mockup`: empty, loading, error, last step done |
 | `end` | Why a screen has no way on, such as a receipt that is only read |
 | `covers` | Current only: the route names or classes it stands for. Used with `inventory` |
 | `width` | HTML mockup width in px. Default 390 |
@@ -173,8 +224,41 @@ the next screen.
 
 Every `<button>` and `<a>` needs one or the other. A button in several use cases still has one id.
 The mockup is a full page or a fragment. Linked local stylesheets and pictures are taken in; `:root` and `body` rules work, scripts
-are removed. Image mockups are allowed, but the tool cannot read the buttons on them: compare them
-with the action list by eye.
+are removed. The tool cannot read the buttons on an image
+mockup: look at the picture and list them in `controls`. List what is drawn, not what should be there.
+
+Draw the states that carry the flow, not only the resting one. If "Next" appears after the last photo is
+in, a mockup must show that moment, or the walk stops there.
+
+## The audit: three passes
+
+One look is not enough, because each pass finds what the others cannot.
+
+| Pass | Direction | Finds |
+|---|---|---|
+| 1 `tally` | Requirement → use case → action → mockup | A requirement that has an action on paper, but the mockup does not show what was expected |
+| 2 `reverse` | Mockup → action → use case → requirement | Controls that do nothing, and things nobody asked for |
+| 3 `walk` | As the person, one use case at a time, on the mockups alone, first the main route and then each failure | A step that cannot be done, a missing state, a word that means two things, a dead stop |
+
+For each pass:
+
+1. `node documentation/flows/flow-map.mjs audit <pass>` prints what to judge, line by line.
+2. **Open the mockup for every line** and compare it with `expect`. The list says an action exists; only
+   the picture says whether it is really there. Do not judge from `flows.json` alone.
+3. Add the printed entry to `audits`, with one finding per problem. No finding is also a result: use `[]`.
+4. Fix in this order: requirement, use case, action, mockup. Then run the pass again as the next round.
+
+| Status | Use when |
+|---|---|
+| `open` | Not dealt with yet |
+| `fixed` | Changed in the map or the mockup in this round, and looked at again |
+| `accepted` | The user chose to leave it. `note` says who and why |
+
+Any change to the map or to a mockup makes earlier passes **out of date**, so a fix is always looked at
+again. Expect two or three rounds. After three, stop and give the user the open findings to decide.
+
+Where separate agents are available and the user is fine with using them, let one that did not draw the
+mockups do the `walk`. Otherwise do it yourself, after closing the design files, and say so in `by`.
 
 ## After the release
 
