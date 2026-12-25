@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- `product-blueprint`: a flow map step before any mockup, with `/blueprint flows`, `/blueprint redesign` and
+  `/blueprint promote`. It chains use case, flow, action and mockup for the current and the future state, in four
+  gates. `references/flow-map.md` has the format; `references/flow-map-tool.md` holds a dependency-free Node tool that
+  checks the map (dead ends, buttons that do nothing, actions a redesign lost), draws it as a zoomable page and turns
+  the future state into the current one after a release
+- `start-project`, `project-starter` and the Project Start block: every project keeps `documentation/flows/`, and
+  mockups wait until its actions pass
+- `ui-ux-sop` and `ui-designer`: redesigning an existing app starts with its current state
+
+### Changed
+
+- `product-blueprint`: the blueprint has seven tabs (new: Flows), and the Mockups tab covers every future screen
+
 ## [2.30.0] - 2026-12-24
 
 ### Added

@@ -93,6 +93,7 @@ rules.
 | Illustration that moves: ink or pen line art, a living street, shop or village, day and night | `line-art-animation` | The primary skill for the page it sits on |
 | Rotatable pixel-art asset (vehicle, prop, building that turns) for a game or an illustration | `sprite-stacking` | — |
 | Explore variants | `prototype` (React) or `impeccable live` / `generate` | — |
+| Redesign, repurpose or reorganise an existing app (several screens or the navigation) | `product-blueprint` → `/blueprint redesign` first: current and future use cases, flows and actions | Then the row above that fits each screen |
 | Blueprint prototype (static, from `product-blueprint`) | `ui-ux-pro-max` as designer — seeds and revises `DESIGN.md` and tokens | `impeccable critique` + `audit` as the critic each round; no third design skill |
 
 **Blueprint prototype loop:** the one route where `ui-ux-pro-max` is primary instead of data.

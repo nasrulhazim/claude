@@ -24,7 +24,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 
 | Skill | Description |
 |---|---|
-| [product-blueprint](../../skills/product-blueprint/) | BR doc + prototype screenshots to one tabbed HTML blueprint — requirements, NFRs, architecture, roadmap, sprint plan and mockups for the missing screens — then a clickable prototype designed by ui-ux-pro-max, critiqued by impeccable in up to 3 rounds, with Unsplash photos and a Netlify URL per round |
+| [product-blueprint](../../skills/product-blueprint/) | BR doc + prototype screenshots to one tabbed HTML blueprint — requirements, NFRs, a checked flow map (use case → flow → action → mockup, current and future), architecture, roadmap, sprint plan and mockups for the missing screens — then a clickable prototype designed by ui-ux-pro-max, critiqued by impeccable in up to 3 rounds, with Unsplash photos and a Netlify URL per round |
 | [project-api](../../skills/project-api/) | Full API lifecycle — design through governance |
 | [project-conventions](../../skills/project-conventions/) | Auto-update CLAUDE.md with corrections, preferences, and gotchas |
 | [project-ddd](../../skills/project-ddd/) | Pragmatic DDD — domain discovery, migration planning, and boundary enforcement |
@@ -35,7 +35,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 | [project-roadmap](../../skills/project-roadmap/) | Phase-based roadmap in Markdown + styled HTML |
 | [project-status](../../skills/project-status/) | TLDR + table status report — planning docs cross-checked against live GitHub issues and the code |
 | [project-sync](../../skills/project-sync/) | Sync CLAUDE.md conventions across multiple Kickoff projects |
-| [start-project](../../skills/start-project/) | New product end to end — spec, blueprint, mockups, docs, roadmap, brand, Kickoff app with its baseline (refined logo, branded auth/error/mail, rail, Turnstile), landing page, private repos and deploy |
+| [start-project](../../skills/start-project/) | New product end to end — spec, blueprint, flow map, mockups, docs, roadmap, brand, Kickoff app with its baseline (refined logo, branded auth/error/mail, rail, Turnstile), landing page, private repos and deploy |
 | [schema-diagram](../../skills/schema-diagram/) | Interactive database ERD — live schema introspection to one self-contained HTML document, with a hand-written domain map the build refuses to skip |
 
 ### Deployment & Ops
