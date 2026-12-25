@@ -5,7 +5,9 @@ Output goes to `documentation/mockups/`.
 
 ## 1. Lifecycle → screen map (write this table first)
 
-List the product's lifecycle from the spec, and give every step at least one screen. An example map, as a shape to copy:
+The flow map (`documentation/flows/flows.json`) is the source of the screens. This table is the second check on it:
+list the product's lifecycle from the spec, and give every step at least one screen. A step with no screen means a use
+case is missing: add it to the flow map first, then draw. An example map, as a shape to copy:
 
 | Lifecycle step | Screen |
 |---|---|
@@ -35,6 +37,7 @@ Add empty, error and denied states for the riskiest step (here, the scope/author
 - Namespace component classes (`.badge--sev-high`, not `.chip.app`). A generic modifier like `.app` collided with
   a layout class and broke every badge.
 - Label sample data as sample data.
+- Every `<button>` and `<a>` carries `data-action="F-.."` from the flow map, or `data-inert="reason"`.
 
 ## 3. In-app glossary
 
@@ -45,4 +48,6 @@ Add empty, error and denied states for the riskiest step (here, the scope/author
 
 - Render every screen in the browser at the user's current window size. **Never resize the window.**
 - Screenshot it and actually look: badges, overflow, dark mode, contrast, empty columns.
+- Run `node documentation/flows/flow-map.mjs check`, then `build`, and click each main route on the map.
+- Then the three audit passes (`tally`, `reverse`, `walk`) with the mockups open. Fix and repeat until nothing is open.
 - Fix, re-render and re-check. Don't report done from reading the code.

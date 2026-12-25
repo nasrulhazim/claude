@@ -31,6 +31,7 @@
 |---|---|---|
 | `documentation/00-product/01-product-spec.md` | ⬜/🟡/✅ | |
 | `documentation/blueprint/` | | |
+| `documentation/flows/` | | <gates passed: cases / flows / actions / mockups / audit, round N, artifact link, Lost actions waiting for an answer> |
 | `documentation/mockups/` | | <N screens, lifecycle covered?, screenshots viewed?> |
 | `documentation/` 00–05 + glossary | | |
 | `documentation/roadmap/` | | |

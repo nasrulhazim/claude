@@ -107,6 +107,8 @@ skills/php-best-practices/references/refactoring-catalog.md
 skills/product-blueprint/SKILL.md
 skills/product-blueprint/references/blueprint-sections.md
 skills/product-blueprint/references/contract-patterns.md
+skills/product-blueprint/references/flow-map-tool.md
+skills/product-blueprint/references/flow-map.md
 skills/product-blueprint/references/netlify-deploy.md
 skills/product-blueprint/references/nfr-checklist.md
 skills/product-blueprint/references/prototype-loop.md

@@ -33,7 +33,22 @@ verify-then-retry), tenancy (DB per tenant vs shared DB with scope).
   limits, watch-outs). Add a line saying the table needs re-checking in Phase 0.
 - Open questions: two cards (Scope, Rules), 3 bullets each
 
-## 3. Architecture
+## 3. Flows
+
+An overview. Every number and line is read from `documentation/flows/flows.json`; the detail stays in the
+flow map, which is an artifact of its own (`flow-map.md`).
+
+| Block | Content |
+|---|---|
+| Counts | Use cases, screens and actions, current → future |
+| Use cases | Table: ID · Use case · Actor · Current way · Future way · BR IDs. One line each |
+| Key screens | At most three mockups that show the direction, each with its use case. For a redesign, current beside future |
+| Audit | One line per pass: round, date, result. Then the open findings, or "Nothing open" |
+| Link | A button to the flow map |
+
+No action list, no screen list and no mockup picker here.
+
+## 4. Architecture
 
 - Layers: Clients → domain modules → execution/publishing → measurement → platform services. Mark
   the core modules.
@@ -43,7 +58,7 @@ verify-then-retry), tenancy (DB per tenant vs shared DB with scope).
 - The key contract as a code block, then the Pest tests (see `contract-patterns.md`)
 - Two cards: MCP surface (read / write / not exposed) and package-worthy pieces
 
-## 4. Roadmap
+## 5. Roadmap
 
 - Gantt grid: one column per month, rows for each phase plus tracks such as external reviews and pilot feedback
 - One card per phase: number tile, title, date chip, paragraph, BR chips, **Exit** line
@@ -58,20 +73,12 @@ Phase pattern:
 | 3 | Measure | Attribution, leads, reports, escalation |
 | 4 | Intelligence | MCP, AI drafting, trend or recommendation features |
 
-## 5. Delivery Plan
+## 6. Delivery Plan
 
 - Role cards: Product owner, Pilot user (the domain owner), Build team
 - Sprint list: sprint id + dates, title, 2–3 bullets, phase chip, with the launch marked ◆
 - Acceptance walkthrough: a chip flow of the MVP happy path, including one failure and its recovery
 - Risks table: Risk · Likelihood chip · Impact · Mitigation
-
-## 6. Mockups
-
-- Picker buttons (numbered, since the order matches the doc), a description line, BR chips
-- A device frame holding the prototype's own sidebar and chrome; only the screen area changes
-- Use believable sample data from the product's own world, and label it as sample
-- Typical missing screens: composer with validation, connected accounts and token health,
-  content/asset bank, lead inbox, report, AI activity and caps, any discovery or recommendation screen
 
 ## Layout Rules
 

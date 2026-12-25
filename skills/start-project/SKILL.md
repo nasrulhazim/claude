@@ -35,6 +35,7 @@ Template: `references/resume-template.md`.
 ├── documentation/               → repo <code>-docs
 │   ├── README.md                index: sections, visual layer, repos, status
 │   ├── 00-product/ … 05-support/   project-docs numbered structure
+│   ├── flows/               use cases, flows, actions: flows.json, the tool, index.html
 │   ├── blueprint/ roadmap/ mockups/ brand/   HTML views + assets
 │   └── LICENSE
 └── platform/
@@ -67,6 +68,7 @@ the spec's **Naming** section on day one.
 |---|---|---|---|---|
 | 1 | **Intake** | `project-docs` (spec interview) | `documentation/00-product/01-product-spec.md`, with Naming + Domains tables | Capture only what the user said. No invented customers, stats or claims. Every later page quotes this file |
 | 2 | **Blueprint** | `product-blueprint` | `documentation/blueprint/<code>-blueprint.html` | Requirements, NFRs, architecture (riskiest behaviour gets a key contract + Pest tests), roadmap, delivery plan |
+| 2b | **Flow map** | `product-blueprint` Step 3 (`references/flow-map.md`) | `documentation/flows/flows.json` + `index.html` | Requirement → use case → flow → action → mockup, current and future. An artifact of its own, linked from the blueprint. No mockup starts before gate 3 (`check actions`) passes; after step 3, audit in three passes |
 | 3 | **Mockups** | `ui-ux-sop` → `interface-design`, `ui-ux-pro-max` | `documentation/mockups/NN-*.html`, `index.html`, shared `app.css`/`tokens.css`, `help.js` | Cover the **whole lifecycle**, not a few screens. Checklist: `references/mockup-coverage.md` |
 | 4 | **Docs** | `project-docs` | `00-product … 05-support`, `06-glossary.md`, root `README.md` | **Propose the file → folder mapping as a table and wait for a yes before moving anything** |
 | 5 | **Roadmap** | `project-roadmap` | `00-product/03-roadmap.md`, `roadmap/<code>-roadmap.html`, `roadmap/milestones.html` | Keep a **Parked / later** list (e.g. SBOM, competitive benchmark) so ideas aren't lost or smuggled into the MVP |
@@ -77,12 +79,13 @@ the spec's **Naming** section on day one.
 | 9 | **Repos** | `gh-workflow` | `<org>/<code>-docs`, `-app`, `-web` | Visibility as confirmed. Runbook: `references/deploy-runbook.md#repos` |
 | 10 | **Deploy** | Netlify CLI | `https://<brand>.netlify.app` | Runbook: `references/deploy-runbook.md#netlify` |
 
-Steps 2 and 6 can run in parallel once step 1 is done. 7b needs 6 and 7. 3, 4 and 5 can run in parallel once 2 is done.
+Steps 2 and 6 can run in parallel once step 1 is done. 7b needs 6 and 7. 3 needs 2b; 4 and 5 can run beside it once 2 is done.
 8 needs the brand tokens from 6. The `project-starter` agent does this fan-out.
 
 ### Mockups (step 3), short version
 
-- Map **lifecycle step → screen** first, as a table, so gaps are visible before any HTML gets written.
+- The screen list comes from `documentation/flows/flows.json`. Check it against the lifecycle table so gaps are visible before any HTML gets written.
+- Every control carries its `data-action` id, and `mockup` in `flows.json` points at the file. `check` then finds buttons that do nothing.
 - Include reporting: a reports library, a printable report, and a posture/trend dashboard.
 - One shared shell (sidebar, header) plus one `tokens.css`. Mockups import `../brand/tokens.css` once the brand exists.
 - An in-app glossary (`help.js` tooltips plus a `help-glossary.html` page) worded from `00-product/06-glossary.md`.
@@ -112,6 +115,7 @@ npm create astro@latest platform/<code>-web -- --template minimal --install --no
 |---|---|
 | Spec has Naming + Domains, no invented claims | `01-product-spec.md` |
 | Docs index links every section and HTML view | `documentation/README.md` |
+| Flow map passes all five gates, audit included, and is published on its own | `node documentation/flows/flow-map.mjs check` |
 | Mockups cover every lifecycle step + reporting + glossary, screenshots viewed | `mockups/index.html` |
 | Brand tokens pass WCAG AA in light and dark, export pack exists, photo credits exist | `brand/` |
 | App boots with `APP_NAME` = brand | `platform/<code>-app/.env` |
