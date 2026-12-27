@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.33.0] - 2026-12-28
+
 ### Changed
 
 - `make-video`: Voicebox is the narrator in every mode unless the user names another voice; it never asks and never uses the
