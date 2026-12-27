@@ -224,6 +224,9 @@ Skills for non-code deliverables.
   marketing: competitor recon, angle, reel
   scripts, scored copy, ads test and lead
   follow-up
+- **product-announcement** — Tells users about
+  a shipped feature: banner from real screens,
+  chat message, email, held until it is live
 - **sell-item** — Sells physical things from
   photos: price from real sales, listing, buyer
   replies, pickup, price drops and sales record

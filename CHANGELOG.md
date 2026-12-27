@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.32.0] - 2026-12-27
+
+### Added
+
+- `product-announcement`: the last step of every user-facing feature. One banner from the product's real screens, one
+  chat message ready to paste, one short email, all saying the same thing
+  - Checks that users can really get the update first. An app that is uploaded or in review is marked on hold
+  - Nothing is sent without a yes that saw the number of recipients
+  - `references/banner.md` and `references/message-templates.md` (English and Malay)
+- Project Start block: a feature is finished when its announcement is ready
+
 ## [2.31.0] - 2026-12-25
 
 ### Added
