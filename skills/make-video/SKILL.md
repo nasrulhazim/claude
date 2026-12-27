@@ -99,6 +99,9 @@ organisations of up to 3 people, a paid company licence for larger for-profit or
 in one line the first time a Remotion render happens in a project, with
 `https://www.remotion.dev/license`. Do not ask, block or check.
 
+**Voice:** Voicebox, in every mode, unless the user names another. Do not ask, and never use the system voice (`say`).
+Voices and the script: `references/narration-guide.md`.
+
 **Sound effects** (film and edit): when the film needs effects, better ones, or a missing one, read
 `references/sound-effects.md` and pick one route. Docs mode makes its own.
 
@@ -196,7 +199,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 | `references/scene-patterns.md` | Docs mode: planning scenes; helpers, sound cues and timeline keys |
 | `references/brief-template.md` | Docs mode: the scene sheet to fill before building |
 | `references/brand-template.md` | Reading a brand from a site by hand and filling `brand.js` |
-| `references/narration-guide.md` | Docs mode: writing `narration.json`: timing rules, voices, pronunciation, review |
+| `references/narration-guide.md` | Any mode with a voice: Voicebox and its voices. Docs mode: writing `narration.json`: timing rules, voices, pronunciation, review |
 | `references/toolkit-scripts.md` | Docs mode: unpacking the frame engine; setup, render, capture, narration and font scripts |
 | `references/toolkit-engine.md` | Docs mode: changing motion, camera or HUD behaviour (rare) |
 | `references/toolkit-audio.md` | Docs mode: adjusting the synthesised music sections or SFX palette |

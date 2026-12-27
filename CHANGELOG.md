@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Changed
+
+- `make-video`: Voicebox is the narrator in every mode unless the user names another voice; it never asks and never uses the
+  system voice. New `scripts/voicebox.py` starts it, speaks the lines and trims them. Default voice `af_bella`
+
 ## [2.32.0] - 2026-12-27
 
 ### Added

@@ -9,10 +9,11 @@ python3 toolkit/unpack.py toolkit references/toolkit-*.md
 | File | Role |
 |---|---|
 | `unpack.py` | Writes every marked block in these references to disk |
-| `scripts/setup.sh` | One-time install: Playwright + Chromium, numpy, scipy, pillow, soundfile, kokoro-onnx, and the voice model (~350 MB; `SKIP_VOICE=1` skips it) |
+| `scripts/setup.sh` | One-time install: Playwright + Chromium, numpy, scipy, pillow, soundfile. Narration needs the Voicebox app; `KOKORO=1` adds the older local voice (~350 MB) |
 | `scripts/render.sh` | `render.sh <project> 720\|1080\|2160 [--stills-only] [--no-voice]` → timeline, music + SFX, narration (when `narration.json` exists), frames, MP4 |
 | `scripts/capture.py` | `--timeline` (also exports `BRAND.voice`), `--stills`, `--frames --scale` against a project's `scene.html` |
-| `scripts/narrate.py` | Synthesises `narration.json` with Kokoro, applies the `say` pronunciation map, stops on any line that overruns its slot, ducks music under the voice |
+| `scripts/voicebox.py` | Speaks lines with Voicebox, the default narrator: starts its server, picks or creates the voice, trims silence. Works alone for film mode |
+| `scripts/narrate.py` | Synthesises `narration.json` with Voicebox (`--kokoro` for the old local voice), applies the `say` pronunciation map, stops on any line that overruns its slot, ducks music under the voice |
 | `scripts/fetch_fonts.sh` | Fontsource → `.woff2` + licence into a folder |
 | `scripts/contact_sheet.py` | Tiles stills into one review image |
 
@@ -38,12 +39,13 @@ print(f"unpacked {n} files -> {out}")
 set -euo pipefail
 command -v python3 >/dev/null || { echo "install python3 first"; exit 1; }
 command -v ffmpeg  >/dev/null || { echo "install ffmpeg first (brew install ffmpeg / apt install ffmpeg)"; exit 1; }
-PKGS="playwright numpy scipy pillow soundfile kokoro-onnx"
+PKGS="playwright numpy scipy pillow soundfile"
+[ "${KOKORO:-0}" = 1 ] && PKGS="$PKGS kokoro-onnx"
 python3 -m pip install --quiet $PKGS 2>/dev/null \
   || python3 -m pip install --quiet --break-system-packages $PKGS
 python3 -m playwright install chromium
-# narration voice model (Kokoro, ~350 MB, one time) — skip with SKIP_VOICE=1
-if [[ "${SKIP_VOICE:-0}" != 1 ]]; then
+# narration uses Voicebox; KOKORO=1 also fetches the stopgap model (~350 MB, one time)
+if [[ "${KOKORO:-0}" = 1 ]]; then
   python3 -c "import sys;sys.path.insert(0,'$(dirname "$0")');import narrate;narrate.model_dir();print('voice model ready')"
 fi
 echo "✓ ready — next: ./render.sh <project_dir> 1080"
@@ -182,12 +184,121 @@ if __name__ == "__main__":
     main()
 ````
 
+<!-- file: scripts/voicebox.py -->
+````python
+"""Speak lines with Voicebox (https://voicebox.sh), the default narrator. Local, free, no API key.
+
+As a module:  from voicebox import speak;  speak(["Line one.", "Line two."], out_dir, voice="af_bella") -> [Path, ...]
+By hand:      python3 voicebox.py <out_dir> [--voice af_bella] "Line one." "Line two."
+
+`voice` is a preset (any Kokoro id such as af_bella or am_michael; Ryan or Aiden with memory to spare) or the name of a profile saved in the app.
+Starts Voicebox's own server when it is not running, and stops it again afterwards.
+A missing voice model is downloaded once (Kokoro: 313 MB. Ryan and Aiden: about 4.5 GB, and slow on a busy 16 GB Mac).
+"""
+import atexit, json, os, pathlib, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+
+API = os.environ.get("VOICEBOX_URL", "http://127.0.0.1:17493")
+SERVER = "/Applications/Voicebox.app/Contents/MacOS/voicebox-server"
+DATA = pathlib.Path.home() / "Library/Application Support/sh.voicebox.app"
+QWEN = {"Vivian", "Serena", "Uncle_Fu", "Dylan", "Eric", "Ryan", "Aiden", "Ono_Anna", "Sohee"}
+LINE_LIMIT = 240  # seconds, model loading included
+STYLE = "Warm, natural and confident, like telling a friend about something useful."
+
+
+def call(path, body=None):
+    req = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None,
+                                 {"Content-Type": "application/json"})
+    try:
+        return urllib.request.urlopen(req, timeout=300).read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Voicebox refused {path}: {e.read().decode()[:300]}")
+
+
+def up():
+    """Is something listening? A busy Voicebox answers slowly, and a second copy would cancel its work."""
+    u = urllib.parse.urlparse(API)
+    try:
+        socket.create_connection((u.hostname, u.port), timeout=5).close()
+        return True
+    except OSError:
+        return False
+
+
+def start():
+    if up():
+        return
+    if not os.path.exists(SERVER):
+        sys.exit("Voicebox is not installed: get it from https://voicebox.sh, or pass --kokoro to narrate.py")
+    server = subprocess.Popen([SERVER, "--host", "127.0.0.1", "--port", "17493", "--data-dir", str(DATA)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    atexit.register(server.terminate)
+    for _ in range(120):
+        if up():
+            return
+        time.sleep(1)
+    sys.exit("Voicebox did not start within 2 minutes")
+
+
+def profile(voice):
+    saved = json.loads(call("/profiles"))
+    for p in saved:
+        if voice in (p["name"], p.get("preset_voice_id")):
+            return p
+    engine = "qwen_custom_voice" if voice in QWEN else "kokoro"
+    return json.loads(call("/profiles", {"name": f"Narrator {voice}", "language": "en", "voice_type": "preset",
+        "preset_engine": engine, "preset_voice_id": voice, "default_engine": engine}))
+
+
+def speak(texts, out_dir, voice="af_bella", style=STYLE, language="en"):
+    start()
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    p = profile(voice)
+    engine = p.get("default_engine") or p.get("preset_engine")
+    files = []
+    for n, text in enumerate(texts, 1):
+        body = {"profile_id": p["id"], "text": text, "language": language, "seed": 7}
+        if engine:
+            body["engine"] = engine
+        if engine == "qwen_custom_voice":
+            body["instruct"] = style
+        job = json.loads(call("/generate", body))["id"]
+        limit = time.time() + LINE_LIMIT
+        while True:
+            if time.time() > limit:
+                call(f"/generate/{job}/cancel", {})
+                sys.exit(f"Line {n} took over {LINE_LIMIT} s with {voice}: this machine is short of memory. Use af_bella or am_michael.")
+            state = json.loads(call(f"/history/{job}"))
+            if state.get("status") in (None, "completed"):
+                break
+            if state["status"] == "failed":
+                sys.exit(f"Voicebox could not speak line {n}: {state.get('error')}")
+            time.sleep(0.5)
+        raw, f = out / "raw.wav", out / f"{n:02d}.wav"
+        raw.write_bytes(call(f"/audio/{job}"))
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", f"{trim},{trim}",
+                        "-ar", "44100", "-ac", "1", str(f)], check=True)
+        raw.unlink()
+        files.append(f)
+    return files
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    v = a.pop(a.index("--voice") + 1) if "--voice" in a else "af_bella"
+    a = [x for x in a if x != "--voice"]
+    if len(a) < 2:
+        sys.exit(__doc__)
+    for f in speak(a[1:], a[0], v):
+        print(f)
+````
+
 <!-- file: scripts/narrate.py -->
 ````python
 """Narration: synthesise <project>/narration.json with a local TTS voice and mix it over <project>/audio.wav.
 
 narration.json — either a list of lines, or an object with settings + lines:
-  {"voice": "af_heart", "speed": 1.0, "lang": "en-us", "say": {"G8Deck": "Gate Deck"},
+  {"voice": "af_bella", "speed": 1.0, "say": {"G8Deck": "Gate Deck"},
    "lines": [{"t": 1.0, "text": "Your first deployment, with G8Deck."}, ...]}
 Each line starts at t seconds. Defaults come from BRAND.voice in brand.js (exported into timeline.json
 by capture.py --timeline); narration.json overrides them. `say` maps written words to how they are spoken.
@@ -196,8 +307,9 @@ Checks: every line must end 0.15 s before the next line starts (or before the vi
 An overrun exits with code 2 and prints which line to shorten — nothing is mixed.
 
 Writes <project>/voice.wav and <project>/audio_vo.wav (music + SFX ducked under the voice, -16 LUFS).
-Usage: python3 narrate.py <project_dir> [--allow-overrun]
-Voice model: Kokoro (Apache-2.0), downloaded once to $EXPLAINER_VOICE_DIR (default ~/.cache/explainer-voice).
+Usage: python3 narrate.py <project_dir> [--allow-overrun] [--kokoro]
+Voice: Voicebox (voicebox.py). --kokoro uses the older local model instead, downloaded once to $EXPLAINER_VOICE_DIR
+(default ~/.cache/explainer-voice); use it only where Voicebox cannot be installed. Never the system voice (`say`).
 """
 import json, os, pathlib, re, subprocess, sys, urllib.request
 
@@ -228,7 +340,8 @@ def main():
     proj = pathlib.Path(args[0]).resolve()
     tl = json.loads((proj / "timeline.json").read_text())
     raw = json.loads((proj / "narration.json").read_text())
-    cfg = {"voice": "af_heart", "speed": 1.0, "lang": "en-us", "say": {}}
+    kokoro = "--kokoro" in sys.argv
+    cfg = {"voice": "af_heart" if kokoro else "af_bella", "speed": 1.0, "lang": "en-us", "say": {}}
     cfg.update({k: v for k, v in (tl.get("voice") or {}).items() if v is not None})
     lines = raw if isinstance(raw, list) else raw.get("lines", [])
     if isinstance(raw, dict):
@@ -239,15 +352,26 @@ def main():
     dur = float(tl["dur"])
 
     import numpy as np, soundfile as sf
-    from kokoro_onnx import Kokoro
-    d = model_dir()
-    k = Kokoro(str(d / FILES[0]), str(d / FILES[1]))
+    said = [apply_say(ln["text"], cfg["say"]) for ln in lines]
+    if kokoro:
+        from kokoro_onnx import Kokoro
+        d = model_dir()
+        k = Kokoro(str(d / FILES[0]), str(d / FILES[1]))
+        clips = [k.create(x, voice=cfg["voice"], speed=float(cfg["speed"]), lang=cfg["lang"]) for x in said]
+    else:
+        from voicebox import speak
+        clips = []
+        for f in speak(said, proj / "voice", cfg["voice"], language=cfg["lang"][:2]):
+            if float(cfg["speed"]) != 1:
+                fast = f.with_suffix(".speed.wav")
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(f), "-af", f"atempo={cfg['speed']}", str(fast)], check=True)
+                f = fast
+            clips.append(sf.read(f, dtype="float32"))
 
     track, sr, problems = None, None, []
     print(f"voice {cfg['voice']} · speed {cfg['speed']} · {cfg['lang']} · {len(lines)} lines")
     for i, ln in enumerate(lines):
-        spoken = apply_say(ln["text"], cfg["say"])
-        samples, sr = k.create(spoken, voice=cfg["voice"], speed=float(cfg["speed"]), lang=cfg["lang"])
+        spoken, (samples, sr) = said[i], clips[i]
         if track is None:
             track = np.zeros(int(sr * (dur + 2)), dtype=np.float32)
         took = len(samples) / sr

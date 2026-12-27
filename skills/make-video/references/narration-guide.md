@@ -8,7 +8,7 @@ The voice tells viewers why each scene matters; the picture shows what happens. 
 |---|---|---|
 | `narration.json` | project folder, beside `scenes.js` | The lines and their start times; optional voice overrides |
 | `BRAND.voice` | `brand.js` | Default voice, speed, language and `say` pronunciation map for the product |
-| `scripts/narrate.py` | run by `render.sh` | Synthesises each line (Kokoro, local, no API key), checks timing, ducks the music under the voice, normalises to -16 LUFS |
+| `scripts/narrate.py` | run by `render.sh` | Synthesises each line (Voicebox, local, no API key), checks timing, ducks the music under the voice, normalises to -16 LUFS |
 | `render.sh … --no-voice` | flag | Renders without narration even when `narration.json` exists |
 
 ```json
@@ -50,15 +50,22 @@ Find scene start times in `timeline.json` (`scenes[].s`) after `capture.py --tim
 
 ## Voices
 
-| Voice | Accent | Character |
-|---|---|---|
-| `af_heart` (default) | American, female | Warm, clear |
-| `af_bella` | American, female | Brighter |
-| `am_michael` | American, male | Calm |
-| `bf_emma` | British, female | Crisp |
-| `bm_george` | British, male | Deeper |
+**Voicebox is the narrator in every mode unless the user names another.** Do not ask which engine to use, and
+never use the Mac's own voice (`say`). It runs on the user's machine, costs nothing and needs no key:
+`scripts/voicebox.py`, or `/Applications/Voicebox.app` by hand.
 
-Kokoro speaks English (US and UK), Spanish, French, Hindi, Italian, Japanese, Portuguese and Mandarin. It has **no Malay voice**: for Bahasa Melayu narration, use a cloud TTS (Google, Azure, ElevenLabs) with the user's API key, and keep the same `narration.json` timing.
+| Voice | Engine | Use it when |
+|---|---|---|
+| `af_bella` (default) | Kokoro, 313 MB | Always works, a few seconds a line. American, female, bright |
+| `am_michael`, `bf_emma`, `bm_george` and 24 more | Kokoro | The user wants a man, or a British accent |
+| `Ryan`, `Aiden` | Qwen CustomVoice 1.7B, 4.5 GB, Apache-2.0 | The user wants more expression and the machine has memory to spare. A 16 GB Mac already swapping did not finish one line in a minute: check `sysctl vm.swapusage` first |
+| Any profile saved in the app | its own | The user names it, or the project's `brand.js` does |
+
+- The voice for a product lives in its `brand.js` (`voice.voice`). Keep it the same across that product's videos.
+- Avoid Voicebox's OmniVoice engine: its licence is non-commercial. Check `licence` in `GET /models/status`.
+- Clone a real person's voice only when that person has agreed.
+- Malay: Chatterbox Multilingual in Voicebox accepts `ms`. Try a line and have the user listen before relying on it.
+- No Voicebox on the machine: say so in one line and offer to install it. `narrate.py --kokoro` is the stopgap.
 
 ## Review
 

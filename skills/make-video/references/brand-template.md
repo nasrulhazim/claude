@@ -40,7 +40,7 @@ No browser? Ask the user for the logo SVG, 4–6 hex colours and the font names.
 
 ## Voice and pronunciation
 
-`voice` sets the narrator for every video of this product: Kokoro voice id, speed, language, and `say`, a map from how a word is written to how it is spoken (`'G8Deck':'Gate Deck'`). Scripts keep the written spelling; `say` is applied at synthesis. Add a name to `say` only once its pronunciation is confirmed. See `narration-guide.md`.
+`voice` sets the narrator for every video of this product: Voicebox voice or profile name, speed, language, and `say`, a map from how a word is written to how it is spoken (`'G8Deck':'Gate Deck'`). Scripts keep the written spelling; `say` is applied at synthesis. Add a name to `say` only once its pronunciation is confirmed. See `narration-guide.md`.
 
 ## Starter file
 
@@ -60,8 +60,8 @@ const BRAND={
   svg:'<svg viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="32" height="32" rx="8" fill="#3b82f6"/><text x="48" y="34" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="#e8edf2">Acme Cloud</text></svg>',
   // Mode A (nicer, when the wordmark is stroke paths): viewBox, iconOrigin, strokeWidth, icon:'<path fill="var(--acc)" .../>', word:['M..','M..']
  },
- voice:{                     // narration (Kokoro TTS). Voices: af_heart, af_bella, am_michael, bf_emma, bm_george, …
-  voice:'af_heart', speed:1.0, lang:'en-us',
+ voice:{                     // narration (Voicebox). Voices: af_bella, am_michael, bf_emma, Ryan, or a profile saved in the app; see narration-guide.md
+  voice:'af_bella', speed:1.0, lang:'en',
   say:{ /* 'ProductName':'how it is spoken' — e.g. 'G8Deck':'Gate Deck' */ },
  },
  colors:{

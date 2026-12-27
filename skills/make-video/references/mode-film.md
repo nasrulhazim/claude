@@ -103,7 +103,10 @@ beat early or late, pass `--phase N` to move it.
 ## 3. Time the captions (WhisperX)
 
 Only when a real voice is in the film: a recorded voice-over, a founder clip, a screen recording with
-speech. Generated voices from motionmaxxing's `voice.py` already come with word timings; do not run
+speech. **A film that needs a narrator uses Voicebox** (`scripts/voicebox.py`; Voices in `narration-guide.md`), whatever the film
+skill's own default is, unless the user names another voice. Take the line lengths from its files as the timeline.
+
+Generated voices from motionmaxxing's `voice.py` already come with word timings; do not run
 WhisperX over them.
 
 ```bash

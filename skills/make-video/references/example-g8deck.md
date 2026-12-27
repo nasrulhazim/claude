@@ -33,7 +33,7 @@ const BRAND={
   word:['M70 25 H80 A10 10 0 0 1 70 35 A10 10 0 0 1 60 25 V23 A10 10 0 0 1 70 13 A10 10 0 0 1 78 17','M95 13 h4 a5 5 0 0 1 5 5 v1 a5 5 0 0 1 -5 5 h-4 a5 5 0 0 1 -5 -5 v-1 a5 5 0 0 1 5 -5 z M93 24 h8 a5 5 0 0 1 5 5 v1 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5 -5 v-1 a5 5 0 0 1 5 -5 z','M115 35 V13 H124 A10 10 0 0 1 134 23 V25 A10 10 0 0 1 124 35 Z','M142 27 H159 V26.5 A7.5 7.5 0 0 0 151.5 19 H149.5 A7.5 7.5 0 0 0 142 26.5 V27.5 A7.5 7.5 0 0 0 149.5 35 H151.5 A7.5 7.5 0 0 0 156 33.5','M181.5 22 A7.5 7.5 0 0 0 175.5 19 H174.5 A7.5 7.5 0 0 0 167 26.5 V27.5 A7.5 7.5 0 0 0 174.5 35 H175.5 A7.5 7.5 0 0 0 181.5 32','M191 13 V35 M191 28 L203 19 M195 25 L205 35'],
   // Mode B alternative: svg:'<svg viewBox=...>...</svg>'  (pops + wipes in)
  },
- voice:{                     // narration (Kokoro TTS): voice id, speed, language, and how written words are spoken
+ voice:{                     // narration (Voicebox): voice, speed, language, and how written words are spoken
   voice:'af_heart', speed:1.0, lang:'en-us',
   say:{ 'G8Deck':'Gate Deck' },   // confirmed pronunciation — add other product names only once confirmed
  },

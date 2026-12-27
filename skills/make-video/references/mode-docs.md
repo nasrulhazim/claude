@@ -112,7 +112,7 @@ Read the contact sheet before any full render. Fix:
 
 The assistant can't hear audio, so check loudness with `ffmpeg -i my-video/audio_vo.wav -af ebur128 -f null -` (about -16 LUFS) and ask the user to listen, at least to the product-name pronunciation.
 
-The local voice (Kokoro) has no Malay. For Bahasa Melayu narration, keep `narration.json` timing and use a cloud TTS with the user's API key.
+For Bahasa Melayu narration, keep the `narration.json` timing and see Voices in `narration-guide.md`.
 
 ## 7. Deliver
 
