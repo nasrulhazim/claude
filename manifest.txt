@@ -104,6 +104,9 @@ skills/php-best-practices/references/code-smells.md
 skills/php-best-practices/references/php82-features.md
 skills/php-best-practices/references/rector-rules.md
 skills/php-best-practices/references/refactoring-catalog.md
+skills/product-announcement/SKILL.md
+skills/product-announcement/references/banner.md
+skills/product-announcement/references/message-templates.md
 skills/product-blueprint/SKILL.md
 skills/product-blueprint/references/blueprint-sections.md
 skills/product-blueprint/references/contract-patterns.md
