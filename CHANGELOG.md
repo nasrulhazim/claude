@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.34.0] - 2026-12-28
+
 ### Added
 
 - `3d-hero`: a landing-page hero built around one realistic 3D object in three.js, with a flat hero as the automatic fallback
