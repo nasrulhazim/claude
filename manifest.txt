@@ -116,12 +116,13 @@ skills/product-announcement/references/message-templates.md
 skills/product-blueprint/SKILL.md
 skills/product-blueprint/references/blueprint-sections.md
 skills/product-blueprint/references/contract-patterns.md
-skills/product-blueprint/references/flow-map-tool.md
 skills/product-blueprint/references/flow-map.md
 skills/product-blueprint/references/netlify-deploy.md
 skills/product-blueprint/references/nfr-checklist.md
 skills/product-blueprint/references/prototype-loop.md
 skills/product-blueprint/references/unsplash-photos.md
+skills/product-blueprint/scripts/flow-map-viewer.html
+skills/product-blueprint/scripts/flow-map.mjs
 skills/product-brand-kit/SKILL.md
 skills/product-brand-kit/references/black-and-white-tests.md
 skills/product-brand-kit/references/brand-book-outline.md

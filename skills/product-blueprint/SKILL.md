@@ -125,6 +125,8 @@ the redesign order and the audit: `references/flow-map.md`.
    update the same artifact.
 5. Audit with the mockups open, in up to three rounds. Findings go into `audits`, never only into the chat.
 6. Ask the user about each **Lost** action in one list. Never invent an answer to close a gate.
+7. The page is the same in every project: each use case opens as **Use case → Flow → Actions → Mockups**, with
+   Current and Future in every step, on React Flow. Only `flow-map.mjs build` makes it. Never hand-draw a map page.
 
 ---
 
@@ -313,7 +315,7 @@ protection needs a paid plan, so say so instead of promising it.
 |---|---|
 | `references/blueprint-sections.md` | Building any tab: what goes in it, the tables and their columns, layout notes |
 | `references/flow-map.md` | Step 3, and any redesign: set-up, the redesign order, the five gates, the format, the audit, promoting after a release |
-| `references/flow-map-tool.md` | Never read in full. Extract the tool from it with the command in `flow-map.md` |
+| `scripts/flow-map.mjs`, `scripts/flow-map-viewer.html` | Never read in full. Copy both into the project with the command in `flow-map.md` |
 | `references/nfr-checklist.md` | Writing the non-functional requirements and the risks table |
 | `references/contract-patterns.md` | Writing the architecture tab's contract, enum, action, Pest tests and MCP surface |
 | `references/prototype-loop.md` | Building the prototype: folder layout, seed, ui-ux-pro-max queries, impeccable critique/audit, severity scale, round log, exit rule, fallbacks |

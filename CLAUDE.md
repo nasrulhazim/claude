@@ -18,7 +18,8 @@ templates/                    # managed blocks appended to ~/.claude/CLAUDE.md b
 skills/
 ├── [skill-name]/
 │   ├── SKILL.md              # YAML frontmatter + markdown instructions
-│   └── references/           # Templates, patterns, examples (pure markdown, no frontmatter)
+│   ├── references/           # Templates, patterns, examples (pure markdown, no frontmatter)
+│   └── scripts/              # Optional: files copied into a project as they are. Sources for a built one go in scripts/viewer, which is not installed
 agents/[agent-name].md        # Role personas that load skills as their playbook
 commands/[command-name].md    # Slash commands (subdirs allowed for namespacing)
 install.sh                    # Installs all three types to ~/.claude/{skills,agents,commands}

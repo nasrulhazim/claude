@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.35.0] - 2026-12-28
+
+### Changed
+
+- `product-blueprint`: the flow map is now one standard page on React Flow, the same in every project
+  - Each use case opens as four steps: Use case, Flow, Actions, Mockups. Current and Future show in every step
+  - Flow is a path tree with the current route above the future one; Mockups is a board with today's screenshots above the
+    new designs, numbered buttons and lines to the screens they open
+  - `check` now asks for a screenshot of every current screen that a future screen replaces. An older map may show this as open
+  - The tool is two plain files, `scripts/flow-map.mjs` and `scripts/flow-map-viewer.html`, copied into a project. It replaces
+    `references/flow-map-tool.md`. To update an existing map, copy both files in and run `build`; `flows.json` stays as it is
+- Installer and manifest: files in a skill's `scripts/` folder are installed too
+
 ## [2.34.0] - 2026-12-28
 
 ### Added

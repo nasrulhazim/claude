@@ -26,3 +26,6 @@ skills/pest-testing:skills/kickoff-pest-testing
 skills/docs-explainer-video:skills/make-video
 skills/docs-video-series:skills/make-video
 skills/motion-video:skills/make-video
+
+# The flow map tool is a plain file now, not code inside a reference page.
+skills/product-blueprint/references/flow-map-tool.md:skills/product-blueprint/scripts/flow-map.mjs

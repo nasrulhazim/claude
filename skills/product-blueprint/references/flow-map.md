@@ -38,11 +38,12 @@ A new product follows the same order. Step 1 is then the way people do the job t
 
 ## Set up
 
-Run from the project root. The tool is one file with no dependencies (Node 22 or later).
+Run from the project root. Two files, nothing to install (Node 22 or later). A project that already has an
+older `flow-map.mjs` gets both files again, then `build`: `flows.json` stays as it is.
 
 ```bash
 mkdir -p documentation/flows
-awk '/^```js/{f=1;next}/^```/{f=0}f' <skill dir>/references/flow-map-tool.md > documentation/flows/flow-map.mjs
+cp <skill dir>/scripts/flow-map.mjs <skill dir>/scripts/flow-map-viewer.html documentation/flows/
 node documentation/flows/flow-map.mjs init
 ```
 
@@ -50,18 +51,38 @@ node documentation/flows/flow-map.mjs init
 |---|---|
 | `check [gate]` | Checks up to that gate: `cases`, `flows`, `actions`, `mockups`, `audit`. No gate = all. Exits 1 while anything is open, and prints the screen count |
 | `audit <pass>` | Prints the worksheet for one audit pass: `tally`, `reverse` or `walk` |
-| `build` | Writes `index.html`: a zoomable map with both states, plus every screen, every action, what changed and the audit. Open items show on the page |
+| `build` | Writes `index.html`, the standard page below. Open items show on the page |
 | `promote <version>` | After a release: keeps `history/<version>.json`, then the future becomes the current |
 
 ```
 documentation/flows/
 ├── flows.json          the source of truth, edited by hand or by Claude
 ├── flow-map.mjs        the tool
+├── flow-map-viewer.html  the page it fills (React Flow), never edited
 ├── index.html          built, never edited
 ├── current/            screenshots of the real app
 ├── future/             mockups (HTML, or images)
 └── history/            one file per release
 ```
+
+## The page, the same in every project
+
+Never draw another map page, and never restyle this one for a product. The mockups carry the product's own
+look; the map around them does not. Someone who has read one project's map can read them all.
+
+| Place | Shows |
+|---|---|
+| Overview | Every use case, how it is done today and how it will be done |
+| A use case, step 1 **Use case** | Who, trigger, success, failures, requirements, Current beside Future |
+| Step 2 **Flow** | React Flow canvas. The Current route above the Future route, side paths branching below, actions marked New or Changed |
+| Step 3 **Actions** | The Current table, with what each action becomes, then the Future table, with what it was and why |
+| Step 4 **Mockups** | React Flow board. A Current row of screenshots and a Future row of mockups, numbered buttons, lines to the screens they open |
+| All screens, What changes, Audit | The same map across every use case |
+
+A use case that is new shows "Not possible today" as its Current, in every step. Send the user to a use case, not
+to a loose mockup: a picture without its use case, flow and actions is not ready to be judged.
+
+The page is built in `scripts/viewer/` (`npm install && npm run build`). Projects only need the built file.
 
 ## The five gates
 
@@ -146,7 +167,7 @@ always loses something.
 | Field | Rule |
 |---|---|
 | `kind` | `screen`, `sheet` (popup, dialog, drawer), `offline` (outside the system) or `done` (leaves the flow: maps app, payment page) |
-| `mockup` | Path from `flows/`. `noMockup` with a reason when a picture adds nothing |
+| `mockup` | Path from `flows/`. `noMockup` with a reason when a picture adds nothing. Not allowed on a current screen that a future screen replaces: that one needs its screenshot |
 | `was` | Future only: the current screens it replaces. Leave it out when the screen is new |
 | `controls` | Image mockups only: every control drawn on it, with its action id or a reason: `{ "Send": "F-02", "Back": "Goes back one page" }`. An empty value stays open |
 | `states` | Other looks of the same screen, each with a `name` and a `mockup`: empty, loading, error, last step done |
