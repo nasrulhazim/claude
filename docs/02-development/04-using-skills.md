@@ -227,6 +227,9 @@ Skills for non-code deliverables.
 - **product-announcement** — Tells users about
   a shipped feature: banner from real screens,
   chat message, email, held until it is live
+- **3d-hero** — Turns a product or logo into a
+  realistic 3D hero that opens as you scroll,
+  with a flat fallback and measured motion
 - **sell-item** — Sells physical things from
   photos: price from real sales, listing, buyer
   replies, pickup, price drops and sales record

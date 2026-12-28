@@ -35,7 +35,7 @@ English, Bahasa Malaysia or a mix, the way you'd say it to a teammate.
 
 | Part | What it does |
 |---|---|
-| **48 skills** | Know how to do the work; loaded only when needed |
+| **49 skills** | Know how to do the work; loaded only when needed |
 | **24 agents** | Take on a role, from software architect to support analyst |
 | **12 commands** | Start the jobs you repeat |
 

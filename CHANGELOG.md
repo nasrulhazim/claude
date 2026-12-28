@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- `3d-hero`: a landing-page hero built around one realistic 3D object in three.js, with a flat hero as the automatic fallback
+  - `references/starter.md` unpacks into a working page; `realism.md` and `motion.md` fix scenes that look fake or feel jerky
+  - `references/checks.md`: scripts that photograph every state and scroll stage and measure how evenly the scene moves
+  - Other companies' logos: read the owner's rules before making them 3D
+- `ui-ux-sop`: routes 3D heroes, logos and icons to `3d-hero`
+
 ## [2.33.0] - 2026-12-28
 
 ### Changed

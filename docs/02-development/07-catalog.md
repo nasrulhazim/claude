@@ -19,6 +19,7 @@ Every skill, agent and command in the toolkit. New here? Start with the [README]
 | [performance-tuning](../../skills/performance-tuning/) | Measure-first optimisation — baselines, N+1s, indexing, caching tiers, queue offloading, Livewire payloads, perceived performance |
 | [ui-accessibility](../../skills/ui-accessibility/) | WCAG 2.1 AA for Livewire/Flux — keyboard paths, accessible names, contrast in both themes, live regions |
 | [ui-ux-sop](../../skills/ui-ux-sop/) | UI/UX SOP — classifies the surface, routes to at most three design skills, precedence when they disagree, one `DESIGN.md`, pre-delivery gate |
+| [3d-hero](../../skills/3d-hero/) | One realistic 3D object as a landing-page hero in three.js: a tested starter, rules for realism and for motion, a flat fallback, and scripts that take pictures and measure how smoothly it moves |
 
 ### Project Management
 

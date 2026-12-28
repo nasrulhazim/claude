@@ -9,7 +9,7 @@ description: >
   screen, component, motion, review) and routes it to at most three skills: design-taste-frontend
   for pages, interface-design for app screens, impeccable to refine, critique and audit, unslop to
   de-slop AI-looking UI, extract-design for a live site's tokens, antialgorithm for open briefs,
-  scrolltide-ai-studio for scroll-driven pages, Emil Kowalski's motion skills, break-ui,
+  scrolltide-ai-studio for scroll-driven pages, 3d-hero for a three.js hero, Emil Kowalski's motion skills, break-ui,
   playwright-cli, ui-ux-pro-max as data.
   Sets precedence (brief → DESIGN.md → accessibility → primary skill → data), keeps one DESIGN.md
   and never resizes the browser. Use before building or changing anything users see — including
@@ -70,6 +70,7 @@ rules.
 | Task | Primary skill | Supporting (only if needed) |
 |---|---|---|
 | New page / landing | `design-taste-frontend` | `ui-ux-pro-max` (`--design-system` for product-type palette and font reasoning) |
+| 3D hero: one realistic object in three.js that the scroll travels through, 3D logos or icons, or a 3D scene that looks fake or jerky | `3d-hero` | `design-taste-frontend` for the rest of the page |
 | Scroll-driven page: the scroll itself performs (pinned film, layered parallax, a path that draws itself, sideways reel) | `scrolltide-ai-studio` | `antialgorithm` when the brief is thin. Not with `design-taste-frontend` |
 | Open creative choice: thin brief, or the user says "too generic", "too safe", "seen it before" | `antialgorithm`, for the direction step only | The primary skill for the surface builds it |
 | New app screen (Laravel) | `interface-design` | `livewire-flux` (build), `ui-ux-pro-max` (UX rules), `dataviz` (charts) |

@@ -1,3 +1,8 @@
+skills/3d-hero/SKILL.md
+skills/3d-hero/references/checks.md
+skills/3d-hero/references/motion.md
+skills/3d-hero/references/realism.md
+skills/3d-hero/references/starter.md
 skills/business-card/SKILL.md
 skills/business-card/references/card-design-patterns.md
 skills/business-card/references/card-gallery-template.md
