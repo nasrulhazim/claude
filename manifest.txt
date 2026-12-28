@@ -86,6 +86,7 @@ skills/make-video/references/mode-series.md
 skills/make-video/references/narration-guide.md
 skills/make-video/references/page-notes-template.md
 skills/make-video/references/plan-template.md
+skills/make-video/references/product-marketing.md
 skills/make-video/references/scene-patterns.md
 skills/make-video/references/sound-effects.md
 skills/make-video/references/timeline-contract.md

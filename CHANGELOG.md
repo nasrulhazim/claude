@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+### Added
+
+- `make-video`: product marketing videos have one structure, a fixed intro, a new middle and a fixed outro, with music that
+  changes from video to video (`references/product-marketing.md`)
+  - Looks for the product's own `<product>-video` skill first, and says how to write one after the first video
+  - One language on every frame, including the intro and outro
+
 ## [2.35.0] - 2026-12-28
 
 ### Changed

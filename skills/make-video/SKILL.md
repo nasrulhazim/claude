@@ -10,10 +10,10 @@ description: >
   stills before any full render, a check on the finished MP4. Modes: film (launch film, promo,
   cartoon short or cloned motion, on Remotion), docs (one docs page to a narrated explainer),
   series (a docs site to a planned series) and edit (cut, caption or export footage). Use this
-  skill whenever the user asks to "make a video", "launch video for X", "promo video", "explainer
+  skill whenever the user asks to "make a video", "launch video for X", "promo video", "product marketing video", "make an intro and outro", "explainer
   video for this page", "turn the docs into a video", "plan videos for all our docs", "add a
   voice-over", "add sound effects", "trim this clip", "make shorts", "sync the cuts to the music", "buat video", "buat video
-  promo produk", "buat video explainer untuk page ni", "jadikan docs ni video", "rancang siri
+  promo produk", "buat video marketing untuk produk", "buat intro dan outro", "buat video explainer untuk page ni", "jadikan docs ni video", "rancang siri
   video untuk docs", "tambah suara", or "potong video ni".
 ---
 
@@ -64,6 +64,10 @@ modes.
 Ask one question only when the input fits two modes and the answer changes what gets built (a single
 URL that is both a docs index and a page, for example). A thin brief is not a reason to ask: state
 the brief in three lines and build.
+
+**A video that markets a product** (a launch, a feature, a promo) also reads
+`references/product-marketing.md`, in film mode. It has a fixed intro, a new middle and a fixed outro. If
+the product has its own `<product>-video` skill, load that first: its intro, outro and look win.
 
 ## 2. Get the real brand
 
@@ -178,6 +182,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 - [ ] Stills were reviewed before the full render
 - [ ] Streams are equal length; cuts, captions and narration pass the mode's check; loudness was measured
 - [ ] A person has listened when there is a voice
+- [ ] A product video opens and closes with the product's standard intro and outro, in one language throughout
 - [ ] The mode file's own verification list passes
 - [ ] Fictional data and every licence that applies were stated to the user
 
@@ -193,6 +198,7 @@ Remotion, build the film with the docs-mode frame engine, which needs none of th
 | `references/mode-series.md` | Series mode: inventory, triage, series map, waves and the plan document |
 | `references/timeline-contract.md` | Any mode that renders: where the timeline lives and what must be derived from it |
 | `references/sound-effects.md` | Film and edit: adding or replacing sound effects; real-sfx, Openverse, earshot |
+| `references/product-marketing.md` | Film mode, when the video markets a product: intro, middle, outro, music, and writing the product's own video skill |
 | `references/film-routing.md` | Film mode: the companions' licences, requirements and which one fits which input |
 | `references/film-launch-pipeline.md` | Film mode: the full 60-second launch-film sequence |
 | `references/beat-caption-scripts.md` | Film mode: `beatgrid.py`, `captions.py` and `check_render.py` to unpack |
