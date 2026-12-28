@@ -11,6 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
   - `references/starter.md` unpacks into a working page; `realism.md` and `motion.md` fix scenes that look fake or feel jerky
   - `references/checks.md`: scripts that photograph every state and scroll stage and measure how evenly the scene moves
   - Other companies' logos: read the owner's rules before making them 3D
+  - `references/full-scene.md`: six techniques in order for a film look, which ones a landing page should skip, and tested
+    recipes for worn metal and motion blur that keeps frames on time
 - `ui-ux-sop`: routes 3D heroes, logos and icons to `3d-hero`
 
 ## [2.33.0] - 2026-12-28

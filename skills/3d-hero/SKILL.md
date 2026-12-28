@@ -10,7 +10,7 @@ description: >
   flat hero as an automatic fallback, and measures the result instead of guessing. Use this skill
   whenever the user asks for a "3D hero", "3D landing page", "three.js website", "make the product 3D",
   "scroll into the product", "make the logo 3D", "3D icons", shares a reel of such a page, or says a 3D
-  scene looks fake, flat or jerky, including "buat landing page 3D", "hero 3D", "jadikan logo 3D",
+  scene looks fake, flat or jerky, or wants a "cinematic" or "film look" scene, including "buat landing page 3D", "hero 3D", "jadikan logo 3D",
   "icon 3D", "tak realistic", or "transition tak smooth". Not for an ordinary landing page
   (design-taste-frontend), scroll effects without 3D (scrolltide-ai-studio), CAD or product
   configurators, or video (make-video).
@@ -28,6 +28,7 @@ goes into making it believable and into making every part move together.
 | `/3d-hero <page or idea>` | The whole job, on a preview address beside the current page |
 | `/3d-hero realism` | An existing scene looks fake: work through `references/realism.md` |
 | `/3d-hero motion` | An existing scene feels jerky or untidy: work through `references/motion.md` |
+| `/3d-hero film` | Wear, dust, motion blur, or a whole outdoor scene: `references/full-scene.md` |
 | `/3d-hero check` | Run the checks in `references/checks.md` |
 | `/3d-hero publish` | The user picked it: make it the main page |
 
@@ -95,6 +96,11 @@ Tilting, bevelling, recolouring or animating a logo is often against its owner's
 current brand page **before** building 3D icons, and tell the user which rule is touched. If it is not
 allowed, use the official flat file on a plain 3D card. Never redraw a logo by eye: use exact outlines.
 
+Checked 28 Dec 2026, so read them again: Facebook forbids 3D, outlines, shadows, effects and recolouring, and writing
+"Facebook" beside the logo. LinkedIn allows blue, black or white only and no change of shape. A flat logo that is safe
+in a 3D scene is a `Sprite`: it always faces the visitor, upright, in one colour, with a quarter of its width kept clear.
+Official files come with terms to accept; that is the user's step.
+
 ## Companion: ui-ux-sop, design-taste-frontend, playwright-cli
 
 `ui-ux-sop` settles design conflicts, `design-taste-frontend` handles the rest of the page, and any headless
@@ -138,4 +144,5 @@ browser can run the checks. Without them, follow the project's `DESIGN.md` and u
 | [references/starter.md](references/starter.md) | Step 2: a tested scene to copy: fallback switch, layout, engine and one example object |
 | [references/realism.md](references/realism.md) | Step 3, or when the scene looks fake |
 | [references/motion.md](references/motion.md) | Step 4, or when it feels jerky or untidy |
+| [references/full-scene.md](references/full-scene.md) | A film look or a whole scene: six techniques in order, which to skip, tested wear and motion blur |
 | [references/checks.md](references/checks.md) | Step 5: the capture and frame-timing scripts |
