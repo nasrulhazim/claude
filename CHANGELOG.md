@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com) and this proje
 
 ## [Unreleased]
 
+## [2.36.0] - 2026-12-28
+
 ### Added
 
 - `make-video`: product marketing videos have one structure, a fixed intro, a new middle and a fixed outro, with music that
